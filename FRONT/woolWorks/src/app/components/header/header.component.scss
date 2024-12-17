@@ -1,0 +1,59 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    box-sizing: border-box;
+    padding: 1rem 2rem;
+
+    .icon-menu {
+        mat-icon {
+            font-size: 2.5rem;
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+    }
+
+    #logoContainer {
+        flex-grow: 1;
+        display: flex;
+        justify-content: center;
+            
+        #logo {
+            width: 15rem;
+            transition: all ease-in-out .3s;
+        }
+    }
+
+    #profile {
+        .profile-image {
+            width: 2rem; 
+            height: 2rem;
+        }
+    }
+}
+
+@media (max-width: 744px) {
+    .header  {
+        padding: 1rem 1rem;
+
+        #logoContainer #logo {
+            width: 8rem;
+        }
+
+        #profile {
+            .profile-image {
+                width: 1.5rem; 
+                height: 1.5rem;
+            }
+        }
+
+        .icon-menu {
+            mat-icon {
+                font-size: 2rem;
+                width: 2rem;
+                height: 2rem;
+            }
+        }
+    }
+}
+  

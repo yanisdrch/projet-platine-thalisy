@@ -1,0 +1,173 @@
+{
+  "login": {
+    "title": "Access knitting patterns made just for you.",
+    "content": "Create an account or log in to discover a world of custom creations and start knitting with patterns perfectly tailored to your needs.",
+    "connexion": "Log In",
+    "subscribe": "Sign Up",
+    "forgotPassword": "Forgot your password?",
+    "email": "Email address",
+    "password": "Password",
+    "confimPassword": "Confirm the password",
+    "username": "First name"
+  },
+  "home": {
+    "title": "Welcome to Thalisy, the digital workshop for your knitting creations!",
+    "content": "With Thalisy, create custom knitting patterns in just a few clicks, tailored to your tastes, style, and needs. Simplify your knitting projects with personalized suggestions and an intuitive interface. No need to search for complicated patterns anymore—let your creativity take the lead!",
+    "generatorButton": "Create a new pattern",
+    "sharedPatternsButton": "Discover more patterns"
+  },
+  "forgetPassword": {
+    "title": "Reset your password",
+    "content": "Please enter your email address below. We will send you a link to reset your password.",
+    "sent.message": "An email will be sent very soon",
+    "sent": "Send",
+    "sent.already": "Send back"
+  },
+  "resetPassword": {
+    "title": "Create your new password",
+    "content": "Please enter your new password.",
+    "password": "Enter your new password",
+    "confirmPassword": "Confirm password",
+    "submit": "Submit"
+  },
+  "error": {
+    "login.404": "This email does not match any account.",
+    "login.401": "The password is incorrect.",
+    "default": "An error occurred. Please try again later.",
+    "subscribe.409": "This email is already in use.",
+    "password": "The passwords do not match.",
+    "subscribe.success": "Your account has been successfully created.",
+    "empty": "Please fill in all fields.",
+    "email.format": "The email format is incorrect.",
+    "token.invalid": "Your session has expired.",
+    "change.password": "An error occurred while changing the password.",
+    "numberStitches.format": "The number of stitches has to be greater than 4",
+    "numberRows.format": "The number of rows has to be greater than 4",
+    "width.format": "The width has to be greater than 2cm",
+    "height.format": "The height has to be greater than 2cm",
+    "update.username": "An error occurred while updating the username.",
+    "download": "An error occurred while downloading the pattern.",
+    "required": "This field is required",
+    "createPattern": "An error occured while creating the pattern"
+  },
+  "success": {
+    "update.username": "Your username has been updated.",
+    "subscribe": "Your account has been successfully created.",
+    "change.password": "Your password has been successfully changed",
+    "create.pattern": "Your pattern has been successfully created"
+  },
+  "profile": {
+    "tabs": {
+      "information": "Information",
+      "security": "Security"
+    },
+    "information": {
+      "title": "Personal Information",
+      "username": "First Name",
+      "email": "Email",
+      "update": "Apply",
+      "language": "Language"
+    },
+    "security": {
+      "title": "Change your password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "update": "Update"
+    }
+  },
+  "generator": {
+    "clothingType": {
+      "title": "Choose the clothing type",
+      "submit": "Submit",
+      "sweater": "Sweater",
+      "size": "Size",
+      "sample" : "yarn"
+    },
+    "yarn": {
+      "title": "Last step, knit your sample and mesure it !",
+      "stitchNumberInputLabel": "Number of stitches",
+      "rowNumberInputLabel": "Number of rows",
+      "stitchSizeInputLabel": "Width",
+      "rowSizeInputLabel": "Height",
+      "submit": "Generate",
+      "name": "Yarn"
+    },
+    "size": {
+      "name": "size",
+      "width": "Width",
+      "body": "Body",
+      "sleeve": "Sleeve",
+      "body.information": "The desired garment body length from end to end",
+      "width.information": "The desired garment body width from end to end",
+      "height.information": "The desired garment body height from top to bottom",
+      "sleeve.information": "The desired sleeve length from shoulder to wrist",
+      "empty.information": "Click on a dropdown menu to get more information"
+    }
+  },
+  "download": {
+    "title": "Congratulations! Your unique pattern is now ready.",
+    "content": "Your custom pattern is ready to use. Give a name to your pattern and get ready to bring your creation to life by knitting exactly what you imagined!",
+    "inputPatternNamePlaceholder": "Pattern name",
+    "button": "Download",
+    "patternName": "Pattern",
+    "noPatternNameMessage": "If you don't want to give a personalized name to your pattern, it will be named \"Pattern\" by default",
+    "generateError": "A problem happened while generating the pattern, please try again"
+  },
+  "shared": {
+    "search": "Search for a pattern",
+    "difficulty": "Difficulty",
+    "patternType": "Type of pattern",
+    "none": "None",
+    "cards": {
+      "empty": {
+        "title": "No patterns found",
+        "content": "No patterns have been shared yet.\n Refresh the search or be the first to share your creations!",
+        "button": "Retry"
+      }
+    },
+    "create": {
+      "title": "Share your pattern",
+      "name": "Name of the pattern",
+      "description": "Description of the pattern",
+      "button": "Share",
+      "pdf": "PDF of the pattern",
+      "image": "Image of the pattern"
+    }
+  },
+  "pagination": {
+    "firstPageLabel": "First page",
+    "lastPageLabel": "Last page",
+    "itemsPerPageLabel:": "Items per page",
+    "nextPageLabel": "Next page",
+    "previousPageLabel": "Previous page"
+  },
+  "TypePattern": {
+    "SWEATER": "Sweater",
+    "BEANIE": "Beanie",
+    "SCARF": "Scarf",
+    "GLOVES": "Gloves",
+    "ACCESSORY": "Accessory",
+    "SOCKS": "Socks"
+  },
+  "Difficulty": {
+    "BEGINNER": "Beginner",
+    "INTERMEDIATE": "Intermediate",
+    "ADVANCED": "Advanced"
+  },
+  "navbar": {
+    "disconnect": "Log Out",
+    "home": "Home",
+    "generator": "Pattern Generator",
+    "shared": "Share Patterns",
+    "add.pattern": "Add a pattern"
+  },
+  "size": {
+    "SHORT": "Short (55 cm)",
+    "STANDARD": "Standard (60cm)",
+    "LONG": "Long (65cm)",
+    "SMALL": "small ",
+    "LARGE": "large",
+    "MEDIUM": "medium"
+  }
+}

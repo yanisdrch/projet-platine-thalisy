@@ -1,0 +1,29 @@
+.cardContainer {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 2rem 3rem;
+  transition: all ease-in-out .3s;
+  display: flex;
+  flex-direction: column;
+  min-width: fit-content;
+  width: calc(55%);
+  max-width: 98vw;
+  max-height: calc(100% + 2rem);
+}
+
+.cardTitle {
+  text-align: center;
+}
+
+@media (max-width: 1048px) {
+  .card {
+    width: 75%;
+  }
+}

@@ -1,0 +1,33 @@
+stages:
+  - build
+  - test
+
+frontend_build:
+ stage: build
+ image: node:18
+ script:
+   - cd FRONT/woolWorks
+   - npm install
+   - npm run build --prod
+
+frontend_test:
+ stage: test
+ image: node:lts-alpine
+ before_script:
+   - apk add chromium
+   - export CHROME_BIN=/usr/bin/chromium-browser
+ script:
+   - cd FRONT/woolWorks
+   - npm install
+   - npm run test -- --browsers=GitlabHeadlessChrome --no-watch
+
+backend_build:
+  stage: build
+  image: maven:3.9.4-eclipse-temurin-21
+  before_script:
+    - apt-get update && apt-get install -y postgresql-client
+  script:
+    - echo "$application_secret" | base64 --decode > BACK/src/main/resources/application-secret.properties
+    - cd BACK
+    - mvn clean install
+

@@ -1,0 +1,42 @@
+.shared-card {
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    box-shadow: 0 0.2rem 0.3rem rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    max-width: 18rem;
+    max-height: 25rem;
+    height: 25rem;
+    img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 15px;
+        object-fit: cover;
+        min-height: 18rem; 
+    }
+
+    .title-card {
+        font-weight: 450;
+    }
+
+    .content-text {
+        display: flex;    
+        justify-content: space-between;
+
+        .chips {
+            padding-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: small;
+        }
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .shared-card {
+        width: 100%;
+    }
+}
