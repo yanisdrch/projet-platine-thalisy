@@ -1,0 +1,62 @@
+<app-page-background
+  backgroundUrl="/assets/image/background/pull-rouge.jpeg" position="left"
+>
+  <img alt="logo" src="/assets/image/logo/logo.svg" class="logo" />
+  <h1>{{ "login.title" | translate }}</h1>
+  <p>{{ "login.content" | translate }}</p>
+  <div class="tab">
+    <mat-tab-group
+      mat-stretch-tabs="false"
+      mat-align-tabs="center"
+      (selectedIndexChange)="reset()"
+    >
+      <mat-tab [label]="'login.connexion' | translate">
+        <div class="form">
+          <app-input
+            [name]="'login.email'"
+            [(ngModel)]="email"
+            type="email"
+            [formControlInput]="emailFormControl"
+            messageError="error.email.format"
+          ></app-input>
+          <app-password-input
+            [name]="'login.password'"
+            [showForgotPasswordLink]="true"
+            [(ngModel)]="password"
+          ></app-password-input>
+          <button
+            mat-button
+            (click)="clickLogin()"
+            mat-flat-button
+            color="primary"
+          >
+            {{ "login.connexion" | translate }}
+          </button>
+        </div>
+      </mat-tab>
+      <mat-tab [label]="'login.subscribe' | translate">
+        <div class="form">
+          <app-input [name]="'login.username'" [(ngModel)]="name"></app-input>
+          <app-input
+            [name]="'login.email'"
+            [(ngModel)]="email"
+            type="email"
+            [formControlInput]="emailFormControl"
+            messageError="error.email.format"
+          ></app-input>
+          <app-password-input
+            [name]="'login.password'"
+            [(ngModel)]="password"
+          ></app-password-input>
+          <app-password-input
+            [name]="'login.confimPassword'"
+            [(ngModel)]="confirmPassword"
+          ></app-password-input>
+          <button mat-button (click)="clickRegister()" mat-flat-button>
+            {{ "login.subscribe" | translate }}
+          </button>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</app-page-background>

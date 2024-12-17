@@ -1,0 +1,18 @@
+.snackbar {
+
+    &-success {
+        --mdc-snackbar-container-color: #55d452 ;
+    }
+
+    &-warning {
+        --mdc-snackbar-container-color: #ffad4e;
+    }
+
+    &-error {
+        --mdc-snackbar-container-color: #ff4e4e;
+    }
+
+    --mat-mdc-snack-bar-button-color: #fff;
+    --mdc-snackbar-supporting-text-color: #fff;
+
+}

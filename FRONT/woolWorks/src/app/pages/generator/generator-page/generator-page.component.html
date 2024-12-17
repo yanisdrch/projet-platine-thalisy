@@ -1,0 +1,11 @@
+<div class="generatorPage">
+  <app-generator-card>
+    <div class="navigation-items">
+      <ng-container *ngFor="let item of listComponent">
+        <app-navigation-item [title]="item.name" (click)="switchComponent(item.component, { generatePatternParams: generatePatternParam })" [isSelected]="item.selected"></app-navigation-item>
+      </ng-container>
+    </div>
+    <ng-container #dynamicContainer>
+    </ng-container>
+  </app-generator-card>
+</div>

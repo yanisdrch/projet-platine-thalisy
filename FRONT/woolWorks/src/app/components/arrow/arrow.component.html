@@ -1,0 +1,6 @@
+<button 
+  class="navigationItem clickable" 
+  [disabled]="isDisabled">
+  <mat-icon *ngIf="direction === 'left'">arrow_back</mat-icon>
+  <mat-icon *ngIf="direction === 'right'">arrow_forward</mat-icon>
+</button>

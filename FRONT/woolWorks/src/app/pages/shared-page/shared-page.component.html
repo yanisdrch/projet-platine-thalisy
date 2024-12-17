@@ -1,0 +1,46 @@
+<div class="content-shared-page">
+  <div id="filter-row">
+    <div id="select-filter-row">
+      <app-filter-select [hasNoneValue]="true" [options]="difficulties" [values]="difficultiesValues"
+        [label]="'shared.difficulty' | translate" [(ngModel)]="difficulty"
+        (ngModelChange)="onDifficultyChange($event)" [hasSelectionChange]="false"/>
+      <app-filter-select [hasNoneValue]="true" [options]="patternTypes" [values]="patternTypesValues"
+        [label]="'shared.patternType' | translate" [(ngModel)]="patternType"
+        (ngModelChange)="onPatternTypeChange($event)" [hasSelectionChange]="false"/>
+    </div>
+    <div id="search-row">
+      <div id="add-pattern" (click)="goToAddPatternPage()" class="clickable">
+        <mat-icon>add</mat-icon>
+      </div>
+      <app-input [icon]="'search'" [(ngModel)]="search" [name]="'shared.search'"
+        (ngModelChange)="onSearchChange($event)" />
+    </div>
+  </div>
+  <div class="spinner" *ngIf="isLoading">
+    <mat-spinner></mat-spinner>
+  </div>
+  <div *ngIf="!isLoading && totalPatterns != 0">
+    <div class="cards">
+      <ng-container *ngFor="let pattern of patterns">
+        <app-shared-card (click)="clickPattern(pattern.id)" [pattern]="pattern">
+        </app-shared-card>
+      </ng-container>
+    </div>
+    <mat-paginator [length]="totalPatterns" [pageSize]="patternsPerPage" [pageSizeOptions]="[10, 25, 50]"
+      [pageIndex]="currentPage" aria-label="Select page" (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+</div>
+<div *ngIf="!isLoading && totalPatterns == 0">
+  <div class="no-pattern">
+    <h1>
+      {{ "shared.cards.empty.title" | translate }}
+    </h1>
+    <p>
+      {{ "shared.cards.empty.content" | translate }}
+    </p>
+    <button mat-button (click)="retry()" mat-flat-button>
+      {{ "shared.cards.empty.button" | translate }}
+    </button>
+  </div>
+</div>

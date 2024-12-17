@@ -1,0 +1,14 @@
+<mat-form-field id="select-form-field">
+  <mat-label>{{label}}</mat-label>
+  <mat-select (selectionChange)="updateValue($event)" [formControl]="formControlInput"
+  (blur)="onBlur()"
+  >
+    <mat-option *ngIf="hasNoneValue">{{'shared.none' | translate}}</mat-option>
+    <ng-container *ngFor="let option of options; let i = index">
+        <mat-option [value]="values[i]">{{ option | translate }}</mat-option>
+    </ng-container>
+  </mat-select>
+  <mat-error *ngIf="formControlInput.invalid">
+    {{ messageError | translate }}
+  </mat-error>  
+</mat-form-field>
