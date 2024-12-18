@@ -13,7 +13,7 @@ Thalisy est une application web de génération de patron de tricot personnalisa
 
 ### Backend
 Initialisation: 
-- Ajouter le fichier `application-secret.properties` dans BACK/src/main/ressources
+- Ajoutez le fichier `application-secret.properties` dans BACK/src/main/ressources
 
 Lancer le back:
 ```bash
