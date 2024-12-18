@@ -16,5 +16,9 @@ mvn -v
 echo "Building the Spring Boot project..."
 mvn clean package
 
+# Run the built JAR file
+echo "Running the Spring Boot application..."
+java -jar BACK/woolworks/target/*.jar
+
 # Exit with the correct status
 exit $?
