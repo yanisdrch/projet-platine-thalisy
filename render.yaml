@@ -1,7 +1,0 @@
-services:
-  - name: spring-boot-api
-    type: web
-    env: docker
-    plan: free
-    buildCommand: ./build.sh
-    startCommand: java -jar BACK/woolworks/target/*.jar
