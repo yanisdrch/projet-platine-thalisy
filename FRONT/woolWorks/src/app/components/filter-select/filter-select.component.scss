@@ -1,0 +1,29 @@
+#select-form-field {
+  width: 200px;
+
+  .mat-select {
+    width: 100%;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  #select-form-field {
+    width: 150px;
+
+    mat-label {
+        font-size: 0.9rem;
+    }
+
+    .mat-mdc-select-value {
+        font-size: 0.9rem;
+    }
+
+    .mat-mdc-option {
+        font-size: 0.2rem;
+    }
+  }
+}

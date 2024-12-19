@@ -1,0 +1,16 @@
+.comment {
+    padding: 0.5rem 1rem;
+    border: #d6d6d6 1px solid;
+    border-radius: 15px;
+
+    .header-comment {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        p {
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+    }
+}

@@ -1,0 +1,33 @@
+<div class="detail-page">
+    <div *ngIf="isLoading" class="spinner">
+        <mat-spinner></mat-spinner>
+    </div>
+    <ng-container *ngIf="!isLoading">
+        <div class="detail-page-content">
+            <div class="detail-page-content-left">
+                <div class="general-information">
+                    <img [src]="pattern.imageUrl" [alt]="pattern.name" class="pattern-image">
+                    <div class="general-information-no-image">
+                        <div>
+                            <h1>
+                                {{ pattern.name }}
+                            </h1>
+                            <p>
+                                {{ pattern.user.username }}
+                            </p>
+                            <div class="chips">
+                                <app-chip [text]="pattern.type"></app-chip>
+                                <app-chip [text]="pattern.difficulty"></app-chip>
+                            </div>
+                        </div>
+                        <button mat-button (click)="downloadPattern()" mat-flat-button>{{ 'download.button' | translate }}</button>
+                    </div>
+                </div>
+                <div class="description"> {{ pattern.description }}</div>    
+            </div>
+            <div>
+                <app-card-comments [comments]="comments" [idPattern]="pattern.id" [ratingAverage]="pattern.rating!"></app-card-comments>
+            </div>
+        </div>
+    </ng-container>
+</div>

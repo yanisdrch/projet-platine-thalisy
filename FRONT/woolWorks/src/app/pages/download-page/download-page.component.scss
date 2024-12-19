@@ -1,0 +1,81 @@
+.download-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 0rem 10rem;
+    transition: all ease-in-out;
+}
+
+#text-content {
+    font-size: 1.4rem;
+    line-height: 36px;
+}
+
+#title {
+    font-size: 2.2rem;
+}
+
+#no-pattern-name-message {
+    font-size: 1rem;
+    font-style: italic;
+}
+
+.no-name-error {
+    display: none;
+}
+
+.error {
+    display: block;
+    color: red;
+    font-size: 1.2rem;
+}
+
+@media screen and (max-width: 1000px) {
+    .download-content {
+        padding: 0rem 3rem;
+        width: auto;
+    }
+
+    #text-content {
+        font-size: 1.3rem;
+        line-height: 36px;
+    }
+    
+    #title {
+        font-size: 2rem;
+    }
+    
+    #no-pattern-name-message {
+        font-size: 1rem;
+    }
+    
+    .error {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .download-content {
+        padding: 0rem 1.5rem;
+    }
+
+    #text-content {
+        font-size: 1.1rem;
+        line-height: 36px;
+    }
+    
+    #title {
+        font-size: 1.8rem;
+    }
+    
+    #no-pattern-name-message {
+        font-size: 0.8rem;
+    }
+    
+    .error {
+        font-size: 0.8rem;
+    }
+}

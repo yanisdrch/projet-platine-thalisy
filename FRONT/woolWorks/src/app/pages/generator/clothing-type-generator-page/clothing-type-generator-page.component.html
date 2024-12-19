@@ -1,0 +1,23 @@
+<div class="generatorPage">
+  <app-generator-card [title]="'generator.clothingType.title' | translate">
+    <div id="iconButtonRow">
+      <app-icon-button
+        [iconPath]="'/assets/image/icons/sweater.svg'"
+        [label]="'generator.clothingType.sweater' | translate"
+        [selected]="selected"
+        [value]="'sweater'"
+        (selectionChange)="selectionChange($event)"
+      ></app-icon-button>
+    </div>
+    <div id="generatorSubmitButtonContainer">
+      <button
+        (click)="onSubmit()"
+        mat-flat-button
+        color="primary"
+        [disabled]="isDisabled()"
+      >
+        {{ "generator.clothingType.submit" | translate }}
+      </button>
+    </div>
+  </app-generator-card>
+</div>

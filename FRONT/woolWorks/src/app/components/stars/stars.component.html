@@ -1,0 +1,10 @@
+<div class="star-rating">
+    <mat-icon
+      *ngFor="let star of stars"
+      (click)="rate(star)"
+      [ngClass]="{ 'active': star <= rating, 'readonly': readonly, 'small': small }"
+    >
+      {{ star <= rating ? 'star' : 'star_border' }}
+    </mat-icon>
+  </div>
+  

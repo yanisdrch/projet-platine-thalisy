@@ -1,0 +1,290 @@
+@use "@angular/material" as mat;
+@use "sass:map";
+@include mat.core();
+
+$woolworks-red-palette: (
+  0: #121212,
+  10: #201514,
+  20: #2d1716,
+  25: #3b1918,
+  30: #481b1a,
+  35: #561e1c,
+  40: #63201e,
+  50: #7d2421,
+  60: #8d3f3c,
+  70: #9c5a57,
+  80: #ac7572,
+  90: #bb8f8d,
+  95: #cbaaa8,
+  98: #dbc5c3,
+  99: #eadfde,
+  100: #f9f9f9,
+  secondary: (
+    0: #000000,
+    10: #131c2b,
+    20: #283041,
+    25: #333c4d,
+    30: #3e4759,
+    35: #4a5365,
+    40: #565e71,
+    50: #6f778b,
+    60: #8891a5,
+    70: #a3abc0,
+    80: #bec6dc,
+    90: #dae2f9,
+    95: #ecf0ff,
+    98: #f9f9ff,
+    99: #fdfbff,
+    100: #ffffff,
+  ),
+  neutral: (
+    0: #000000,
+    10: #1a1b1f,
+    20: #2f3033,
+    25: #3b3b3f,
+    30: #46464a,
+    35: #525256,
+    40: #5e5e62,
+    50: #77777a,
+    60: #919094,
+    70: #ababaf,
+    80: #c7c6ca,
+    90: #e3e2e6,
+    95: #f2f0f4,
+    98: #faf9fd,
+    99: #fdfbff,
+    100: #ffffff,
+    4: #0a0b0c,
+    6: #101013,
+    12: #1e1f23,
+    17: #292a2d,
+    22: #343438,
+    24: #39393d,
+    87: #dbdade,
+    92: #e9e8ec,
+    94: #efedf1,
+    96: #f5f3f7,
+  ),
+  neutral-variant: (
+    0: #000000,
+    10: #181c22,
+    20: #2d3038,
+    25: #383b43,
+    30: #44474e,
+    35: #4f525a,
+    40: #5b5e66,
+    50: #74777f,
+    60: #8e9099,
+    70: #a9abb4,
+    80: #c4c6d0,
+    90: #e0e2ec,
+    95: #eff0fa,
+    98: #f9f9ff,
+    99: #fdfbff,
+    100: #ffffff,
+  ),
+  error: (
+    0: #000000,
+    10: #410002,
+    20: #690005,
+    25: #7e0007,
+    30: #93000a,
+    35: #a80710,
+    40: #ba1a1a,
+    50: #de3730,
+    60: #ff5449,
+    70: #ff897d,
+    80: #ffb4ab,
+    90: #ffdad6,
+    95: #ffedea,
+    98: #fff8f7,
+    99: #fffbff,
+    100: #ffffff,
+  ),
+);
+
+$woolworks-orange-palette: (
+  0: #121212,
+  10: #2d2217,
+  20: #47311c,
+  25: #624021,
+  30: #7c4f26,
+  35: #975f2b,
+  40: #b16e30,
+  50: #e68c3a,
+  60: #e99a52,
+  70: #eba86a,
+  80: #eeb682,
+  90: #f0c39a,
+  95: #f3d1b2,
+  98: #f5deca,
+  99: #f7ece2,
+  100: #f9f9f9,
+  secondary: (
+    0: #000000,
+    10: #131c2b,
+    20: #283041,
+    25: #333c4d,
+    30: #3e4759,
+    35: #4a5365,
+    40: #565e71,
+    50: #6f778b,
+    60: #8891a5,
+    70: #a3abc0,
+    80: #bec6dc,
+    90: #dae2f9,
+    95: #ecf0ff,
+    98: #f9f9ff,
+    99: #fdfbff,
+    100: #ffffff,
+  ),
+  neutral: (
+    0: #000000,
+    10: #1a1b1f,
+    20: #2f3033,
+    25: #3b3b3f,
+    30: #46464a,
+    35: #525256,
+    40: #5e5e62,
+    50: #77777a,
+    60: #919094,
+    70: #ababaf,
+    80: #c7c6ca,
+    90: #e3e2e6,
+    95: #f2f0f4,
+    98: #faf9fd,
+    99: #fdfbff,
+    100: #ffffff,
+    4: #0a0b0c,
+    6: #101013,
+    12: #1e1f23,
+    17: #292a2d,
+    22: #343438,
+    24: #39393d,
+    87: #dbdade,
+    92: #e9e8ec,
+    94: #efedf1,
+    96: #f5f3f7,
+  ),
+  neutral-variant: (
+    0: #000000,
+    10: #181c22,
+    20: #2d3038,
+    25: #383b43,
+    30: #44474e,
+    35: #4f525a,
+    40: #5b5e66,
+    50: #74777f,
+    60: #8e9099,
+    70: #a9abb4,
+    80: #c4c6d0,
+    90: #e0e2ec,
+    95: #eff0fa,
+    98: #f9f9ff,
+    99: #fdfbff,
+    100: #ffffff,
+  ),
+  error: (
+    0: #000000,
+    10: #410002,
+    20: #690005,
+    25: #7e0007,
+    30: #93000a,
+    35: #a80710,
+    40: #ba1a1a,
+    50: #de3730,
+    60: #ff5449,
+    70: #ff897d,
+    80: #ffb4ab,
+    90: #ffdad6,
+    95: #ffedea,
+    98: #fff8f7,
+    99: #fffbff,
+    100: #ffffff,
+  ),
+);
+
+$test-theme: mat.define-theme(
+  (
+    color: (
+      theme-type: light,
+      primary: $woolworks-red-palette,
+      // tertiary: $woolworks-orange,
+    ),
+    density: (
+      scale: 0,
+    ),
+  )
+);
+
+:root {
+  @include mat.all-component-themes($test-theme);
+}
+
+html {
+  --white: #f9f9f9;
+  --black: #121212;
+  --grey-light: #efefef;
+  --primary: #7d2421;
+  --primary-light: #bb8f8d;
+  --primary-dark: #481b1a;
+  --secondary: #e68c3a;
+  --secondary-light: #f0c39a;
+  --secondary-dark: #7c4f26;
+  --grey: #f0f0f0;
+  --disabled: #dedede
+}
+
+html,
+body {
+  height: 100vh;
+  width: 100vw;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--white);
+}
+
+// Police
+
+h1 {
+  font-weight: normal;
+}
+p {
+  font-weight: 300;
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+}
+
+button,
+.clickable {
+  cursor: pointer;
+}
+
+button {
+  cursor: pointer;
+}
+
+// Input surcharge
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: var(--white) !important;
+  border: 1px solid grey;
+  border-radius: 20px;
+  width: 85dvw;
+  max-width: 25rem;
+  border-radius: 50px;
+}
+
+
+*:not(.material-icons)::first-letter {
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 1000px) {
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    max-width: 17rem;
+  }
+}

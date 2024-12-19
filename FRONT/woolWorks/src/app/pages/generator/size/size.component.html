@@ -1,0 +1,32 @@
+<div class="sizePageContainer">
+    <div class="sizeFormSelect">
+        <div class="sizeSelect">
+            <app-filter-select [options]="sizeOptions" [values]="sizeValues" [label]="'generator.size.body' | translate"
+                [(ngModel)]="generatePatternParams.bodyLengthEnum" [formControlInput]="bodyFormControl" (click)="chooseSelect('body')"
+                (selectionChange)="this.chooseSelect('')" [defaultValue]="generatePatternParams.bodyLengthEnum"></app-filter-select>
+            <app-filter-select [options]="sizeOptions" [values]="sizeValues" [label]="'generator.size.sleeve' | translate"
+                [(ngModel)]="generatePatternParams.sleeveLengthEnum" [formControlInput]="sleeveFormControl" (click)="chooseSelect('sleeve')"
+                (selectionChange)="this.chooseSelect('')"[defaultValue]="generatePatternParams.sleeveLengthEnum"></app-filter-select>
+            <app-filter-select [options]="sizeWidthOptions" [values]="sizeWidtValues" [label]="'generator.size.width' | translate"
+                [(ngModel)]="generatePatternParams.bodyWidthEnum" [formControlInput]="widthFormControl" (click)="chooseSelect('width')"
+                (selectionChange)="this.chooseSelect('')" [defaultValue]="generatePatternParams.bodyWidthEnum"></app-filter-select>
+        </div>
+        <div class="separator"></div>
+        <div class="sizeInformation" *ngIf="imgSize !== ''">
+            <div class="sizeInformationTitle">
+                <p>{{ stringSize | translate }}</p>
+            </div>
+            <div class="sizeInformationContent">
+                <img [src]="imgSize" alt="size">
+            </div>
+        </div>
+        <div class="sizeInformation" *ngIf="imgSize === ''">
+            <div class="sizeInformationTitleWithNoImage">
+                <p>{{ stringSize | translate }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="buttonContainer">
+        <app-arrow direction="right" (click)="clickArrow()" [isDisabled]="isDisabled()"></app-arrow>
+    </div>
+</div>
