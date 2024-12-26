@@ -2,6 +2,7 @@ package com.platine.woolworks.authentication.service;
 
 import java.util.Optional;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -32,6 +33,7 @@ import com.platine.woolworks.user.model.UpdateRequest;
  * AuthenticationManager for authenticating users and generating JWT tokens.
  */
 @Service
+@Slf4j
 public class AuthenticationService {
 
     @Autowired
@@ -62,7 +64,7 @@ public class AuthenticationService {
      */
     public AuthenticationResponse register(RegisterRequest request) {
         if (!Utils.isValidEmail(request.email())) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email format: " + request.email());
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid email format: " + request.email());
         }
         if (repository.findByEmail(request.email().toLowerCase()).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already exists: " + request.email());
@@ -94,6 +96,7 @@ public class AuthenticationService {
      * @throws ResponseStatusException Thrown if the user does not exist or the credentials are invalid.
      */
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
+        log.info("je suis dans authenticate");
         Optional<MyUserAuthentication> user = repository.findByEmail(request.email().toLowerCase());
         if (!user.isPresent()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Email does not exist: " + request.email());
@@ -106,6 +109,8 @@ public class AuthenticationService {
                     )
             );
         } catch (Exception e) {
+            log.info("je suis dans le catch  d'authenticate, l'erreur est :" + e.getMessage());
+            log.debug("I am in authenticate and the error is " + e.getMessage());
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         }
         final var jwtToken = jwtService.generateToken(user.get());
