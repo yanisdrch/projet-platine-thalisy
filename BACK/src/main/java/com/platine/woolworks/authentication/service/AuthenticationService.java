@@ -96,7 +96,6 @@ public class AuthenticationService {
      * @throws ResponseStatusException Thrown if the user does not exist or the credentials are invalid.
      */
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
-        log.info("je suis dans authenticate");
         Optional<MyUserAuthentication> user = repository.findByEmail(request.email().toLowerCase());
         if (!user.isPresent()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Email does not exist: " + request.email());
@@ -109,8 +108,6 @@ public class AuthenticationService {
                     )
             );
         } catch (Exception e) {
-            log.info("je suis dans le catch  d'authenticate, l'erreur est :" + e.getMessage());
-            log.debug("I am in authenticate and the error is " + e.getMessage());
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         }
         final var jwtToken = jwtService.generateToken(user.get());
