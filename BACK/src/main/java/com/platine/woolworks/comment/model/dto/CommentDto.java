@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 public class CommentDto {
     private Long id;
     private String description;
-    private double rating;
+    private Double rating;
     private UserDto user;
 
     public static CommentDto fromComment(Comment comment) {

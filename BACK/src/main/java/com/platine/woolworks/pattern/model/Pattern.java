@@ -49,6 +49,5 @@ public class Pattern {
     @NotNull
     @JsonProperty("pdf")
     private String pdfUrl;     
-    private List<Long> comments;
-    private double rating;
+    private Double rating;
 }

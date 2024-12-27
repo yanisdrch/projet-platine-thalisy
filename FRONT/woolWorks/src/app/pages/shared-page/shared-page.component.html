@@ -9,9 +9,6 @@
         (ngModelChange)="onPatternTypeChange($event)" [hasSelectionChange]="false"/>
     </div>
     <div id="search-row">
-      <div id="add-pattern" (click)="goToAddPatternPage()" class="clickable">
-        <mat-icon>add</mat-icon>
-      </div>
       <app-input [icon]="'search'" [(ngModel)]="search" [name]="'shared.search'"
         (ngModelChange)="onSearchChange($event)" />
     </div>

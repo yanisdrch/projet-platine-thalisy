@@ -173,6 +173,12 @@
   },
   "comment": {
     "add": "Add a comment",
-    "noComment": "No comments yet"
+    "noComment": "No comments yet",
+    "button": "Add",
+    "input": "description"
+  }, 
+  "detail": {
+    "type": "Type of clothing",
+    "difficulty": "Level of difficulty"
   }
 }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'app-stars',
@@ -10,7 +10,7 @@ export class StarsComponent {
   @Input() readonly: boolean = true;
   @Input() small: boolean = true;
   @Output() ratingChange = new EventEmitter<number>();
-
+  Math = Math;
   stars: number[] = [1, 2, 3, 4, 5];
 
   rate(star: number) {

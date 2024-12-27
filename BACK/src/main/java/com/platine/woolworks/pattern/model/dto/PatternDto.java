@@ -22,8 +22,7 @@ public class PatternDto {
     private Difficulty difficulty;
     private String imageUrl;
     private String pdfUrl;   
-    private List<Long> comments; 
-    private double rating;
+    private Double rating;
     
     public static PatternDto fromPattern(Pattern pattern) {
         if (pattern == null) {
@@ -38,7 +37,6 @@ public class PatternDto {
                     .difficulty(pattern.getDifficulty())
                     .imageUrl(pattern.getImageUrl())
                     .pdfUrl(pattern.getPdfUrl())
-                    .comments(pattern.getComments())
                     .rating(pattern.getRating())
                     .build();
     }

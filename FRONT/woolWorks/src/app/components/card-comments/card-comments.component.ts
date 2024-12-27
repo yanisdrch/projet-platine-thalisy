@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, ViewEncapsulation } from '@angular/core';
 import { Comment } from 'src/app/models/comment/Comment.model';
 import { CreateComment } from 'src/app/models/comment/CreateComment.model';
 import { CommentService } from 'src/app/services/comment.service';
@@ -16,14 +16,14 @@ export class CardCommentsComponent {
   @Input() ratingAverage!: number;
   rating = 0;
   comment = '';
-  constructor(private commentService: CommentService, private snackBarService: SnackBarService) { }
+  constructor(private commentService: CommentService, private snackBarService: SnackBarService,   private cdr: ChangeDetectorRef) { }
 
   ngOnInit() {        
   }
 
   addComment() {
     const createComment : CreateComment = {
-      note: this.rating,
+      rating: this.rating,
       description : this.comment
     }
     this.commentService.addComment(this.idPattern, createComment).subscribe((comment) => {
@@ -57,6 +57,7 @@ export class CardCommentsComponent {
     if (this.comments && this.comments.length > 0) {
       const total = this.comments.reduce((sum, comment) => sum + comment.rating, 0);
       this.ratingAverage = total / this.comments.length;
+      this.cdr.detectChanges();
     }
   }
 

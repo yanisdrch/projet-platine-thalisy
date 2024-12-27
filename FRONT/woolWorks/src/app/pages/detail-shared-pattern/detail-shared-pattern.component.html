@@ -15,9 +15,8 @@
                             <p>
                                 {{ pattern.user.username }}
                             </p>
-                            <div class="chips">
-                                <app-chip [text]="pattern.type"></app-chip>
-                                <app-chip [text]="pattern.difficulty"></app-chip>
+                            <div class="info-detail">
+                               <app-info-detail [pattern]="pattern"></app-info-detail>
                             </div>
                         </div>
                         <button mat-button (click)="downloadPattern()" mat-flat-button>{{ 'download.button' | translate }}</button>

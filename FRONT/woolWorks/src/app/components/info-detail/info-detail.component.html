@@ -1,0 +1,8 @@
+<div class="info-detail" *ngIf="infoToDisplay">
+    <ng-container *ngFor="let info of infoToDisplay">
+        <div class="info-detail-item" *ngIf="info.value">
+            <p class="info-detail-item-label"> {{ info.label | translate }}: </p>
+            <p class="info-detail-item-value"> {{ info.value | translate }} </p>
+        </div>
+    </ng-container>
+</div>

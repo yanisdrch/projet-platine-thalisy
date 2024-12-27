@@ -1,4 +1,4 @@
 export interface CreateComment {
     description?: string;
-    note: number; 
+    rating: number; 
 }

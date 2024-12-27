@@ -1,8 +1,5 @@
 package com.platine.woolworks.pattern.service;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -99,15 +96,13 @@ public class PatternService {
         return pattern;
     }
 
-    public Pattern addComment(Long id, Long idCommment, double rating) {
+    public Pattern addComment(Long id, Double rating, Integer numberPattern) {
         Pattern pattern = this.getPattern(id);
-        List<Long> listIdComment = pattern.getComments();
-        if (listIdComment == null) {
-            listIdComment = new ArrayList<>();
+        if (pattern.getRating() == null) {
+            pattern.setRating(rating);
+        } else {
+            pattern.setRating(((pattern.getRating()*(numberPattern-1)) + rating) / numberPattern);
         }
-        listIdComment.add(idCommment);
-        pattern.setComments(listIdComment);
-        pattern.setRating((pattern.getRating() + rating) / 2);
         this.patternRepository.save(pattern);
         return pattern;
     }

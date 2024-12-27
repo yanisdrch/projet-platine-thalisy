@@ -15,7 +15,7 @@ public class PatternSimplifyDto {
     private TypePattern type; 
     private Difficulty difficulty;
     private String imageUrl;
-    private double rating;
+    private Double rating;
     
     public static PatternSimplifyDto fromPattern(Pattern pattern) {
         if (pattern == null) {

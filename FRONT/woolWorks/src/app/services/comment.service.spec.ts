@@ -43,7 +43,7 @@ describe('CommentService', () => {
 
     const createdComment = {
       description: 'test',
-      note: 1,
+      rating: 1,
     };
 
     service.addComment(1, createdComment).subscribe(response => {

@@ -33,7 +33,8 @@ public class Comment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String description;
-    private double rating;
+    private Double rating;
     @ManyToOne
     private MyUserAuthentication user;
+    private Long idPattern;
 }

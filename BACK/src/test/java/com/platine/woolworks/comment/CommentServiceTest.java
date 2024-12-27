@@ -1,7 +1,6 @@
 package com.platine.woolworks.comment;
 
 
-import java.beans.Transient;
 import java.util.List;
 import java.util.Optional;
 
@@ -48,7 +47,7 @@ public class CommentServiceTest {
         comment = Comment.builder()
         .id(1L)
         .description("test")
-        .rating(1)
+        .rating(1.0)
         .user(MyUserAuthentication.builder().id(1L).email("test@test.com").username("test").password("test").build())
         .build();
         pattern = Pattern.builder()
@@ -57,7 +56,6 @@ public class CommentServiceTest {
         .description("description")
         .user(MyUserAuthentication.builder().id(1L).email("test@test.com").username("test").password("test").build())
         .type(TypePattern.SWEATER)
-        .comments(List.of(comment.getId()))
         .build();
     }
 
@@ -88,7 +86,7 @@ public class CommentServiceTest {
     @Test
     public void testAddComment() {
         when(commentRepository.save(comment)).thenReturn(comment);
-        when(patternService.addComment(1L, comment.getId(), comment.getRating())).thenReturn(pattern);
+        when(patternService.addComment(1L, comment.getRating(), 1)).thenReturn(pattern);
         Comment result = commentService.addComment(1L, comment);
         assertEquals(comment, result);
     }

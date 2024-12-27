@@ -59,7 +59,7 @@ public class CommentController {
         when(CommentService.addComment(any(Long.class), any(Comment.class))).thenReturn(new Comment());
         mockMvc.perform(MockMvcRequestBuilders.put("/api/v1/comment/pattern/1")
             .contentType(MediaType.APPLICATION_JSON)
-            .content(objectMapper.writeValueAsString(CreateComment.builder().rating(1).description("test").build())))
+            .content(objectMapper.writeValueAsString(CreateComment.builder().rating(1.0).description("test").build())))
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON));
     }

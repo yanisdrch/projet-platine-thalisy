@@ -26,24 +26,24 @@ public class CommentController {
     @Autowired
     private CommentService commentService;
 
-    @GetMapping(value = "/pattern/{id}")
-    public ResponseEntity<List<CommentDto>> getComment(@PathVariable Long id) {
-        List<Comment> comments = commentService.getComment(id);
+    @GetMapping(value = "/pattern/{idPattern}")
+    public ResponseEntity<List<CommentDto>> getComment(@PathVariable Long idPattern) {
+        List<Comment> comments = commentService.getComment(idPattern);
         return ResponseEntity.ok(CommentDto.fromCommentList(comments));
     }
 
 
-    @PutMapping(value = "/pattern/{id}")
-    public ResponseEntity<CommentDto> addComment(@PathVariable Long id, @RequestBody CreateComment createComment,
+    @PutMapping(value = "/pattern/{idPattern}")
+    public ResponseEntity<CommentDto> addComment(@PathVariable Long idPattern, @RequestBody CreateComment createComment,
     @AuthenticationPrincipal MyUserAuthentication user
     ) {
         Comment comment = Comment.builder()
             .user(user)
             .description(createComment.getDescription())
             .rating(createComment.getRating())
+            .idPattern(idPattern)
             .build();
-        Comment pattern = commentService.addComment(id, comment);
+        Comment pattern = commentService.addComment(idPattern, comment);
         return ResponseEntity.ok(CommentDto.fromComment(pattern));
     }
-
 }

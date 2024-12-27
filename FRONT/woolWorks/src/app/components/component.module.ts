@@ -29,6 +29,7 @@ import { ArrowComponent } from './arrow/arrow.component';
 import { StarsComponent } from './stars/stars.component';
 import { CardCommentsComponent } from './card-comments/card-comments.component';
 import { CommentComponent } from './comment/comment.component';
+import { InfoDetailComponent } from './info-detail/info-detail.component';
 
 @NgModule({
   declarations: [
@@ -48,7 +49,8 @@ import { CommentComponent } from './comment/comment.component';
     ArrowComponent,
     StarsComponent,
     CardCommentsComponent,
-    CommentComponent
+    CommentComponent,
+    InfoDetailComponent
   ],
   exports: [
     InputComponent,
@@ -67,7 +69,8 @@ import { CommentComponent } from './comment/comment.component';
     ArrowComponent,
     StarsComponent,
     CardCommentsComponent,
-    CommentComponent
+    CommentComponent,
+    InfoDetailComponent
   ],
   imports: [
     CommonModule,

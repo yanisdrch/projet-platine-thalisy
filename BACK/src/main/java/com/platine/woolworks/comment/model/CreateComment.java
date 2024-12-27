@@ -10,5 +10,5 @@ import lombok.Getter;
 @Builder
 public class CreateComment {
     private String description;
-    private double rating;
+    private Double rating;
 }
