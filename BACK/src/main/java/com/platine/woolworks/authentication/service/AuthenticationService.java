@@ -144,8 +144,8 @@ public class AuthenticationService {
         if (request.getUsername() != null) {
             user.setUsername(request.getUsername());
         }
-        if (request.getPassword() != null) {
-            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        if (!request.getPassword().isEmpty()) {
+                user.setPassword(passwordEncoder.encode(request.getPassword()));
         }
         return repository.save(user);
     }
