@@ -21,7 +21,7 @@ public class Logo extends Element{
     public void add(final Document document, final PdfWriter writer) {
         Image logo = null;
         try {
-            logo = Image.getInstance("../FRONT/woolWorks/src/assets/image/logo/logo_with_name.png");
+            logo = Image.getInstance("src/assets/image/logo/logo_with_name.png");
         } catch (final IOException e) {
             throw new RuntimeException(e);
         }

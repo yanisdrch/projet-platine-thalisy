@@ -1,0 +1,51 @@
+spring:
+  config:
+    import: optional:application-secret.yml
+  application:
+    name: woolworks
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        boot:
+          allow_jdbc_metadata_access: false
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: thalisy.contacts@gmail.com
+    password: vdgt jojh trtx mbga
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            trust: smtp.gmail.com
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: ERROR
+        type:
+          descriptor:
+            sql:
+              BasicBinder: ERROR
+
+server:
+  port: 8080
+
+reset:
+  password:
+    url: http://localhost:4200/reset-password

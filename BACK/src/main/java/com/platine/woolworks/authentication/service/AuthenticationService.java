@@ -2,6 +2,7 @@ package com.platine.woolworks.authentication.service;
 
 import java.util.Optional;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -32,6 +33,7 @@ import com.platine.woolworks.user.model.UpdateRequest;
  * AuthenticationManager for authenticating users and generating JWT tokens.
  */
 @Service
+@Slf4j
 public class AuthenticationService {
 
     @Autowired
@@ -62,7 +64,7 @@ public class AuthenticationService {
      */
     public AuthenticationResponse register(RegisterRequest request) {
         if (!Utils.isValidEmail(request.email())) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email format: " + request.email());
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid email format: " + request.email());
         }
         if (repository.findByEmail(request.email().toLowerCase()).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already exists: " + request.email());
