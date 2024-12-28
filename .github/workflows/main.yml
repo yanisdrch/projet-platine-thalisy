@@ -63,6 +63,8 @@ jobs:
       - name: Decode application secret
         env:
           APPLICATION_SECRET: ${{ secrets.APPLICATION_SECRET }}
+        run: |
+          echo "$APPLICATION_SECRET" | base64 --decode > BACK/src/main/resources/application-secret.properties
       - name: Build backend
         run: |
           cd BACK
