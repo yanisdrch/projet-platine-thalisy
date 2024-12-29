@@ -221,5 +221,17 @@
   "detail": {
     "type": "Type de vêtement",
     "difficulty": "Niveau de difficulté"
+  },
+  "footer" : {
+    "pattern": "Les patrons",
+    "generator": "Générateur de patrons",
+    "shared": "Partage de patrons", 
+    "search": "Rechercher un patron",
+    "personal": "Espace personnel",
+    "profile": "Gérer mon profil",
+    "support": "support",
+    "contact": "Contact",
+    "follow": "Suivez-nous",
+    "instagram": "Instagram"
   }
 }

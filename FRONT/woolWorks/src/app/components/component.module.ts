@@ -30,6 +30,8 @@ import { StarsComponent } from './stars/stars.component';
 import { CardCommentsComponent } from './card-comments/card-comments.component';
 import { CommentComponent } from './comment/comment.component';
 import { InfoDetailComponent } from './info-detail/info-detail.component';
+import { FooterComponent } from './footer/footer.component';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -50,7 +52,8 @@ import { InfoDetailComponent } from './info-detail/info-detail.component';
     StarsComponent,
     CardCommentsComponent,
     CommentComponent,
-    InfoDetailComponent
+    InfoDetailComponent,
+    FooterComponent
   ],
   exports: [
     InputComponent,
@@ -70,7 +73,8 @@ import { InfoDetailComponent } from './info-detail/info-detail.component';
     StarsComponent,
     CardCommentsComponent,
     CommentComponent,
-    InfoDetailComponent
+    InfoDetailComponent,
+    FooterComponent
   ],
   imports: [
     CommonModule,
@@ -86,7 +90,8 @@ import { InfoDetailComponent } from './info-detail/info-detail.component';
     MatToolbarModule,
     MatListModule,
     MatChipsModule,
-    MatSelectModule
+    MatSelectModule,
+    RouterModule
 ]
 })
 export class ComponentModule { }

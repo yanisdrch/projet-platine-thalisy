@@ -1,0 +1,40 @@
+<footer class="footer">
+    <div id="logoContainer">
+        <img 
+            id="logo" 
+            src="/assets/image/logo/logo.svg" 
+            alt="logo" 
+            class="clickable" 
+            (click)="goTo('/home')" />
+    </div>
+    <ng-container *ngFor="let table of links">
+        <div class="all-links">
+            <p> {{ table.label | translate }} </p>
+            <div class="sub-links">
+                <ng-container *ngFor="let link of table.list.flat()">
+                    <div class="link">
+                        <a 
+                            *ngIf="link.icon" 
+                            [href]="link.path" 
+                            [target]="link.blank ? '_blank' : '_self'" 
+                            class="icon-link">
+                            <img 
+                                [src]="link.icon" 
+                                alt="{{ link.label }}" 
+                                class="icon clickable" />
+                        </a>
+                        <a 
+                            *ngIf="link.type !== 'email'; else emailLink" 
+                            [href]="link.path" 
+                            [target]="link.blank ? '_blank' : '_self'">
+                            {{ link.label | translate }}
+                        </a>
+                    </div>
+                    <ng-template #emailLink>
+                        <a [href]="'mailto:' + link.path">{{ link.path }}</a>
+                    </ng-template>
+                </ng-container>
+            </div>
+        </div>
+    </ng-container>
+</footer>

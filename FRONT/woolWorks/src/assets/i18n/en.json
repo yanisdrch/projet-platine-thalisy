@@ -180,5 +180,17 @@
   "detail": {
     "type": "Type of clothing",
     "difficulty": "Level of difficulty"
-  }
+  },
+  "footer": {
+    "pattern": "Patterns",
+    "generator": "Pattern Generator",
+    "shared": "Pattern Sharing",
+    "search": "Search for a pattern",
+    "personal": "Personal Space",
+    "profile": "Manage My Profile",
+    "support": "Support",
+    "contact": "Contact",
+    "follow": "Follow Us",
+    "instagram": "Instagram"
+}
 }

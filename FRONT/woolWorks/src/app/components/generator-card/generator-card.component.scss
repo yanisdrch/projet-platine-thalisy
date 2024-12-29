@@ -1,12 +1,12 @@
 .cardContainer {
-  height: 100vh;
+  height: 70vh;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .card {
-  background-color: var(--white);
+  background-color: #fff;
   border-radius: 20px;
   padding: 2rem 3rem;
   transition: all ease-in-out .3s;
