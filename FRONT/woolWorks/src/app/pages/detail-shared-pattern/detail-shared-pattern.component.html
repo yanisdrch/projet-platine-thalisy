@@ -16,16 +16,18 @@
                                 {{ pattern.user.username }}
                             </p>
                             <div class="info-detail">
-                               <app-info-detail [pattern]="pattern"></app-info-detail>
+                                <app-info-detail [pattern]="pattern"></app-info-detail>
                             </div>
                         </div>
-                        <button mat-button (click)="downloadPattern()" mat-flat-button>{{ 'download.button' | translate }}</button>
+                        <button mat-button (click)="downloadPattern()" mat-flat-button>{{ 'download.button' | translate
+                            }}</button>
                     </div>
                 </div>
-                <div class="description"> {{ pattern.description }}</div>    
+                <div class="description" [innerHTML]="pattern.description"></div>
             </div>
             <div>
-                <app-card-comments [comments]="comments" [idPattern]="pattern.id" [ratingAverage]="pattern.rating!"></app-card-comments>
+                <app-card-comments [comments]="comments" [idPattern]="pattern.id"
+                    [ratingAverage]="pattern.rating!"></app-card-comments>
             </div>
         </div>
     </ng-container>

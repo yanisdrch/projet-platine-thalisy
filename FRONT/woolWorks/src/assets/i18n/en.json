@@ -83,7 +83,7 @@
       "submit": "Submit",
       "sweater": "Sweater",
       "size": "Size",
-      "sample" : "yarn"
+      "sample": "yarn"
     },
     "yarn": {
       "title": "Last step, knit your sample and mesure it !",
@@ -176,7 +176,7 @@
     "noComment": "No comments yet",
     "button": "Add",
     "input": "description"
-  }, 
+  },
   "detail": {
     "type": "Type of clothing",
     "difficulty": "Level of difficulty"
@@ -192,5 +192,5 @@
     "contact": "Contact",
     "follow": "Follow Us",
     "instagram": "Instagram"
-}
+  }
 }

@@ -1,107 +1,105 @@
-.addSharedPatternPage {
-    overflow: hidden;
+.add-pattern-page {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
 
-    .content-card-shared-pattern {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: center;
-        gap: 3em;
-        padding-top: 3rem;
+    .card {
+        background-color: #fff;
+        border-radius: 20px;
+        width: fit-content;
+        padding: 2rem 3rem;
+        width: 50vw;
 
-        .content-right-left {
-            display: flex;
-            gap: 4rem;
-
-            .content-left {
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-            }
-
-            .content-right {
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                text-align: end;
-            }
+        @media screen and (max-width: 1500px) {
+            width: 65vw;
         }
 
-        .content-file {
+
+        h1 {
+            display: flex;
+            justify-content: center;
+        }
+
+        .content-card-shared-pattern {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            gap: 3em;
+            padding-top: 3rem;
 
-            label {
-                padding: 0.5rem 1rem;
-            }
-
-            input[type=file]::file-selector-button {
-                border: 1px solid grey;
-                border-radius: 20px;
-                background: transparent;
-                padding: 0.5rem 1rem;
-                cursor: pointer;
-            }
-
-            .file-upload {
+            .content-header {
                 display: flex;
-                gap: 1rem;
+                gap: 3rem;
+                width: 45vw;
+
+                .content-header-right {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1rem;
+
+                    .filter {
+                        display: flex;
+                        justify-content: space-between;
+                        width: 22vw;
+                        flex-wrap: wrap;
+                        @media screen and (max-width: 768px) {
+                            justify-content: center;
+                        }
+                    }
+
+                    .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+                        width: 22vw;
+                        max-width: 22vw;
+
+
+                        @media screen and (max-width: 1048px) {
+                            width: 45vw;
+                            max-width: 45vw;
+                        }
+
+                        @media screen and (max-width: 700px) {
+                            width: 75vw;
+                            max-width: 75vw;
+                        }
+                    }
+                }
             }
-        }
-    }
-}
 
-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-width: 120px;  
-    padding: 0 16px; 
-    mat-spinner {
-        margin: 0;    
-    }
+            .shared-button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                min-width: 120px;
+                padding: 0 16px;
 
-    span {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-}
+                mat-spinner {
+                    margin: 0;
+                }
 
-@media screen and (max-width: 1048px) {
-    .mdc-text-field {
-        width: 34vw;
-    }
-}
-
-@media screen and (max-width: 768px) {
-    .addSharedPatternPage {
-        .content-card-shared-pattern {
-            .content-right-left {
-                flex-direction: column;
-                gap: 2rem;
-
-                .content-right {
-                    text-align: center;
+                span {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
                 }
             }
         }
     }
-
-    .mdc-text-field {
-        width: 72vw;
-    }
 }
 
-@media screen and (max-width: 550px) {
-    .file-upload {
-        display: flex;
-        gap: 1rem;
-        flex-direction: column;
+@media screen and (max-width: 1048px) {
+    .add-pattern-page {
+        .card {
+            .content-card-shared-pattern {
+                .content-header {
+                    flex-direction: column;
+                }
+
+                .content-header-right {
+                    align-items: center;
+                }
+            }
+        }
     }
 }

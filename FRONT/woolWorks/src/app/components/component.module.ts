@@ -32,14 +32,18 @@ import { CommentComponent } from './comment/comment.component';
 import { InfoDetailComponent } from './info-detail/info-detail.component';
 import { FooterComponent } from './footer/footer.component';
 import { RouterModule } from '@angular/router';
+import { EditorComponent } from './editor/editor.component';
+import { NgxEditorModule } from 'ngx-editor';
+import { FileUploadComponent } from './file-upload/file-upload.component';
+import { CardUploadImageComponent } from './card-upload-image/card-upload-image.component';
 
 @NgModule({
   declarations: [
     InputComponent,
     PasswordInputComponent,
     SnackBarComponent,
-    PageBackgroundComponent, 
-    NavbarComponent, 
+    PageBackgroundComponent,
+    NavbarComponent,
     HeaderComponent,
     IconButtonComponent,
     ChipComponent,
@@ -53,13 +57,16 @@ import { RouterModule } from '@angular/router';
     CardCommentsComponent,
     CommentComponent,
     InfoDetailComponent,
-    FooterComponent
+    FooterComponent,
+    EditorComponent,
+    FileUploadComponent,
+    CardUploadImageComponent
   ],
   exports: [
     InputComponent,
     PasswordInputComponent,
-    SnackBarComponent,    
-    PageBackgroundComponent, 
+    SnackBarComponent,
+    PageBackgroundComponent,
     NavbarComponent,
     HeaderComponent,
     SharedCardComponent,
@@ -68,13 +75,16 @@ import { RouterModule } from '@angular/router';
     ChipComponent,
     ImageButtonComponent,
     FilterSelectComponent,
-    NavigationItemComponent, 
+    NavigationItemComponent,
     ArrowComponent,
     StarsComponent,
     CardCommentsComponent,
     CommentComponent,
     InfoDetailComponent,
-    FooterComponent
+    FooterComponent,
+    EditorComponent,
+    FileUploadComponent,
+    CardUploadImageComponent
   ],
   imports: [
     CommonModule,
@@ -91,7 +101,8 @@ import { RouterModule } from '@angular/router';
     MatListModule,
     MatChipsModule,
     MatSelectModule,
-    RouterModule
-]
+    RouterModule,
+    NgxEditorModule
+  ]
 })
 export class ComponentModule { }

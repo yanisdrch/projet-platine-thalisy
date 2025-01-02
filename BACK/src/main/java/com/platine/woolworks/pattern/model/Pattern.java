@@ -35,6 +35,7 @@ public class Pattern {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+    @Lob
     private String description;
     @ManyToOne
     private MyUserAuthentication user;
