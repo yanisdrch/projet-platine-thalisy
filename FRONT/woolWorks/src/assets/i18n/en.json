@@ -8,7 +8,8 @@
     "email": "Email address",
     "password": "Password",
     "confimPassword": "Confirm the password",
-    "username": "First name"
+    "username": "First name",
+    "name": "Name"
   },
   "home": {
     "title": "Welcome to Thalisy, the digital workshop for your knitting creations!",
@@ -192,5 +193,14 @@
     "contact": "Contact",
     "follow": "Follow Us",
     "instagram": "Instagram"
+  },
+  "contact": {
+    "sent": "Your message has been sent",
+    "object": {
+      "generator": "Pattern generator", 
+      "sharing": "Pattern sharing"
+    }, 
+    "title": "Contact us",
+    "content": "Complete the form, and send us a message, to allow the Thalisy team to help you."
   }
 }

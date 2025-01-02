@@ -2,7 +2,6 @@ package com.platine.woolworks.comment;
 
 
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,7 +16,7 @@ import org.springframework.context.annotation.Import;
 import com.platine.woolworks.TestConfig;
 import com.platine.woolworks.authentication.domain.MyUserAuthentication;
 import com.platine.woolworks.comment.model.Comment;
-import com.platine.woolworks.comment.repository.CommentReposotory;
+import com.platine.woolworks.comment.repository.CommentRepository;
 import com.platine.woolworks.comment.service.CommentService;
 import com.platine.woolworks.pattern.model.Pattern;
 import com.platine.woolworks.pattern.model.TypePattern;
@@ -32,7 +31,7 @@ public class CommentServiceTest {
     private CommentService commentService;
 
     @Mock
-    private CommentReposotory commentRepository;
+    private CommentRepository commentRepository;
 
 
     @Mock
@@ -49,6 +48,7 @@ public class CommentServiceTest {
         .description("test")
         .rating(1.0)
         .user(MyUserAuthentication.builder().id(1L).email("test@test.com").username("test").password("test").build())
+        .idPattern(1L)
         .build();
         pattern = Pattern.builder()
         .id(1L)
@@ -61,8 +61,7 @@ public class CommentServiceTest {
 
     @Test
     public void testGetComment() {
-        when(patternService.getPattern(1L)).thenReturn(pattern);
-        when(commentRepository.findById(comment.getId())).thenReturn(Optional.of(comment));
+        when(commentRepository.findByIdPattern(comment.getId())).thenReturn(List.of(comment));
         List<Comment> lists = commentService.getComment(pattern.getId());
         assertEquals(1, lists.size());
         assertEquals(comment, lists.get(0));

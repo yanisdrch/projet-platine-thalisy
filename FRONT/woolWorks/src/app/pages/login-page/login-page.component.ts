@@ -76,5 +76,4 @@ export class LoginPageComponent {
     this.name = '';
     this.emailFormControl.reset(); 
   }
-
 }

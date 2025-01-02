@@ -6,14 +6,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.platine.woolworks.comment.model.Comment;
-import com.platine.woolworks.comment.repository.CommentReposotory;
+import com.platine.woolworks.comment.repository.CommentRepository;
 import com.platine.woolworks.pattern.service.PatternService;
 
 @Service
 public class CommentService {
 
     @Autowired
-    private CommentReposotory commentReposotory;
+    private CommentRepository commentReposotory;
 
     @Autowired
     private PatternService patternService;

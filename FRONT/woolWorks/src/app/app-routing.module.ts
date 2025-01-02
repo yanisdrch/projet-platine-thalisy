@@ -12,6 +12,7 @@ import { ProfilePageComponent } from './pages/profile-page/profile-page.componen
 import { DetailSharedPatternComponent } from './pages/detail-shared-pattern/detail-shared-pattern.component';
 import { AddPatternPageComponent } from './pages/add-pattern-page/add-pattern-page.component';
 import { ClothingTypeGeneratorPageComponent } from './pages/generator/clothing-type-generator-page/clothing-type-generator-page.component';
+import { ContactComponent } from './pages/contact/contact.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full'},
@@ -26,6 +27,7 @@ const routes: Routes = [
   { path: 'download-pattern', component: DownloadPageComponent, canActivate: [authGuard] },
   { path: 'detail/shared', component: DetailSharedPatternComponent, canActivate: [authGuard] },
   { path: 'add-pattern', component: AddPatternPageComponent, canActivate: [authGuard] }, 
+  { path: 'contact', component: ContactComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '/login' }
 ];
 

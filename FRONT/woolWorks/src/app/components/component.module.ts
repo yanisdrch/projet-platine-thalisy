@@ -60,7 +60,8 @@ import { CardUploadImageComponent } from './card-upload-image/card-upload-image.
     FooterComponent,
     EditorComponent,
     FileUploadComponent,
-    CardUploadImageComponent
+    CardUploadImageComponent,
+    InfoDetailComponent
   ],
   exports: [
     InputComponent,
@@ -84,7 +85,8 @@ import { CardUploadImageComponent } from './card-upload-image/card-upload-image.
     FooterComponent,
     EditorComponent,
     FileUploadComponent,
-    CardUploadImageComponent
+    CardUploadImageComponent,
+    InfoDetailComponent
   ],
   imports: [
     CommonModule,

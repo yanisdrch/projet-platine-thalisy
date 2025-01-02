@@ -14,7 +14,6 @@ import com.platine.woolworks.authentication.domain.MyUserAuthentication;
 import com.platine.woolworks.authentication.service.AuthenticationService;
 import com.platine.woolworks.user.dto.UserDto;
 import com.platine.woolworks.user.model.UpdateRequest;
-import com.platine.woolworks.user.model.UserResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -24,6 +23,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.web.bind.annotation.GetMapping;
+
+import com.platine.woolworks.user.model.Response;
 
 @RestController
 @RequestMapping("/api/v1/user")
@@ -37,30 +38,30 @@ public class UserController {
     @Operation(summary = "Send a password reset email")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Password reset email sent",
-                    content = @Content(schema = @Schema(implementation = UserResponse.class))),
+                    content = @Content(schema = @Schema(implementation = Response.class))),
             @ApiResponse(responseCode = "400", description = "Bad request"),
             @ApiResponse(responseCode = "500", description = "Internal server error")
     })
     @PostMapping("/send/email")
-    public ResponseEntity<UserResponse> requestPasswordReset(@RequestParam("email") String email) {
+    public ResponseEntity<Response> requestPasswordReset(@RequestParam("email") String email) {
         authenticationService.sendPasswordResetEmail(email, request.getLocale().getLanguage());
-        return ResponseEntity.ok(UserResponse.builder().message("Password reset email sent.").build());
+        return ResponseEntity.ok(Response.builder().message("Password reset email sent.").build());
     }
 
     @Operation(summary = "Reset password with token email")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Password reset successfully",
-                    content = @Content(schema = @Schema(implementation = UserResponse.class))),
+                    content = @Content(schema = @Schema(implementation = Response.class))),
             @ApiResponse(responseCode = "400", description = "Bad request"),
             @ApiResponse(responseCode = "500", description = "Internal server error")
     })
     @PostMapping("/password/email")
-    public ResponseEntity<UserResponse> resetPassword(@RequestParam("token") String token, @RequestParam("newPassword") String newPassword) {
+    public ResponseEntity<Response> resetPassword(@RequestParam("token") String token, @RequestParam("newPassword") String newPassword) {
         boolean success = authenticationService.resetPasswordWithToken(token, newPassword);
         if (success) {
-            return ResponseEntity.ok(UserResponse.builder().message("Password reset successfully.").build());
+            return ResponseEntity.ok(Response.builder().message("Password reset successfully.").build());
         } else {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(UserResponse.builder().message("Invalid token.").build());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Response.builder().message("Invalid token.").build());
         }
     }
 

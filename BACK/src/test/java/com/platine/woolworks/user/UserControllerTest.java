@@ -1,6 +1,5 @@
 package com.platine.woolworks.user;
 
-import com.platine.woolworks.TestConfig;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
@@ -23,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import org.springframework.web.server.ResponseStatusException;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platine.woolworks.TestConfig;
 import com.platine.woolworks.authentication.domain.MyUserAuthentication;
 import com.platine.woolworks.authentication.service.AuthenticationService;
 import com.platine.woolworks.user.dto.UserDto;
@@ -38,7 +38,6 @@ public class UserControllerTest {
 
     @MockBean
     private AuthenticationService service;
-
 
     @Test
     void requestPasswordResetTest() throws Exception {

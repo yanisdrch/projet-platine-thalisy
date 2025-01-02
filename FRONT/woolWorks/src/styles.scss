@@ -199,6 +199,7 @@ $woolworks-orange-palette: (
 $test-theme: mat.define-theme((color: (theme-type: light,
         primary: $woolworks-red-palette,
         // tertiary: $woolworks-orange,
+
       ),
       density: (scale: 0,
       ),
@@ -206,6 +207,8 @@ $test-theme: mat.define-theme((color: (theme-type: light,
 
 :root {
   @include mat.all-component-themes($test-theme);
+  background-color: var(--grey-light);
+
 }
 
 html {
@@ -220,7 +223,7 @@ html {
   --secondary-dark: #7c4f26;
   --grey: #f0f0f0;
   --grey-dark: #d6d6d6;
-  --disabled: #dedede
+  --disabled: #dedede;
 }
 
 html,
@@ -232,7 +235,6 @@ body {
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  background-color: var(--white);
 }
 
 // Police
@@ -260,7 +262,7 @@ button {
 // Input surcharge
 
 .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-  background-color: var(--white) !important;
+  background-color: transparent !important;
   border: 1px solid grey;
   border-radius: 20px;
   width: 85dvw;

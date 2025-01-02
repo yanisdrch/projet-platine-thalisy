@@ -1,0 +1,43 @@
+import { Component, ViewEncapsulation } from '@angular/core';
+import { FormControl, Validators } from '@angular/forms';
+import { Contact } from 'src/app/models/contact.model';
+import { ContactService } from 'src/app/services/contact.service';
+import { SnackBarService } from 'src/app/services/snack-bar.service';
+
+@Component({
+  selector: 'app-contact',
+  templateUrl: './contact.component.html',
+  styleUrl: './contact.component.scss',
+  encapsulation: ViewEncapsulation.None
+})
+export class ContactComponent {
+  contact: Contact = {
+    email: "",
+    object: "",
+    content: "",
+    name: "", 
+    username: ""
+  }
+  
+  listObject: string[] = [
+    "contact.object.generator",
+    "contact.object.sharing"
+  ]
+  emailFormControl = new FormControl('', [Validators.email, Validators.required]);
+  messageFormControl = new FormControl('', [Validators.required])
+  objectFormControl = new FormControl('', [Validators.required])
+  nameFormControl = new FormControl('', [Validators.required])
+  usernameFormControl = new FormControl('', [Validators.required])
+
+  constructor(private contactService: ContactService, private snackBarService: SnackBarService) {}
+
+  sendMessage() {
+    this.contactService.sendEmail(this.contact).subscribe(() => {
+      this.snackBarService.openSnackBarSuccess('contact.sent');
+    });
+  }
+
+  isDisabled() {
+    return this.emailFormControl.invalid || this.messageFormControl.invalid || this.objectFormControl.invalid || this.nameFormControl.invalid || this.usernameFormControl.invalid;
+  }
+}

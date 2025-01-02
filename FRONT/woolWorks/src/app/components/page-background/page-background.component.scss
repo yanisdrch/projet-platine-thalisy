@@ -1,6 +1,6 @@
 .backgroundBlock {
   position: fixed;
-  z-index: -1;
+  z-index: 0;
   top: 0;
   left: 0;
   width: 100%;
@@ -73,8 +73,7 @@
 @media (max-width: 700px) {
   .left {
     img {
-      width: 100%;
-      clip-path: polygon(0 80vh, 100% 90vh, 283.87% 99.81%, 0px 100%);
+      display: none
     }
 
     .background-content {
@@ -87,4 +86,8 @@
       clip-path: polygon(0 83%, 100% 78%, 100% 100%, 0% 100%);
     }
   }
+}
+
+.background-content {
+  position: relative;
 }

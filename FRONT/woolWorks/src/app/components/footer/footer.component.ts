@@ -24,7 +24,7 @@ export class FooterComponent {
     {
       label: 'footer.support', list: [
         { label: 'mail', path: 'thalisy.contacts@gmail.com', type: 'email' },
-        // { label: 'footer.contact', path: '/contact' },
+        { label: 'footer.contact', path: '/contact' },
       ]
     },
     {

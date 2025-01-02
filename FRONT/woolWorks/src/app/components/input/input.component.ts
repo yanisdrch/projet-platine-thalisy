@@ -11,6 +11,7 @@ import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, Validators } from
       multi: true
     }
   ], 
+  styleUrls: ['./input.component.scss'],
   encapsulation: ViewEncapsulation.None
 })
 export class InputComponent implements ControlValueAccessor {

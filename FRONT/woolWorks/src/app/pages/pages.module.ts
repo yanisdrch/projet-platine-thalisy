@@ -24,6 +24,8 @@ import { AddPatternPageComponent } from './add-pattern-page/add-pattern-page.com
 import { ClothingTypeGeneratorPageComponent } from './generator/clothing-type-generator-page/clothing-type-generator-page.component';
 import { SampleComponent } from './generator/sample/sample.component';
 import { SizeComponent } from './generator/size/size.component';
+import { ContactComponent } from './contact/contact.component';
+import { MatInputModule } from '@angular/material/input';
 
 @NgModule({
   declarations: [
@@ -39,7 +41,8 @@ import { SizeComponent } from './generator/size/size.component';
     DetailSharedPatternComponent,
     AddPatternPageComponent, 
     SampleComponent,
-    SizeComponent
+    SizeComponent,
+    ContactComponent
   ],
   exports: [
     PasswordResetRequestPageComponent,
@@ -62,7 +65,6 @@ import { SizeComponent } from './generator/size/size.component';
     TranslateModule,
     FormsModule,
     MatButtonModule,
-    MatIconModule,
     MatProgressSpinnerModule,
     MatButtonModule,
     MatProgressSpinnerModule,
@@ -70,7 +72,8 @@ import { SizeComponent } from './generator/size/size.component';
     MatIconModule,
     MatMenuModule,
     MatFormFieldModule,
-    MatSelectModule
+    MatSelectModule,
+    MatInputModule
   ]
 })
 export class PagesModule { }
