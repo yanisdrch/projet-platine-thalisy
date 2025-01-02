@@ -8,8 +8,8 @@
     "email": "Email address",
     "password": "Password",
     "confimPassword": "Confirm the password",
-    "username": "First name",
-    "name": "Name"
+    "name": "Name",
+    "username": "First name"
   },
   "home": {
     "title": "Welcome to Thalisy, the digital workshop for your knitting creations!",
