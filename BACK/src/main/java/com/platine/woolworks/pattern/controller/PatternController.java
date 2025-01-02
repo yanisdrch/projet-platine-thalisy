@@ -57,13 +57,14 @@ public class PatternController {
     @Operation(summary = "Generate a pattern")
     @PostMapping(value = "/generate")
     public ResponseEntity<byte[]> generatePattern(
+            @RequestParam final double needleSize,
             @RequestParam final int nbStitch,
             @RequestParam final int nbRow,
             @RequestParam final String name,
             @RequestParam final BodyLengthEnum bodyLengthEnum,
             @RequestParam final SleeveLengthEnum sleeveLengthEnum,
             @RequestParam final BodyWidthEnum bodyWidthEnum){
-        final GeneratedPattern pattern = new GeneratedPattern(new PatternVariables(6.0, nbStitch, nbRow, 150, 150, name, bodyLengthEnum, sleeveLengthEnum, bodyWidthEnum), request.getLocale().getLanguage());
+        final GeneratedPattern pattern = new GeneratedPattern(new PatternVariables(needleSize, nbStitch, nbRow, 150, 150, name, bodyLengthEnum, sleeveLengthEnum, bodyWidthEnum), request.getLocale().getLanguage());
         final byte[] pdf = new PDF().generateWithElement(pattern);
         return ResponseEntity.ok(pdf);
     }

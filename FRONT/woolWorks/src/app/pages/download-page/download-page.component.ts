@@ -35,6 +35,7 @@ export class DownloadPageComponent {
 
 
   download() {
+    console.log(this.generatePatternParams)
     this.patternName = Utils.toFileName(this.patternName);
     this.generatePatternParams.name = this.patternName.trim() == '' ? this.defaultPatternName : this.patternName.trim()    
     this.patternService

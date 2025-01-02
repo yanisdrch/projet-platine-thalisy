@@ -7,6 +7,7 @@ export interface GeneratePatternParams {
   nbRow?: number;
   yarnWidth?: number;
   yarnHeight?: number;
+  needleSize?: number;
   name?: string;
   bodyWidthEnum?: SizeWidth;
   bodyLengthEnum?: Size;

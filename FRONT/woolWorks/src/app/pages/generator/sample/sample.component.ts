@@ -30,6 +30,10 @@ export class SampleComponent {
     Validators.required,
     this.greaterThanValidator(2),
   ]);
+  needlesFormControl: FormControl = new FormControl("", [
+    Validators.required,
+    this.greaterThanValidator(0),
+  ]);
 
   constructor(private router: Router, private route: ActivatedRoute) { }
 
@@ -45,6 +49,9 @@ export class SampleComponent {
     }
     if (this.generatePatternParams.yarnHeight) {
       this.heightFormControl.setValue(this.generatePatternParams.yarnHeight);
+    }
+    if (this.generatePatternParams.needleSize) {
+      this.needlesFormControl.setValue(this.generatePatternParams.needleSize);
     }
   }
 

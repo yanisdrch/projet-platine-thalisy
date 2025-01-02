@@ -38,6 +38,7 @@ export class Utils {
 
   static mapQueryParamsToGeneratePatternParams(queryParams: { [key: string]: any }): GeneratePatternParams {
     return {
+      needleSize: parseFloat(queryParams['needleSize']),
       type: queryParams['type'],
       nbStitch: queryParams['nbStitch'] ? +queryParams['nbStitch'] : undefined,
       nbRow: queryParams['nbRow'] ? +queryParams['nbRow'] : undefined,

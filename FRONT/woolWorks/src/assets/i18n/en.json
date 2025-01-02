@@ -46,6 +46,7 @@
     "numberRows.format": "The number of rows has to be greater than 4",
     "width.format": "The width has to be greater than 2cm",
     "height.format": "The height has to be greater than 2cm",
+    "needles.format": "The needles size has to be greater than 2cm",
     "update.username": "An error occurred while updating the username.",
     "download": "An error occurred while downloading the pattern.",
     "required": "This field is required",
@@ -94,6 +95,7 @@
       "rowNumberInputLabel": "Number of rows",
       "stitchSizeInputLabel": "Width",
       "rowSizeInputLabel": "Height",
+      "needlesInputLabel": "Needles size",
       "submit": "Generate",
       "name": "Yarn"
     },
@@ -163,7 +165,7 @@
     "disconnect": "Log Out",
     "home": "Home",
     "generator": "Pattern Generator",
-    "shared": "Share Patterns",
+    "shared": "Shared Patterns",
     "add.pattern": "Add a pattern"
   },
   "size": {

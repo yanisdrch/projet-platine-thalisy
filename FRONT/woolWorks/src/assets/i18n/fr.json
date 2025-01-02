@@ -53,6 +53,7 @@
     "numberRows.format": "Le nombre de rangs doit être plus grand que 4",
     "width.format": "La largeur doit être plus grande que 2cm",
     "height.format": "La hauteur doit être plus grande que 2cm",
+    "needles.format": "La taille des aiguilles doit être plus grande que 0",
     "update.username": "Erreur lors de la modification du prénom",
     "download": "Erreur lors du téléchargement du patron.",
     "required": "Ce champ est requis",
@@ -138,6 +139,7 @@
       "rowNumberInputLabel": "Nombre de rangs",
       "stitchSizeInputLabel": "Largeur",
       "rowSizeInputLabel": "Hauteur",
+      "needlesInputLabel": "Taille des aiguilles",
       "submit": "Générer",
       "name": "Fil"
     },
