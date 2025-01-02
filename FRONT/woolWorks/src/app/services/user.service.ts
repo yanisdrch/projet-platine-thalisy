@@ -11,7 +11,7 @@ import { User } from '../models/User.model';
 export class UserService {
   private URL = environment.apiURL + "user";
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getCurrentUser(): Observable<User> {
     return this.http.get<User>(this.URL).pipe(
@@ -25,12 +25,14 @@ export class UserService {
     );
   }
 
-  private handleError(error: any) {    
+  private handleError(error: any) {
     let errorMessage = '';
     if (error.status === 404) {
       errorMessage = 'error.user.404';
     } else if (error.status === 401) {
       errorMessage = 'error.user.unauthorized';
+    } else if (error.status === 400) {
+      errorMessage = 'error.subscribe.400';
     } else {
       errorMessage = 'error.default';
     }

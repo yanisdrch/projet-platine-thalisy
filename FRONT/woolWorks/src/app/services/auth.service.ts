@@ -47,7 +47,10 @@ export class AuthService {
       errorMessage = 'error.login.401';
     } else if (error.status === 409) {
       errorMessage = 'error.subscribe.409';
-    } else {
+    } else if (error.status === 400) {
+      errorMessage = 'error.subscribe.400';
+    }
+    else {
       errorMessage = 'error.default';
     }
     return throwError(errorMessage);

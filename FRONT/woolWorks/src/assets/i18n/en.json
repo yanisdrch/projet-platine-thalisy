@@ -50,7 +50,9 @@
     "download": "An error occurred while downloading the pattern.",
     "required": "This field is required",
     "createPattern": "An error occured while creating the pattern",
-    "add.comment.rating": "Entrer a rating"
+    "add.comment.rating": "Entrer a rating",
+    "subscribe.400": "One of the fields is incorrect",
+    "password.format": "The password cannot be empty"
   },
   "success": {
     "update.username": "Your username has been updated.",
