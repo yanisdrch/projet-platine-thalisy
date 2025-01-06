@@ -145,8 +145,6 @@ class PatternControllerTest {
         MockMultipartFile imageFile = new MockMultipartFile("image", "image.jpg", "image/jpeg", "test".getBytes());
         MockMultipartFile pdfFile = new MockMultipartFile("pdf", "test.pdf", "application/pdf", "test".getBytes());
 
-        when(storageService.uploadImage(any())).thenReturn("https://test-url/storage/v1/object/public/images/test.jpg");
-        when(storageService.uploadPdf(any())).thenReturn("https://test-url/storage/v1/object/public/patterns/test.pdf");
         when(patternService.updatePattern(any(UpdatePattern.class))).thenReturn(pattern);
 
         mockMvc.perform(MockMvcRequestBuilders
@@ -158,6 +156,8 @@ class PatternControllerTest {
                 .param("description", pattern.getDescription())
                 .param("type", pattern.getType().toString())
                 .param("difficulty", pattern.getDifficulty().toString())
+                .param("imageUrl", pattern.getImageUrl().toString())
+                .param("pdfUrl", pattern.getPdfUrl())
                 .contentType(MediaType.MULTIPART_FORM_DATA)
                 .with(request -> {
                     request.setMethod("PUT");

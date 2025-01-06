@@ -22,7 +22,8 @@ describe('CardCommentsComponent', () => {
     user: {
       id: 1,
       username: 'name',
-      email: 'email'
+      email: 'email',
+      imageUrl: "ahhhh"
     }
   }
 

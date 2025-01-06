@@ -1,5 +1,9 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Router } from '@angular/router';
+import { User } from 'src/app/models/User.model';
+import { UserStateService } from 'src/app/services/user-state-service.service';
+import { UserService } from 'src/app/services/user.service';
+import { Utils } from 'src/app/utils/utils';
 
 @Component({
   selector: 'app-header',
@@ -9,11 +13,16 @@ import { Router } from '@angular/router';
 export class HeaderComponent {
   @Output() toggleSidenav = new EventEmitter<void>();
   isProfileOpen = false;
+  user!: User;
 
-  constructor(private router: Router) {
-    this.router.events.subscribe(event => {
-      if (event.constructor.name === "NavigationEnd") {
-        this.isProfileOpen = this.router.url === '/profile';
+  constructor(private router: Router, private userService: UserService, private userStateService: UserStateService) {
+  }
+
+  ngOnInit() {
+    this.getUser();
+    this.userStateService.user$.subscribe((updatedUser) => {
+      if (updatedUser) {
+        this.user = updatedUser;
       }
     });
   }
@@ -23,6 +32,15 @@ export class HeaderComponent {
   }
 
   goToProfilePage() {
-    this.router.navigate(['/profile']);
+    this.router.navigate(['/my-pattern']);
+  }
+
+  getUser() {
+    this.userService.getCurrentUser().subscribe({
+      next: (response) => {
+        Utils.saveUserInLocalStorage(response);
+        this.user = response;
+      }
+    });
   }
 }

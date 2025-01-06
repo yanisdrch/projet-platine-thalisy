@@ -37,6 +37,7 @@ export class AuthService {
 
   disconnect() {
     sessionStorage.removeItem('access_token');
+    localStorage.removeItem('user');
   }
 
   private handleError(error: any) {

@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Page } from '../models/page.model';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
@@ -18,7 +18,6 @@ export class PatternService {
 
   generatePattern(params: { [key: string]: any }): Observable<Blob> {    
     const queryString = new URLSearchParams(params).toString();    
-
     return this.http.post(`${this.URL}/generate?${queryString}`, {}, { responseType: 'blob' }).pipe(
       map((response: Blob) => response as Blob)
     );
@@ -59,17 +58,6 @@ export class PatternService {
     formData.append('pdfUrl', pattern.pdfUrl);
 
     return this.http.post<Pattern>(`${this.URL}`, formData, {
-    });
-  }
-
-  uploadFile(file: File, fileType: string): Observable<string> {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('fileType', fileType);
-    
-    return this.http.post(`${this.URL}/upload`, formData, {
-      responseType: 'text',
-      headers: new HttpHeaders().delete('Content-Type') 
     });
   }
 }

@@ -125,7 +125,8 @@
     "home": "Accueil",
     "generator": "Générateur de patrons",
     "shared": "Partage de patrons",
-    "add.pattern": "Ajouter un patron"
+    "add.pattern": "Ajouter un patron",
+    "settings": "Paramètres"
   },
   "generator": {
     "clothingType": {
@@ -247,7 +248,8 @@
     "support": "support",
     "contact": "Contact",
     "follow": "Suivez-nous",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "myPattern": "Mes patrons"
   },
   "contact": {
     "sent": "Votre message a bien été envoyé",
@@ -257,5 +259,9 @@
     },
     "title": "Contactez-nous",
     "content": "Completez le formulaire, et envoyez nous un message, afin de permettre à l'équipe de Thalisy de vous aider."
+  },
+  "myPattern": {
+    "total": "Patrons",
+    "rating": "en moyenne"
   }
 }

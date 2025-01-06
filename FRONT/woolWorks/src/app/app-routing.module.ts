@@ -13,6 +13,7 @@ import { DetailSharedPatternComponent } from './pages/detail-shared-pattern/deta
 import { AddPatternPageComponent } from './pages/add-pattern-page/add-pattern-page.component';
 import { ClothingTypeGeneratorPageComponent } from './pages/generator/clothing-type-generator-page/clothing-type-generator-page.component';
 import { ContactComponent } from './pages/contact/contact.component';
+import { MyPatternComponent } from './pages/my-pattern/my-pattern.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full'},
@@ -28,6 +29,8 @@ const routes: Routes = [
   { path: 'detail/shared', component: DetailSharedPatternComponent, canActivate: [authGuard] },
   { path: 'add-pattern', component: AddPatternPageComponent, canActivate: [authGuard] }, 
   { path: 'contact', component: ContactComponent, canActivate: [authGuard] },
+  { path: 'my-pattern', component: MyPatternComponent, canActivate: [authGuard] },
+  { path: 'user-pattern', component: MyPatternComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '/login' }
 ];
 

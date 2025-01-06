@@ -148,19 +148,26 @@ public class AuthenticationService {
     }
 
     public MyUserAuthentication updateUser(UpdateRequest request, MyUserAuthentication user) {
-        if (request.getUsername() == null || request.getUsername().trim().isEmpty() ||
-                request.getPassword() == null || request.getPassword().trim().isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing required fields");
-        }
         if (user == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
         }
-        if (request.getUsername() != null) {
+        if (!request.getUsername().isEmpty()) {
             user.setUsername(request.getUsername().trim());
         }
         if (!request.getPassword().isEmpty()) {
                 user.setPassword(passwordEncoder.encode(request.getPassword()));
         }
+        if (!request.getImageUrl().isEmpty()) {
+            user.setImageUrl(request.getImageUrl());
+        }
         return repository.save(user);
+    }
+
+    public MyUserAuthentication getUserById(Long id) {
+        Optional<MyUserAuthentication> user = repository.findById(id);
+        if (!user.isPresent()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found: " + id);
+        }
+        return user.get();
     }
 }

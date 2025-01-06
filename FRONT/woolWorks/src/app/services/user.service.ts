@@ -9,6 +9,7 @@ import { User } from '../models/User.model';
   providedIn: 'root'
 })
 export class UserService {
+
   private URL = environment.apiURL + "user";
 
   constructor(private http: HttpClient) { }
@@ -21,6 +22,12 @@ export class UserService {
 
   updateUser(request: UpdateRequest): Observable<User> {
     return this.http.post<User>(this.URL, request).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  getUserById(idUser: number) {
+    return this.http.get<User>(`${this.URL}/${idUser}`).pipe(
       catchError(this.handleError)
     );
   }

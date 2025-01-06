@@ -35,8 +35,6 @@ import com.platine.woolworks.pattern.model.UpdatePattern;
 import com.platine.woolworks.pattern.model.dto.PatternDto;
 import com.platine.woolworks.pattern.model.dto.PatternSimplifyDto;
 import com.platine.woolworks.pattern.service.PatternService;
-import com.platine.woolworks.pattern.service.StorageService;
-
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -48,8 +46,6 @@ public class PatternController {
 
     @Autowired
     private PatternService patternService;
-    @Autowired
-    private StorageService storageService;
 
     @Autowired
     private HttpServletRequest request;
@@ -135,25 +131,14 @@ public class PatternController {
         @RequestParam(value = "pdfUrl", required = false) String pdfUrl,
         @AuthenticationPrincipal MyUserAuthentication user) throws IOException {
 
-        String finalImageUrl = imageUrl;
-        String finalPdfUrl = pdfUrl;
-
-        if (image != null) {
-            finalImageUrl = storageService.uploadImage(image);
-        }
-
-        if (pdf != null) {
-            finalPdfUrl = storageService.uploadPdf(pdf);
-        }
-
         CreatePattern createPattern = CreatePattern.builder()
             .name(name)
             .description(description)
             .user(user)
             .type(TypePattern.valueOf(type))
             .difficulty(Difficulty.valueOf(difficulty))
-            .imageUrl(finalImageUrl)
-            .pdfUrl(finalPdfUrl)
+            .imageUrl(imageUrl)
+            .pdfUrl(pdfUrl)
             .build();
 
         Pattern pattern = patternService.createPattern(createPattern);
@@ -172,18 +157,8 @@ public class PatternController {
         @RequestParam(value = "name", required = false) String name,
         @RequestParam(value = "description", required=  false) String description,
         @RequestParam(value = "type", required = false) String type,
-        @RequestParam(value = "image", required = false) MultipartFile image,
-        @RequestParam(value = "pdf", required = false)  MultipartFile pdf) throws IOException {
-
-        String imageUrl = null;
-        String pdfUrl = null;
-
-        if (image != null) {
-            imageUrl = storageService.uploadImage(image);
-        }
-        if (pdf != null) {
-            pdfUrl = storageService.uploadPdf(pdf);
-        }
+        @RequestParam(value = "imageUrl", required = false) String imageUrl,
+        @RequestParam(value = "pdfUrl", required = false)  String pdfUrl) throws IOException {
 
         UpdatePattern updatePattern = UpdatePattern.builder()
             .id(id)
@@ -208,30 +183,5 @@ public class PatternController {
     public ResponseEntity<PatternDto> deletePattern(@PathVariable Long id){
         final Pattern pattern = patternService.deletePattern(id);
         return ResponseEntity.ok(PatternDto.fromPattern(pattern));
-    }
-
-    @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @Operation(summary = "Upload a file")
-    @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "File uploaded successfully"),
-        @ApiResponse(responseCode = "400", description = "Invalid request"),
-        @ApiResponse(responseCode = "500", description = "Internal server error")
-    })
-    public ResponseEntity<String> uploadFile(
-        @RequestParam("file") MultipartFile file,
-        @RequestParam("fileType") String fileType) {
-        try {
-            String url;
-            if ("image".equals(fileType)) {
-                url = storageService.uploadImage(file);
-            } else if ("pdf".equals(fileType)) {
-                url = storageService.uploadPdf(file);
-            } else {
-                return ResponseEntity.badRequest().body("Invalid file type");
-            }
-            return ResponseEntity.ok(url);
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Error uploading file: " + e.getMessage());
-        }
     }
 }

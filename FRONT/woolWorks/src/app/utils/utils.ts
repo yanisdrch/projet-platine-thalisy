@@ -2,6 +2,7 @@ import { ValidatorFn, AbstractControl } from "@angular/forms";
 import { GeneratePatternParams } from "../models/GeneratePatternParam.model";
 import { Size } from "../models/pattern/Size.model";
 import { SizeWidth } from "../models/pattern/SizeWidth.model";
+import { User } from "../models/User.model";
 
 export class Utils {
     static downloadFile(data: Blob, filename: string, fileType: string) {        
@@ -52,6 +53,18 @@ export class Utils {
 
   static toFileName(name : string) {
     return name.trim().split(' ').join('_').toLowerCase();
+  }
+
+  static saveUserInLocalStorage(user: User) {
+    localStorage.setItem('user', JSON.stringify(user));
+  }
+
+  static getUserFromLocalStorage(): User {
+    return JSON.parse(localStorage.getItem('user') || '{}');
+  }
+
+  static changeUserInLocalStorage(user: User) {
+    localStorage.setItem('user', JSON.stringify(user));
   }
   
   static customEmailValidator(): ValidatorFn {

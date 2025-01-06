@@ -12,7 +12,7 @@
                             <h1>
                                 {{ pattern.name }}
                             </h1>
-                            <p>
+                            <p class="pattern-author clickable" (click)="clickProfil(pattern.user.id)">
                                 {{ pattern.user.username }}
                             </p>
                             <div class="info-detail">

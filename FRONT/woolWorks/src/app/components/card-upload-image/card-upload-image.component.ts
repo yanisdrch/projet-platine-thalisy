@@ -8,6 +8,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export class CardUploadImageComponent {
   imageUrl!: string;
   @Output() imageChange = new EventEmitter<File>();
+  @Input() title!: string;
 
   onImageSelected(event: Event): void {
     const input = event.target as HTMLInputElement;

@@ -15,7 +15,8 @@ export class NavbarComponent {
     { name: 'navbar.home', icon: 'home', route: '/home' },
     { name: 'navbar.generator', icon: 'build', route: '/generator-clothing-type' },
     { name: 'navbar.shared', icon: 'search', route: '/shared' },
-    { name: 'navbar.add.pattern', icon: 'add', route: '/add-pattern' }
+    { name: 'navbar.add.pattern', icon: 'add', route: '/add-pattern' },
+    { name: 'navbar.settings', icon: 'settings', route: '/profile' }
   ];
 
   constructor(private router: Router, private authService: AuthService) { }

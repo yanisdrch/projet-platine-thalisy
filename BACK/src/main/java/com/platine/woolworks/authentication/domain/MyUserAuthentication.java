@@ -18,6 +18,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 /**
  * Represents user authentication details.
@@ -50,6 +52,9 @@ public class MyUserAuthentication implements UserDetails {
     private String email;
 
     private String resetToken;
+
+    @JsonProperty("image")
+    private String imageUrl;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

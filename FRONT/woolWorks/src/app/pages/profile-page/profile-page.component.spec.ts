@@ -4,8 +4,9 @@ import { UserService } from 'src/app/services/user.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 import { TranslateService } from '@ngx-translate/core';
 import { AppModule } from 'src/app/app.module';
-import { of, throwError } from 'rxjs';
+import { throwError } from 'rxjs';
 import { PagesModule } from '../pages.module';
+import { User } from 'src/app/models/User.model';
 
 describe('ProfilePageComponent', () => {
   let component: ProfilePageComponent;
@@ -13,6 +14,12 @@ describe('ProfilePageComponent', () => {
   let userService: UserService;
   let snackBarService: SnackBarService;
   let translateService: TranslateService;
+    const mockUser: User = {
+      id: 1,
+      username: 'mockUsername',
+      email: 'mockEmail@example.com',
+      imageUrl: "aaaa"
+    };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -34,15 +41,6 @@ describe('ProfilePageComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should handle error when loading user info', () => {
-    spyOn(userService, 'getCurrentUser').and.returnValue(throwError(() => 'error'));
-    spyOn(snackBarService, 'openSnackBarError');
-    
-    component.ngOnInit();
-
-    expect(snackBarService.openSnackBarError).toHaveBeenCalledWith('error.default');
-  });
-
   it('should select category', () => {
     component.selectCategory('security');
     expect(component.selectedCategory).toBe('security');
@@ -55,38 +53,35 @@ describe('ProfilePageComponent', () => {
   });
 
   it('should toggle username edit mode', () => {
-    component.username = 'testUser';
+    component.isEditingUsername = false
+    component.user.username = 'testUser';
     component.toggleUsernameEdit();
-    
     expect(component.isEditingUsername).toBeTrue();
-    expect(component.tempUsername).toBe('testUser');
-
+    expect(component.userUpdateRequest.username).toBe('testUser');
     component.toggleUsernameEdit();
     expect(component.isEditingUsername).toBeFalse();
   });
 
   it('should cancel username edit', () => {
-    component.username = 'originalName';
-    component.tempUsername = 'newName';
+    component.user.username = 'originalName';
+    component.userUpdateRequest.username = 'newName';
     component.isEditingUsername = true;
 
     component.cancelEdit();
 
     expect(component.isEditingUsername).toBeFalse();
-    expect(component.tempUsername).toBe('originalName');
+    expect(component.userUpdateRequest.username).toBe('originalName');
   });
 
   it('should handle empty username update', () => {
-    component.tempUsername = '';
+    component.userUpdateRequest.username = '   ';
     spyOn(snackBarService, 'openSnackBarError');
-
     component.updateUsername();
-
     expect(snackBarService.openSnackBarError).toHaveBeenCalledWith('error.empty');
   });
 
   it('should handle username update error', () => {
-    component.tempUsername = 'newUsername';
+    component.userUpdateRequest.username = 'newUsername';
     component.currentPassword = 'password';
     
     spyOn(userService, 'updateUser').and.returnValue(throwError(() => 'error'));
@@ -98,7 +93,7 @@ describe('ProfilePageComponent', () => {
   });
 
   it('should handle password mismatch', () => {
-    component.newPassword = 'password1';
+    component.userUpdateRequest.password = 'password1';
     component.confirmPassword = 'password2';
     
     spyOn(snackBarService, 'openSnackBarError');
@@ -109,7 +104,7 @@ describe('ProfilePageComponent', () => {
   });
 
   it('should handle empty password fields', () => {
-    component.newPassword = '';
+    component.userUpdateRequest.password = '';
     component.confirmPassword = '';
     
     spyOn(snackBarService, 'openSnackBarError');

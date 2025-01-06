@@ -19,6 +19,7 @@ describe('SharedPageComponent', () => {
     id: 1,
     username: 'mockUsername',
     email: 'mockEmail@example.com',
+    imageUrl: "aaaa"
   };
 
   const mockPdfBlob = new Blob(
@@ -48,7 +49,7 @@ describe('SharedPageComponent', () => {
       imports: [AppModule],
       providers: [PatternService, Router]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(SharedPageComponent);
     component = fixture.componentInstance;
@@ -125,9 +126,9 @@ describe('SharedPageComponent', () => {
   it('should call getAllPatterns in onSearchChange', fakeAsync(() => {
     spyOn(component, 'getAllPatterns');
     component.onSearchChange('hard');
-    tick(300); 
+    tick(300);
     expect(component.getAllPatterns).toHaveBeenCalled();
-  }));  
+  }));
 
   it('should call getAllPatterns in onDifficultyChange', () => {
     spyOn(component, 'getAllPatterns');
@@ -139,8 +140,8 @@ describe('SharedPageComponent', () => {
     spyOn(component, 'getAllPatterns');
     component.onPatternTypeChange("sweater");
     expect(component.getAllPatterns).toHaveBeenCalled();
-  }); 
-  
+  });
+
   it('should call router in clickPattern', () => {
     spyOn(router, 'navigate');
     component.clickPattern(1);

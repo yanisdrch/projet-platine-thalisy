@@ -19,6 +19,7 @@ export class FooterComponent {
     {
       label: 'footer.personal', list: [
         { label: 'footer.profile', path: '/profile' },
+        { label: 'footer.myPattern', path: '/my-pattern' },
       ]
     },
     {

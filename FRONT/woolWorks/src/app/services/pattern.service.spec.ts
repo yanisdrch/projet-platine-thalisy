@@ -14,6 +14,7 @@ describe('PatternService', () => {
     id: 1,
     username: 'mockUsername',
     email: 'mockEmail@example.com',
+    imageUrl: 'ahhh'
   };
 
   const mockPdfBlob = new Blob(

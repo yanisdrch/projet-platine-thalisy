@@ -38,6 +38,7 @@ describe('CommentService', () => {
         id: 1,
         username: 'test',
         email: '',
+        imageUrl: "aaaa"
       },
     };
 

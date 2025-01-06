@@ -188,6 +188,34 @@ p {
   }
 }
 
+.image-container {
+  display: flex;
+
+  .profile-image {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 100%;
+  }
+
+  .card-upload-image {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+
+    app-card-upload-image {
+      .image-preview-container {
+        .image-upload-preview {
+          width: 8rem;
+          height: 8rem;
+        }
+      }
+    }
+  }
+}
+
+
+
+
 .language-display {
   display: flex;
   gap: 0.5rem;

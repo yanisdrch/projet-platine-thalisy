@@ -8,8 +8,9 @@ import { TypePattern } from 'src/app/models/pattern/typePattern.model';
 import { Difficulty } from 'src/app/models/pattern/difficulty.model';
 import { PatternService } from 'src/app/services/pattern.service';
 import { User } from 'src/app/models/User.model';
-import { of, throwError } from 'rxjs';
+import { of } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { FileService } from 'src/app/services/file.service';
 
 describe('AddPatternPageComponent', () => {
   let component: AddPatternPageComponent;
@@ -17,11 +18,13 @@ describe('AddPatternPageComponent', () => {
   let router: Router;
   let snackBarService: SnackBarService;
   let patternService: PatternService;
+  let fileService: FileService;
 
   const mockUser: User = {
     id: 1,
     username: 'mockUsername',
     email: 'mockEmail@example.com',
+    imageUrl: "ahhhh"
   };
 
   const mockPdfBlob = new Blob(
@@ -56,7 +59,8 @@ describe('AddPatternPageComponent', () => {
         {
           provide: MatSnackBar,
           useValue: jasmine.createSpyObj('MatSnackBar', ['open'])
-        }
+        },
+        FileService
       ]
     })
     .compileComponents();
@@ -66,6 +70,7 @@ describe('AddPatternPageComponent', () => {
     router = TestBed.inject(Router);
     snackBarService = TestBed.inject(SnackBarService);
     patternService = TestBed.inject(PatternService);
+    fileService = TestBed.inject(FileService);
     fixture.detectChanges();
   });
 
@@ -107,7 +112,7 @@ describe('AddPatternPageComponent', () => {
     component.typeFormControl.setValue('');
     expect(component.isDisabled).toBeTrue();
   });
-
+  
   it('should create the pattern', async () => {
     component.name = 'name';
     component.description = 'description';
@@ -118,7 +123,7 @@ describe('AddPatternPageComponent', () => {
 
     const mockImageUrl = 'image-url';
 
-    spyOn(patternService, 'uploadFile').and.returnValue(of(mockImageUrl));
+    spyOn(fileService, 'uploadFile').and.returnValue(of(mockImageUrl));
     spyOn(patternService, 'createPattern').and.returnValue(of(mockPattern));
     spyOn(router, 'navigate');
     spyOn(snackBarService, 'openSnackBarSuccess');
@@ -126,7 +131,7 @@ describe('AddPatternPageComponent', () => {
     await component.createPattern();
 
     expect(component.isLoading).toBeFalse();
-    expect(patternService.uploadFile).toHaveBeenCalledTimes(2);
+    expect(fileService.uploadFile).toHaveBeenCalledTimes(2);
     expect(patternService.createPattern).toHaveBeenCalledWith({
         name: component.name,
         description: component.description,
@@ -146,8 +151,6 @@ describe('AddPatternPageComponent', () => {
     component.imageFile = new File([''], 'image');
     component.type = TypePattern.SWEATER;
     component.difficulty = Difficulty.BEGINNER;
-
-    spyOn(patternService, 'uploadFile').and.returnValue(throwError(() => new Error('error')));
     spyOn(snackBarService, 'openSnackBarError');
 
     await component.createPattern();

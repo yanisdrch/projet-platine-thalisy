@@ -176,7 +176,8 @@
     "home": "Home",
     "generator": "Pattern Generator",
     "shared": "Shared Patterns",
-    "add.pattern": "Add a pattern"
+    "add.pattern": "Add a pattern",
+    "settings": "Settings"
   },
   "size": {
     "SHORT": "Short (55 cm)",
@@ -198,15 +199,16 @@
   },
   "footer": {
     "pattern": "Patterns",
-    "generator": "Pattern Generator",
-    "shared": "Pattern Sharing",
+    "generator": "Pattern generator",
+    "shared": "Pattern sharing",
     "search": "Search for a pattern",
-    "personal": "Personal Space",
-    "profile": "Manage My Profile",
+    "personal": "Personal space",
+    "profile": "Manage my profile",
     "support": "Support",
     "contact": "Contact",
-    "follow": "Follow Us",
-    "instagram": "Instagram"
+    "follow": "Follow us",
+    "instagram": "Instagram",
+    "myPattern": "My patterns"
   },
   "contact": {
     "sent": "Your message has been sent",
@@ -216,5 +218,9 @@
     }, 
     "title": "Contact us",
     "content": "Complete the form, and send us a message, to allow the Thalisy team to help you."
+  },
+  "myPattern": {
+    "total": "Patterns",
+    "rating": "Rating"
   }
 }

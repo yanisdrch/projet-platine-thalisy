@@ -22,6 +22,7 @@ describe('DetailSharedPatternComponent', () => {
     id: 1,
     username: 'mockUsername',
     email: 'mockEmail@example.com',
+    imageUrl: "aaaaahhh"
   };
 
   const mockPattern = {

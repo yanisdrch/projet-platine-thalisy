@@ -41,6 +41,12 @@
                     .info-detail {
                         padding-top: 2rem;
                     }
+
+                    .pattern-author {
+                        &:hover {
+                            text-decoration: underline;
+                        }
+                    }
                 }
             }
         }

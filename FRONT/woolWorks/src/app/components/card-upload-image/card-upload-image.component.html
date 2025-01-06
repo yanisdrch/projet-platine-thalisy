@@ -6,5 +6,5 @@
         <img *ngIf="imageUrl" [src]="imageUrl" alt="Image Preview" />
     </div>
     <input id="imageUpload" type="file" accept="image/*" hidden (change)="onImageSelected($event)" />
-    <label>{{ 'shared.create.image' | translate }}*</label>
+    <label *ngIf="title">{{ title | translate }}*</label>
 </div>

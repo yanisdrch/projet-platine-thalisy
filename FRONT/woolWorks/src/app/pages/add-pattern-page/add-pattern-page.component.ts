@@ -7,6 +7,7 @@ import { TypePattern } from 'src/app/models/pattern/typePattern.model';
 import { PatternService } from 'src/app/services/pattern.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 import { firstValueFrom } from 'rxjs';
+import { FileService } from 'src/app/services/file.service';
 
 @Component({
   selector: 'app-add-pattern-page',
@@ -47,7 +48,7 @@ export class AddPatternPageComponent {
   pdfFileError: boolean = false;
   imageFileError: boolean = false;
 
-  constructor(private patternService: PatternService, private snackBarService: SnackBarService, private router: Router) { }
+  constructor(private patternService: PatternService, private snackBarService: SnackBarService, private router: Router, private fileService: FileService) { }
 
   addPattern(): void {    
     if (this.isDisabled) {
@@ -84,10 +85,10 @@ export class AddPatternPageComponent {
       this.isLoading = true;
 
       if (this.imageFile) {
-        this.imageUrl = await firstValueFrom(this.patternService.uploadFile(this.imageFile, 'image'));
+        this.imageUrl = await firstValueFrom(this.fileService.uploadFile(this.imageFile, 'image'));
       }
       if (this.pdfFile) {
-        this.pdfUrl = await firstValueFrom(this.patternService.uploadFile(this.pdfFile, 'pdf'));
+        this.pdfUrl = await firstValueFrom(this.fileService.uploadFile(this.pdfFile, 'pdf'));
       }
 
       const createPattern: CreatePattern = {
