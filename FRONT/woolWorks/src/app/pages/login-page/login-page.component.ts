@@ -3,6 +3,7 @@ import { FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
+import { Utils } from 'src/app/utils/utils';
 
 @Component({
   selector: 'app-login-page',
@@ -15,7 +16,7 @@ export class LoginPageComponent {
   email: string = ''
   password: string = ''
   confirmPassword: string = ''
-  emailFormControl = new FormControl('', [Validators.email]);
+  emailFormControl = new FormControl('', [Utils.customEmailValidator()]);
 
   constructor(private authService: AuthService, private router: Router, private snackBarService: SnackBarService) { }
 

@@ -3,6 +3,7 @@ import { FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ResetPasswordService } from 'src/app/services/reset-password.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
+import { Utils } from 'src/app/utils/utils';
 
 @Component({
   selector: 'app-password-reset-request-page',
@@ -12,7 +13,7 @@ import { SnackBarService } from 'src/app/services/snack-bar.service';
 })
 export class PasswordResetRequestPageComponent {
   email: string = '';
-  emailFormControl = new FormControl('', [Validators.email]);
+  emailFormControl = new FormControl('', [Utils.customEmailValidator()]);
   alreadySent = false
   constructor(private resetPasswordService: ResetPasswordService, private snackBarService: SnackBarService, private router: Router) {}
 

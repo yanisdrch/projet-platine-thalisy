@@ -65,7 +65,7 @@ public class AuthenticationService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing required fields");
         }
         if (!Utils.isValidEmail(request.email())) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email format: " + request.email());
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid email format: " + request.email());
         }
         if (repository.findByEmail(request.email().toLowerCase()).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already exists: " + request.email());

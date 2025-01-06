@@ -216,7 +216,7 @@ class AuthenticationServiceTest {
         ResponseStatusException exception = assertThrows(ResponseStatusException.class, () -> {
             authenticationService.register(request);
         });
-        assertEquals(HttpStatus.UNAUTHORIZED, exception.getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST, exception.getStatusCode());
         assertEquals("Invalid email format: invalid-email", exception.getReason());
     }
     

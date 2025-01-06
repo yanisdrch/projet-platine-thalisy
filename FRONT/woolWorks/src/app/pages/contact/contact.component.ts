@@ -3,6 +3,7 @@ import { FormControl, Validators } from '@angular/forms';
 import { Contact } from 'src/app/models/contact.model';
 import { ContactService } from 'src/app/services/contact.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
+import { Utils } from 'src/app/utils/utils';
 
 @Component({
   selector: 'app-contact',
@@ -23,7 +24,7 @@ export class ContactComponent {
     "contact.object.generator",
     "contact.object.sharing"
   ]
-  emailFormControl = new FormControl('', [Validators.email, Validators.required]);
+  emailFormControl = new FormControl('', [Utils.customEmailValidator(), Validators.required]);
   messageFormControl = new FormControl('', [Validators.required])
   objectFormControl = new FormControl('', [Validators.required])
   nameFormControl = new FormControl('', [Validators.required])

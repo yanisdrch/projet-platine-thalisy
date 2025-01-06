@@ -1,3 +1,4 @@
+import { ValidatorFn, AbstractControl } from "@angular/forms";
 import { GeneratePatternParams } from "../models/GeneratePatternParam.model";
 import { Size } from "../models/pattern/Size.model";
 import { SizeWidth } from "../models/pattern/SizeWidth.model";
@@ -53,4 +54,11 @@ export class Utils {
     return name.trim().split(' ').join('_').toLowerCase();
   }
   
+  static customEmailValidator(): ValidatorFn {
+    const emailRegex = /^[a-zA-Z0-9_+&*-]+(?:\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,7}$/;
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const isValid = emailRegex.test(control.value);
+      return isValid ? null : { customEmail: 'Invalid email format' };
+    };
+  }
 }
