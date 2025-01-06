@@ -109,6 +109,16 @@
       "height.information": "The desired garment body height from top to bottom",
       "sleeve.information": "The desired sleeve length from shoulder to wrist",
       "empty.information": "Click on a dropdown menu to get more information"
+    },
+    "collar": {
+      "name": "collar",
+      "round": "Round neck",
+      "v": "V-neck",
+      "turtle": "Turleneck",
+      "round.information": "A round neck is a circular neckline that sits close to the base of the neck, commonly seen in t-shirts and sweaters.",
+      "v.information": "A V-neck is a neckline shaped like the letter \"V\" plunging downwards from the shoulders to the chest.",
+      "turtle.information": "A turtleneck is a high neckline that covers most or all of the neck, often folded down for a classic look.",
+      "empty.information": "Click on an option to get more information"
     }
   },
   "download": {

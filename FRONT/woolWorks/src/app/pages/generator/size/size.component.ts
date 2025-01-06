@@ -14,7 +14,8 @@ import { SizeWidth } from 'src/app/models/pattern/SizeWidth.model';
 })
 export class SizeComponent {
   @Input() generatePatternParams!: GeneratePatternParams;
-  @Output() switchComponent = new EventEmitter<void>();
+  @Output() switchComponentLeft = new EventEmitter<void>();
+  @Output() switchComponentRight = new EventEmitter<void>();
 
   sizeOptions = Object.values(Size);
   sizeValues = Object.keys(Size);
@@ -64,8 +65,12 @@ export class SizeComponent {
     }
   }
 
-  clickArrow() {
-    this.switchComponent.emit();
+  clickArrowLeft() {
+    this.switchComponentLeft.emit();
+  }
+
+  clickArrowRight() {
+    this.switchComponentRight.emit();
   }
 
   isDisabled() {

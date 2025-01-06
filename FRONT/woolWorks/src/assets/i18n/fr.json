@@ -153,6 +153,16 @@
       "height.information": "La hauteur du corps du vêtement souhaité de haut en bas",
       "sleeve.information": "La longueur de la manche souhaitée de l'épaule au poignet",
       "empty.information": "Cliquez sur un menu déroulant pour obtenir plus d’informations"
+    },
+    "collar": {
+      "name": "col",
+      "round": "Col rond",
+      "v": "Col en V",
+      "turtle": "Col roulé",
+      "round.information": "Un col rond est une encolure circulaire qui repose près de la base du cou, souvent utilisée dans les t-shirts et les pulls.",
+      "v.information": "Un col en V est une encolure en forme de lettre \"V\" qui descend vers la poitrine depuis les épaules.",
+      "turtle.information": "Un col roulé est une encolure haute qui couvre la totalité ou une grande partie du cou, souvent repliée pour un style classique.",
+      "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
     }
   },
   "download": {

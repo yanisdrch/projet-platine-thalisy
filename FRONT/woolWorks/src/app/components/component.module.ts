@@ -36,6 +36,8 @@ import { EditorComponent } from './editor/editor.component';
 import { NgxEditorModule } from 'ngx-editor';
 import { FileUploadComponent } from './file-upload/file-upload.component';
 import { CardUploadImageComponent } from './card-upload-image/card-upload-image.component';
+import { OptionSelectComponent } from './option-select/option-select.component';
+import { OptionSelectClusterComponent } from './option-select-cluster/option-select-cluster.component';
 
 @NgModule({
   declarations: [
@@ -61,7 +63,14 @@ import { CardUploadImageComponent } from './card-upload-image/card-upload-image.
     EditorComponent,
     FileUploadComponent,
     CardUploadImageComponent,
-    InfoDetailComponent
+    InfoDetailComponent,
+    FooterComponent,
+    EditorComponent,
+    FileUploadComponent,
+    CardUploadImageComponent,
+    InfoDetailComponent,
+    OptionSelectComponent,
+    OptionSelectClusterComponent
   ],
   exports: [
     InputComponent,
@@ -86,7 +95,9 @@ import { CardUploadImageComponent } from './card-upload-image/card-upload-image.
     EditorComponent,
     FileUploadComponent,
     CardUploadImageComponent,
-    InfoDetailComponent
+    InfoDetailComponent,
+    OptionSelectComponent,
+    OptionSelectClusterComponent
   ],
   imports: [
     CommonModule,

@@ -1,0 +1,9 @@
+<div class="optionSelectColumn">
+    <app-option-select
+    *ngFor="let value of values"
+        (click)="this.onSelect(value)"
+        (selectionChange)="this.onSelect('')"
+        [isSelected]="selectedValue === value"
+        [name]="'generator.collar.' + value"
+      ></app-option-select>
+</div>

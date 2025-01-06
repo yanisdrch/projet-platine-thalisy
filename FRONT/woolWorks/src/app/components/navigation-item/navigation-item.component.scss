@@ -21,3 +21,15 @@
         color: black
     }
 }
+
+
+@media screen and (max-width: 950px) {
+    .navigationItem {
+        width: 4vw;
+        padding: 0rem 1rem;
+
+        h1 {
+            font-size: .8rem;
+        }
+    }
+}

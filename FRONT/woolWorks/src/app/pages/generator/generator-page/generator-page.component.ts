@@ -2,6 +2,7 @@ import { Component, ComponentRef, Type, ViewChild, ViewContainerRef, ViewEncapsu
 import { SizeComponent } from '../size/size.component';
 import { SampleComponent } from '../sample/sample.component';
 import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
+import { CollarComponent } from '../collar/collar.component';
 
 type ComponentCallback = { [key: string]: () => void };
 
@@ -23,12 +24,22 @@ export class GeneratorPageComponent {
     callbacks: ComponentCallback;
   }> = [
     {
-      name: 'generator.size.name',
-      component: SizeComponent,
+      name: 'generator.collar.name',
+      component: CollarComponent,
       selected: true,
       isClickable: false,
       callbacks: {
-        switchComponent: () => this.switchToSampleComponent(),
+        switchComponent: () => this.switchToSizeComponent(),
+      },
+    },
+    {
+      name: 'generator.size.name',
+      component: SizeComponent,
+      selected: false,
+      isClickable: false,
+      callbacks: {
+        switchComponentLeft: () => this.switchToCollarComponent(),
+        switchComponentRight: () => this.switchToSampleComponent(),
       },
     },
     {
@@ -49,7 +60,7 @@ export class GeneratorPageComponent {
   };
 
   ngOnInit() {
-    this.loadComponent(SizeComponent, { generatePatternParams: this.generatePatternParam });
+    this.loadComponent(CollarComponent, { generatePatternParams: this.generatePatternParam });
   }
 
   loadComponent(component: Type<any>, inputs: { [key: string]: any } = {}) {
@@ -90,6 +101,10 @@ export class GeneratorPageComponent {
         c.selected = c.component === component;
      });      
     }
+  }
+
+  switchToCollarComponent() {
+    this.switchComponent(CollarComponent, { generatePatternParams: this.generatePatternParam });
   }
 
   switchToSampleComponent() {

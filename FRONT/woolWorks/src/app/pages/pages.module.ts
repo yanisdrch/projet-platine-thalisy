@@ -26,6 +26,7 @@ import { SampleComponent } from './generator/sample/sample.component';
 import { SizeComponent } from './generator/size/size.component';
 import { ContactComponent } from './contact/contact.component';
 import { MatInputModule } from '@angular/material/input';
+import { CollarComponent } from './generator/collar/collar.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +43,8 @@ import { MatInputModule } from '@angular/material/input';
     AddPatternPageComponent, 
     SampleComponent,
     SizeComponent,
-    ContactComponent
+    ContactComponent,
+    CollarComponent
   ],
   exports: [
     PasswordResetRequestPageComponent,
@@ -56,7 +58,8 @@ import { MatInputModule } from '@angular/material/input';
     DetailSharedPatternComponent,
     AddPatternPageComponent,
     SampleComponent,
-    SizeComponent
+    SizeComponent,
+    CollarComponent
   ],
   imports: [
     CommonModule,

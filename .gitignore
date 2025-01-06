@@ -85,6 +85,7 @@ spring.log
 # Sensitive configuration files
 application-secret.yml
 application-test-secret.yml
+application-secret.properties
 
 # Environment variable files
 .env
