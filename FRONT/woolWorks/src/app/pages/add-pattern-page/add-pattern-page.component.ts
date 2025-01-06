@@ -50,7 +50,7 @@ export class AddPatternPageComponent {
   constructor(private patternService: PatternService, private snackBarService: SnackBarService, private router: Router) { }
 
   addPattern(): void {    
-    if (this.isDisabled()) {
+    if (this.isDisabled) {
       this.snackBarService.openSnackBarError('error.empty');
     }
     else {
@@ -58,7 +58,7 @@ export class AddPatternPageComponent {
     }
   }
 
-  isDisabled(): boolean {        
+  get isDisabled(): boolean {        
     if (!this.imageFile) {
       this.imageFileError = true;
     }

@@ -36,8 +36,11 @@ import { EditorComponent } from './editor/editor.component';
 import { NgxEditorModule } from 'ngx-editor';
 import { FileUploadComponent } from './file-upload/file-upload.component';
 import { CardUploadImageComponent } from './card-upload-image/card-upload-image.component';
+import { LoaderButtonComponent } from './loader-button/loader-button.component';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { OptionSelectComponent } from './option-select/option-select.component';
 import { OptionSelectClusterComponent } from './option-select-cluster/option-select-cluster.component';
+
 
 @NgModule({
   declarations: [
@@ -64,6 +67,7 @@ import { OptionSelectClusterComponent } from './option-select-cluster/option-sel
     FileUploadComponent,
     CardUploadImageComponent,
     InfoDetailComponent,
+    LoaderButtonComponent,
     FooterComponent,
     EditorComponent,
     FileUploadComponent,
@@ -96,6 +100,7 @@ import { OptionSelectClusterComponent } from './option-select-cluster/option-sel
     FileUploadComponent,
     CardUploadImageComponent,
     InfoDetailComponent,
+    LoaderButtonComponent,
     OptionSelectComponent,
     OptionSelectClusterComponent
   ],
@@ -115,7 +120,8 @@ import { OptionSelectClusterComponent } from './option-select-cluster/option-sel
     MatChipsModule,
     MatSelectModule,
     RouterModule,
-    NgxEditorModule
+    NgxEditorModule,
+    MatProgressSpinnerModule
   ]
 })
 export class ComponentModule { }

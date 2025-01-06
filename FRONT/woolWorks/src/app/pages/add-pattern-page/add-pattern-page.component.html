@@ -24,11 +24,10 @@
             </div>
             <app-editor [name]="'shared.create.description'" [(ngModel)]="description"
                 [formControlInput]="descriptionFormControl"></app-editor>
-            <button class="shared-button" mat-button (click)="addPattern()" mat-flat-button
-                [disabled]="isDisabled() || isLoading">
-                <mat-spinner *ngIf="isLoading" [diameter]="20"></mat-spinner>
-                <span *ngIf="!isLoading">{{ "shared.create.button" | translate }}</span>
-            </button>
+            <app-loader-button class="shared-button" [label]="'shared.create.button' | translate" (onClick)="addPattern()"
+            [isLoading]="isLoading"
+            [isDisabled]="isDisabled">
+        </app-loader-button>
         </div>
     </div>
 </div>

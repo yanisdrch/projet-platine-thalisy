@@ -9,7 +9,7 @@
         </ng-container>
     </div>
     <div class="comments" *ngIf="comments?.length === 0">
-        <p>  {{ 'comment.noComment' | translate }} </p>
+        <p> {{ 'comment.noComment' | translate }} </p>
     </div>
     <div class="addComment">
         <p>
@@ -18,11 +18,8 @@
         <app-stars [rating]="rating" [small]="true" [readonly]="false"
             (ratingChange)="changeRating($event)"></app-stars>
         <app-input [name]="'comment.input'" [(ngModel)]="comment"></app-input>
-        <button
-        mat-button
-        (click)="clickAddComment()"
-        mat-flat-button>
-        {{ "comment.button" | translate }}
-      </button> 
+        <app-loader-button class="addButton" [label]="'comment.button' | translate" (onClick)="clickAddComment()" [isLoading]="isLoading"
+            [isDisabled]="isDisabled">
+        </app-loader-button>
     </div>
 </div>

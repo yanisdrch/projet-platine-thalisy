@@ -29,16 +29,24 @@ export class ContactComponent {
   objectFormControl = new FormControl('', [Validators.required])
   nameFormControl = new FormControl('', [Validators.required])
   usernameFormControl = new FormControl('', [Validators.required])
+  isLoading = false;
 
   constructor(private contactService: ContactService, private snackBarService: SnackBarService) {}
 
   sendMessage() {
+    this.isLoading = false;
     this.contactService.sendEmail(this.contact).subscribe(() => {
       this.snackBarService.openSnackBarSuccess('contact.sent');
+      this.isLoading = false;
     });
   }
 
-  isDisabled() {
-    return this.emailFormControl.invalid || this.messageFormControl.invalid || this.objectFormControl.invalid || this.nameFormControl.invalid || this.usernameFormControl.invalid;
+  get isDisabled(): boolean {
+    return this.emailFormControl.invalid || 
+           this.messageFormControl.invalid || 
+           this.objectFormControl.invalid || 
+           this.nameFormControl.invalid || 
+           this.usernameFormControl.invalid;
   }
+  
 }

@@ -16,12 +16,12 @@ export class CardCommentsComponent {
   @Input() ratingAverage!: number;
   rating = 0;
   comment = '';
+  isLoading = false;
+
   constructor(private commentService: CommentService, private snackBarService: SnackBarService,   private cdr: ChangeDetectorRef) { }
 
-  ngOnInit() {        
-  }
-
   addComment() {
+    this.isLoading = true;
     const createComment : CreateComment = {
       rating: this.rating,
       description : this.comment
@@ -33,6 +33,7 @@ export class CardCommentsComponent {
       }
       this.comments = [...this.comments, comment];
       this.calculateAverage();
+      this.isLoading = false;
     });
   }
 
@@ -59,6 +60,10 @@ export class CardCommentsComponent {
       this.ratingAverage = total / this.comments.length;
       this.cdr.detectChanges();
     }
+  }
+
+  get isDisabled(): boolean {
+    return this.rating === 0;
   }
 
 }

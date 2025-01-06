@@ -40,7 +40,7 @@ describe('ContactComponent', () => {
     component.objectFormControl.setValue('');
     component.nameFormControl.setValue('');
     component.usernameFormControl.setValue('');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
   it('should disable the button if the form is invalid', () => {
@@ -49,7 +49,7 @@ describe('ContactComponent', () => {
     component.objectFormControl.setValue('object');
     component.nameFormControl.setValue('name');
     component.usernameFormControl.setValue('username');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
   it('should disable the button if the form is invalid', () => {
@@ -58,7 +58,7 @@ describe('ContactComponent', () => {
     component.objectFormControl.setValue('object');
     component.nameFormControl.setValue('name');
     component.usernameFormControl.setValue('username');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
   it('should disable the button if the form is invalid', () => {
@@ -67,7 +67,7 @@ describe('ContactComponent', () => {
     component.objectFormControl.setValue('object');
     component.nameFormControl.setValue('name');
     component.usernameFormControl.setValue('username');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
   it('should disable the button if the form is invalid', () => {
@@ -76,7 +76,7 @@ describe('ContactComponent', () => {
     component.objectFormControl.setValue('');
     component.nameFormControl.setValue('name');
     component.usernameFormControl.setValue('username');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
   it('should disable the button if the form is invalid', () => {
@@ -85,7 +85,7 @@ describe('ContactComponent', () => {
     component.objectFormControl.setValue('object');
     component.nameFormControl.setValue('');
     component.usernameFormControl.setValue('username');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
   it('should disable the button if the form is invalid', () => {
@@ -94,7 +94,7 @@ describe('ContactComponent', () => {
     component.objectFormControl.setValue('object');
     component.nameFormControl.setValue('name');
     component.usernameFormControl.setValue('');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
 
@@ -104,7 +104,7 @@ describe('ContactComponent', () => {
     component.objectFormControl.setValue('object');
     component.nameFormControl.setValue('name');
     component.usernameFormControl.setValue('username');
-    expect(component.isDisabled()).toBeFalse();
+    expect(component.isDisabled).toBeFalse();
   });
 
   it('should call sendEmail in sendMessage', () => {

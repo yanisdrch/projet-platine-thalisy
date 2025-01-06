@@ -70,7 +70,6 @@ import { CollarComponent } from './generator/collar/collar.component';
     MatButtonModule,
     MatProgressSpinnerModule,
     MatButtonModule,
-    MatProgressSpinnerModule,
     MatPaginatorModule,
     MatIconModule,
     MatMenuModule,

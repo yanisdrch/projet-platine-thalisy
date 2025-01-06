@@ -1,0 +1,5 @@
+<button class="shared-button" mat-button (click)="clickButton()" mat-flat-button
+    [disabled]="isDisabled || isLoading">
+    <mat-spinner *ngIf="isLoading" [diameter]="20"></mat-spinner>
+    <span *ngIf="!isLoading">{{ label | translate }}</span>
+</button>
