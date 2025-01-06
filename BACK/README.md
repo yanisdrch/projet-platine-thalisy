@@ -11,12 +11,12 @@ mvn clean package
 ```
 ## il faut créer la docker image
 ```
-docker build -t thalisy
+docker build -t thalisy .
 ```
 On renomme l'image pour qu'elle correspondent au tag du docker hub.
 On récupère l'id de l'image avec 
 ```
-docker image ls
+docker images
 ```
 Le tag de mon ducker hub est emma07/thalisy
 ```
