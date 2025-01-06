@@ -38,6 +38,7 @@ import { FileUploadComponent } from './file-upload/file-upload.component';
 import { CardUploadImageComponent } from './card-upload-image/card-upload-image.component';
 import { LoaderButtonComponent } from './loader-button/loader-button.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { SharedModule } from '../shared/shared.module';
 import { OptionSelectComponent } from './option-select/option-select.component';
 import { OptionSelectClusterComponent } from './option-select-cluster/option-select-cluster.component';
 
@@ -121,6 +122,8 @@ import { OptionSelectClusterComponent } from './option-select-cluster/option-sel
     MatSelectModule,
     RouterModule,
     NgxEditorModule,
+    MatProgressSpinnerModule,
+    SharedModule,
     MatProgressSpinnerModule
   ]
 })

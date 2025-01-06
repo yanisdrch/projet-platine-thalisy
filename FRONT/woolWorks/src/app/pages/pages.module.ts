@@ -26,6 +26,8 @@ import { SampleComponent } from './generator/sample/sample.component';
 import { SizeComponent } from './generator/size/size.component';
 import { ContactComponent } from './contact/contact.component';
 import { MatInputModule } from '@angular/material/input';
+import { AccessibleClickDirective } from '../shared/directive/accessible-click.directive';
+import { SharedModule } from '../shared/shared.module';
 import { CollarComponent } from './generator/collar/collar.component';
 
 @NgModule({
@@ -75,7 +77,8 @@ import { CollarComponent } from './generator/collar/collar.component';
     MatMenuModule,
     MatFormFieldModule,
     MatSelectModule,
-    MatInputModule
+    MatInputModule,
+    SharedModule
   ]
 })
 export class PagesModule { }

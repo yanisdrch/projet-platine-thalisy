@@ -3,9 +3,10 @@
     <mat-icon>menu</mat-icon>
   </button>
   <div id="logoContainer">
-    <img id="logo" src="/assets/image/logo/logo.svg" alt="logo" class="clickable" (click)="goToHomePage()"/>
-  </div>
-  <div id="profile" [class.active]="isProfileOpen" (click)="goToProfilePage()" class="clickable">
-    <img src="/assets/image/placeholder-profile.svg" alt="Profile" class="profile-image" />
+    <img id="logo" src="/assets/image/logo/logo.svg" alt="logo" class="clickable" (click)="goToHomePage()"
+      tabindex="0" [accessibleClick]="goToHomePage.bind(this)"/>
+    </div>
+  <div id="profile" [class.active]="isProfileOpen" (click)="goToProfilePage()" class="clickable" tabindex="0" [accessibleClick]="goToProfilePage.bind(this)">
+    <img src="/assets/image/placeholder-profile.svg" alt="Profile" class="profile-image"/>
   </div>
 </div>
