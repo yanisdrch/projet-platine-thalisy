@@ -8,8 +8,9 @@ import { TypePattern } from 'src/app/models/pattern/typePattern.model';
 import { Difficulty } from 'src/app/models/pattern/difficulty.model';
 import { PatternService } from 'src/app/services/pattern.service';
 import { User } from 'src/app/models/User.model';
-import { of, throwError } from 'rxjs';
+import { of } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { FileService } from 'src/app/services/file.service';
 
 describe('AddPatternPageComponent', () => {
   let component: AddPatternPageComponent;
@@ -17,11 +18,13 @@ describe('AddPatternPageComponent', () => {
   let router: Router;
   let snackBarService: SnackBarService;
   let patternService: PatternService;
+  let fileService: FileService;
 
   const mockUser: User = {
     id: 1,
     username: 'mockUsername',
     email: 'mockEmail@example.com',
+    imageUrl: "ahhhh"
   };
 
   const mockPdfBlob = new Blob(
@@ -56,7 +59,8 @@ describe('AddPatternPageComponent', () => {
         {
           provide: MatSnackBar,
           useValue: jasmine.createSpyObj('MatSnackBar', ['open'])
-        }
+        },
+        FileService
       ]
     })
     .compileComponents();
@@ -66,6 +70,7 @@ describe('AddPatternPageComponent', () => {
     router = TestBed.inject(Router);
     snackBarService = TestBed.inject(SnackBarService);
     patternService = TestBed.inject(PatternService);
+    fileService = TestBed.inject(FileService);
     fixture.detectChanges();
   });
 
@@ -74,45 +79,41 @@ describe('AddPatternPageComponent', () => {
   });
 
   it('should call createPattern in addPattern', () => {
-    spyOn(component, 'isDisabled').and.returnValue(false);
     spyOn(component, 'createPattern');
+    spyOnProperty(component, 'isDisabled', 'get').and.returnValue(false);
     component.addPattern();
-    expect(component.isDisabled).toHaveBeenCalled();
     expect(component.createPattern).toHaveBeenCalled();
   });
 
   it('should call snackBarService in addPattern', () => {
-    spyOn(component, 'isDisabled').and.returnValue(true);
     spyOn(component, 'createPattern');
     spyOn(snackBarService, 'openSnackBarError');
     component.addPattern();
     expect(snackBarService.openSnackBarError).toHaveBeenCalledWith("error.empty");
-    expect(component.isDisabled).toHaveBeenCalled();
     expect(component.createPattern).not.toHaveBeenCalled();
   });
 
   it('should return true if descriptionFormControl is invalid', () => {
     component.descriptionFormControl.setValue('');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
   it('should return true if nameFormControl is invalid', () => {
     component.nameFormControl.setValue('');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
   it('should return true if difficultyFormControl is invalid', () => {
     component.difficultyFormControl.setValue('');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
 
   it('should return true if typeFormControl is invalid', () => {
     component.typeFormControl.setValue('');
-    expect(component.isDisabled()).toBeTrue();
+    expect(component.isDisabled).toBeTrue();
   });
-
+  
   it('should create the pattern', async () => {
-    // Setup
     component.name = 'name';
     component.description = 'description';
     component.pdfFile = new File([''], 'pdf');
@@ -121,19 +122,16 @@ describe('AddPatternPageComponent', () => {
     component.difficulty = Difficulty.BEGINNER;
 
     const mockImageUrl = 'image-url';
-    const mockPdfUrl = 'pdf-url';
 
-    spyOn(patternService, 'uploadFile').and.returnValue(of(mockImageUrl));
+    spyOn(fileService, 'uploadFile').and.returnValue(of(mockImageUrl));
     spyOn(patternService, 'createPattern').and.returnValue(of(mockPattern));
     spyOn(router, 'navigate');
     spyOn(snackBarService, 'openSnackBarSuccess');
 
-    // Execute
     await component.createPattern();
 
-    // Assert
     expect(component.isLoading).toBeFalse();
-    expect(patternService.uploadFile).toHaveBeenCalledTimes(2);
+    expect(fileService.uploadFile).toHaveBeenCalledTimes(2);
     expect(patternService.createPattern).toHaveBeenCalledWith({
         name: component.name,
         description: component.description,
@@ -147,21 +145,16 @@ describe('AddPatternPageComponent', () => {
   });
 
   it('should handle error when creating the pattern', async () => {
-    // Setup
     component.name = 'name';
     component.description = 'description';
     component.pdfFile = new File([''], 'pdf');
     component.imageFile = new File([''], 'image');
     component.type = TypePattern.SWEATER;
     component.difficulty = Difficulty.BEGINNER;
-
-    spyOn(patternService, 'uploadFile').and.returnValue(throwError(() => new Error('error')));
     spyOn(snackBarService, 'openSnackBarError');
 
-    // Execute
     await component.createPattern();
 
-    // Assert
     expect(snackBarService.openSnackBarError).toHaveBeenCalledWith('error.upload');
   });
 });

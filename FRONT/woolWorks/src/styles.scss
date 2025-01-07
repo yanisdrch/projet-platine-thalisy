@@ -19,8 +19,7 @@ $woolworks-red-palette: (
   98: #dbc5c3,
   99: #eadfde,
   100: #f9f9f9,
-  secondary: (
-    0: #000000,
+  secondary: (0: #000000,
     10: #131c2b,
     20: #283041,
     25: #333c4d,
@@ -37,8 +36,7 @@ $woolworks-red-palette: (
     99: #fdfbff,
     100: #ffffff,
   ),
-  neutral: (
-    0: #000000,
+  neutral: (0: #000000,
     10: #1a1b1f,
     20: #2f3033,
     25: #3b3b3f,
@@ -65,8 +63,7 @@ $woolworks-red-palette: (
     94: #efedf1,
     96: #f5f3f7,
   ),
-  neutral-variant: (
-    0: #000000,
+  neutral-variant: (0: #000000,
     10: #181c22,
     20: #2d3038,
     25: #383b43,
@@ -83,8 +80,7 @@ $woolworks-red-palette: (
     99: #fdfbff,
     100: #ffffff,
   ),
-  error: (
-    0: #000000,
+  error: (0: #000000,
     10: #410002,
     20: #690005,
     25: #7e0007,
@@ -120,8 +116,7 @@ $woolworks-orange-palette: (
   98: #f5deca,
   99: #f7ece2,
   100: #f9f9f9,
-  secondary: (
-    0: #000000,
+  secondary: (0: #000000,
     10: #131c2b,
     20: #283041,
     25: #333c4d,
@@ -138,8 +133,7 @@ $woolworks-orange-palette: (
     99: #fdfbff,
     100: #ffffff,
   ),
-  neutral: (
-    0: #000000,
+  neutral: (0: #000000,
     10: #1a1b1f,
     20: #2f3033,
     25: #3b3b3f,
@@ -166,8 +160,7 @@ $woolworks-orange-palette: (
     94: #efedf1,
     96: #f5f3f7,
   ),
-  neutral-variant: (
-    0: #000000,
+  neutral-variant: (0: #000000,
     10: #181c22,
     20: #2d3038,
     25: #383b43,
@@ -184,8 +177,7 @@ $woolworks-orange-palette: (
     99: #fdfbff,
     100: #ffffff,
   ),
-  error: (
-    0: #000000,
+  error: (0: #000000,
     10: #410002,
     20: #690005,
     25: #7e0007,
@@ -204,21 +196,19 @@ $woolworks-orange-palette: (
   ),
 );
 
-$test-theme: mat.define-theme(
-  (
-    color: (
-      theme-type: light,
-      primary: $woolworks-red-palette,
-      // tertiary: $woolworks-orange,
-    ),
-    density: (
-      scale: 0,
-    ),
-  )
-);
+$test-theme: mat.define-theme((color: (theme-type: light,
+        primary: $woolworks-red-palette,
+        // tertiary: $woolworks-orange,
+
+      ),
+      density: (scale: 0,
+      ),
+    ));
 
 :root {
   @include mat.all-component-themes($test-theme);
+  background-color: var(--grey-light);
+
 }
 
 html {
@@ -232,7 +222,8 @@ html {
   --secondary-light: #f0c39a;
   --secondary-dark: #7c4f26;
   --grey: #f0f0f0;
-  --disabled: #dedede
+  --grey-dark: #d6d6d6;
+  --disabled: #dedede;
 }
 
 html,
@@ -240,10 +231,10 @@ body {
   height: 100vh;
   width: 100vw;
 }
+
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  background-color: var(--white);
 }
 
 // Police
@@ -251,8 +242,12 @@ body {
 h1 {
   font-weight: normal;
 }
+
 p {
   font-weight: 300;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
 }
 
 button,
@@ -267,7 +262,7 @@ button {
 // Input surcharge
 
 .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-  background-color: var(--white) !important;
+  background-color: transparent !important;
   border: 1px solid grey;
   border-radius: 20px;
   width: 85dvw;
@@ -284,4 +279,8 @@ button {
   .mdc-text-field--filled:not(.mdc-text-field--disabled) {
     max-width: 17rem;
   }
+}
+
+mat-paginator {
+  background-color: transparent !important;
 }

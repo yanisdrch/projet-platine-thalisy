@@ -119,8 +119,4 @@ export class SharedPageComponent {
       }
     });
   }
-
-  goToAddPatternPage() {
-    this.router.navigateByUrl('/add-pattern');
-  }
 }

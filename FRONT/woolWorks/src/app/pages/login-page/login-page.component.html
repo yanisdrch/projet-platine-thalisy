@@ -1,9 +1,10 @@
 <app-page-background
-  backgroundUrl="/assets/image/background/pull-rouge.jpeg" position="left"
+  backgroundUrl="/assets/image/background/browm_yarn.jpg" position="left"
 >
   <img alt="logo" src="/assets/image/logo/logo.svg" class="logo" />
   <h1>{{ "login.title" | translate }}</h1>
   <p>{{ "login.content" | translate }}</p>
+
   <div class="tab">
     <mat-tab-group
       mat-stretch-tabs="false"
@@ -15,7 +16,6 @@
           <app-input
             [name]="'login.email'"
             [(ngModel)]="email"
-            type="email"
             [formControlInput]="emailFormControl"
             messageError="error.email.format"
           ></app-input>
@@ -40,7 +40,6 @@
           <app-input
             [name]="'login.email'"
             [(ngModel)]="email"
-            type="email"
             [formControlInput]="emailFormControl"
             messageError="error.email.format"
           ></app-input>
@@ -49,7 +48,7 @@
             [(ngModel)]="password"
           ></app-password-input>
           <app-password-input
-            [name]="'login.confimPassword'"
+            [name]="'login.confirmPassword'"
             [(ngModel)]="confirmPassword"
           ></app-password-input>
           <button mat-button (click)="clickRegister()" mat-flat-button>

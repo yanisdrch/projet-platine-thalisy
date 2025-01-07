@@ -1,0 +1,25 @@
+<div class="cardComments">
+    <div class="stars">
+        <app-stars [rating]="ratingAverage" [small]="false"></app-stars>
+    </div>
+    <div class="comments" *ngIf="comments?.length !== 0">
+        <ng-container *ngFor="let comment of comments">
+            <app-comment [comment]="comment">
+            </app-comment>
+        </ng-container>
+    </div>
+    <div class="comments" *ngIf="comments?.length === 0">
+        <p> {{ 'comment.noComment' | translate }} </p>
+    </div>
+    <div class="addComment">
+        <p>
+            {{ 'comment.add' | translate }}
+        </p>
+        <app-stars [rating]="rating" [small]="true" [readonly]="false"
+            (ratingChange)="changeRating($event)"></app-stars>
+        <app-input [name]="'comment.input'" [(ngModel)]="comment"></app-input>
+        <app-loader-button class="addButton" [label]="'comment.button' | translate" (onClick)="clickAddComment()" [isLoading]="isLoading"
+            [isDisabled]="isDisabled">
+        </app-loader-button>
+    </div>
+</div>

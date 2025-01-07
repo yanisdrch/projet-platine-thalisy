@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, FormControl, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
@@ -7,7 +7,8 @@ import { Utils } from 'src/app/utils/utils';
 @Component({
   selector: 'app-sample',
   templateUrl: './sample.component.html',
-  styleUrl: './sample.component.scss'
+  styleUrl: './sample.component.scss',
+  encapsulation: ViewEncapsulation.None,
 })
 export class SampleComponent {
   @Input() generatePatternParams!: GeneratePatternParams;
@@ -29,6 +30,10 @@ export class SampleComponent {
     Validators.required,
     this.greaterThanValidator(2),
   ]);
+  needlesFormControl: FormControl = new FormControl("", [
+    Validators.required,
+    this.greaterThanValidator(0),
+  ]);
 
   constructor(private router: Router, private route: ActivatedRoute) { }
 
@@ -44,6 +49,9 @@ export class SampleComponent {
     }
     if (this.generatePatternParams.yarnHeight) {
       this.heightFormControl.setValue(this.generatePatternParams.yarnHeight);
+    }
+    if (this.generatePatternParams.needleSize) {
+      this.needlesFormControl.setValue(this.generatePatternParams.needleSize);
     }
   }
 
@@ -75,7 +83,7 @@ export class SampleComponent {
 
     const queryParams = Utils.excludeParams(this.generatePatternParams, ['yarnWidth', 'yarnHeight']);
     console.log(queryParams);
-    
+
     if (type != null) {
       this.router.navigate(['/download-pattern'], {
         queryParams: queryParams,

@@ -1,0 +1,52 @@
+<div class="myPattern-page" *ngIf="!isLoading && user" >
+    <div class="profile-container">
+        <div class="profile-information">
+            <div id="profile">
+                <img *ngIf="!user.imageUrl" src="/assets/image/placeholder-profile.svg" alt="Profile"
+                    class="profile-image" />
+                <img *ngIf="user.imageUrl" [src]="user.imageUrl" alt="Profile" class="profile-image" />
+            </div>
+            <div class="profile-detail">
+                <h1> {{ user.username }} </h1>
+                <div class="information-pattern">
+                    <div class="pattern">
+                        <h2> {{ totalPatterns }} </h2>
+                        <p> {{ "myPattern.total" | translate }} </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="isMyPattern">
+            <button mat-button (click)="goToAddPage()" mat-flat-button>{{ 'navbar.add.pattern' | translate
+                }}</button>
+        </div>
+    </div>
+    <div *ngIf="totalPatterns != 0">
+        <div class="cards">
+            <ng-container *ngFor="let pattern of patterns">
+                <app-shared-card (click)="clickPattern(pattern.id)" [pattern]="pattern">
+                </app-shared-card>
+            </ng-container>
+        </div>
+        <mat-paginator [length]="totalPatterns" [pageSize]="patternsPerPage" [pageSizeOptions]="[10, 25, 50]"
+            [pageIndex]="currentPage" aria-label="Select page" (page)="onPageChange($event)">
+        </mat-paginator>
+    </div>
+    <div *ngIf="totalPatterns == 0">
+        <div class="no-pattern">
+            <h1>
+                {{ "shared.cards.empty.title" | translate }}
+            </h1>
+            <p>
+                {{ "shared.cards.empty.content" | translate }}
+            </p>
+            <button mat-button (click)="retry()" mat-flat-button>
+                {{ "shared.cards.empty.button" | translate }}
+            </button>
+        </div>
+    </div>
+</div>
+<div class="spinner" *ngIf="isLoading">
+    <mat-spinner></mat-spinner>
+</div>

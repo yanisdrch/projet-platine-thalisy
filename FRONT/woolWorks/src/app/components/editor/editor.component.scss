@@ -1,0 +1,26 @@
+.editor {
+    border: 2px solid var(--grey-dark);
+    border-radius: 15px;
+    width: 45vw;
+
+    .NgxEditor__MenuBar {
+        border-radius: 15px;
+    }
+
+    .NgxEditor {
+        border: none;
+        border-top: 1px solid var(--ngx-editor-border-color);
+        border-radius: 0 0 15px 15px;
+
+        .NgxEditor__Content {
+            min-height: 8rem;
+        }
+    }
+}
+
+
+@media screen and (max-width: 1000px) {
+    .editor {
+        width: 70vw;
+    }
+}

@@ -20,6 +20,7 @@ public interface PatternRepository extends JpaRepository<Pattern, Long> {
         WHERE (:name IS NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', :name, '%')))
         AND (:type IS NULL OR p.type = :type)
         AND (:difficulty IS NULL OR p.difficulty = :difficulty)
+        ORDER BY p.id DESC
         """)
     Page<Pattern> findAllByName(@Param("name") String name, Pageable pageable, @Param("type") TypePattern type, @Param("difficulty") Difficulty difficulty);
     
@@ -30,6 +31,7 @@ public interface PatternRepository extends JpaRepository<Pattern, Long> {
         AND (:name IS NOT NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', :name, '%')))
         AND (:type IS NULL OR p.type = :type)
         AND (:difficulty IS NULL OR p.difficulty = :difficulty)
+        ORDER BY p.id DESC
         """)
     Page<Pattern> findByUser_IdAndName(@Param("idUser") Long idUser, @Param("name") String name, Pageable pageable,  @Param("type") TypePattern type, @Param("difficulty") Difficulty difficulty);
 }

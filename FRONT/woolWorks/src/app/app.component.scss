@@ -1,18 +1,26 @@
 .main-content {
   display: grid;
-  align-items: start; 
-  padding: 4rem 2rem;
+  align-items: start;
+  padding: 0rem 2rem 4rem 2rem;
+  min-height: 70vh;
 }
-  
+
 .header {
   width: 100%;
   text-align: center;
 }
 
 
-
 @media (max-width: 400px) {
-    .main-content {
-       padding: 0;
-    }
+  .main-content {
+    padding: 0;
+  }
+}
+
+app-footer {
+  position: relative;
+}
+
+app-page-background {
+  position: relative;
 }

@@ -32,7 +32,9 @@ describe('UserService', () => {
     const mockResponse: User = {
       id: 1,
       username: 'test',
-      email: 'test@test.com'
+      email: 'test@test.com',
+      imageUrl: 'ahhh'
+
     };
 
     service.getCurrentUser().subscribe(response => {
@@ -86,7 +88,8 @@ describe('UserService', () => {
     const mockResponse: User = {
       id: 1,
       username: 'newUsername',
-      email: 'test@test.com'
+      email: 'test@test.com',
+      imageUrl: 'ahhh'
     };
 
     service.updateUser(mockRequest).subscribe(response => {

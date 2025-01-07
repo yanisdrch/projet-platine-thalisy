@@ -31,7 +31,6 @@ import com.platine.woolworks.pattern.model.Pattern;
 import com.platine.woolworks.pattern.model.TypePattern;
 import com.platine.woolworks.pattern.model.UpdatePattern;
 import com.platine.woolworks.pattern.repository.PatternRepository;
-import com.platine.woolworks.pattern.service.StorageService; 
 
 @SpringBootTest
 @Import(TestConfig.class)

@@ -1,0 +1,55 @@
+.footer {
+    padding: 3rem 1rem;
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    border-top: var(--grey-dark) 1px solid;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    background-color: var(--grey);
+
+    .all-links {
+        display: flex;
+        flex-direction: column;
+
+        .sub-links {
+            padding-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+
+            .link {
+                display: flex;
+                align-items: center;
+            }
+        }
+    }
+
+
+    #logoContainer {
+        #logo {
+            width: 10rem;
+            transition: all ease-in-out .3s;
+        }
+    }
+
+    a {
+        color: #44474e;
+        text-decoration: none;
+        font-size: 1rem;
+    }
+
+    .icon {
+        width: 16px;
+        height: 16px;
+        margin-right: 8px; 
+        vertical-align: middle;
+    }
+    
+}
+
+@media screen and (max-width: 400px) {
+    .footer {
+        justify-content: start;
+    }
+}

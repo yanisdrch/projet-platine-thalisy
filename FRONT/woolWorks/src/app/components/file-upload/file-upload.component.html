@@ -1,0 +1,7 @@
+<div class="content-file">
+    <div class="file-upload">
+        <label for="pdfUpload">{{ label | translate }}*</label>
+        <input id="pdfUpload" type="file" [accept]="fileType"
+            (change)="onFileSelected($event)" [required]="true" />
+    </div>
+</div>

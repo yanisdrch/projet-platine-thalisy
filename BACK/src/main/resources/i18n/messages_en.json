@@ -44,5 +44,10 @@
     "email.button": "Reset Password",
     "email.thank": "Thank you",
     "email.team": "The Support Team",
-    "neckline_finishes": "Neckline finishes"
+    "neckline_finishes": "Neckline finishes",
+    "email.object": "We have successfully received your request",
+    "email.title": "Acknowledgment Confirmation",
+    "email.body": "Thank you for contacting us. We have received your message, and our team will respond to you as soon as possible.",
+    "email.recap": "Here is a summary of your request:",
+    "email.footer": "Best regards,<br>The Support Team"
 }

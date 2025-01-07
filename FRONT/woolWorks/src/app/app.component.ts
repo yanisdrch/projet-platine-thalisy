@@ -1,6 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { Router } from '@angular/router';
 import { LanguageService } from './services/language.service';
+import { FaviconService } from './services/favicon.service';
 
 @Component({
   selector: 'app-root',
@@ -10,17 +11,18 @@ import { LanguageService } from './services/language.service';
 })
 export class AppComponent {
   title = 'Thalisy';
-  
+
   constructor(
-    private languageService: LanguageService, 
-    private router: Router
+    private languageService: LanguageService,
+    private router: Router, 
+    private faviconService: FaviconService
   ) {
     this.languageService.initializeLanguage();
   }
 
   isLogin(): boolean {
-    return !this.router.url.includes('/login') && 
-    !this.router.url.includes('/forgot-password') && 
-    !this.router.url.includes('/reset-password');
+    return !this.router.url.includes('/login') &&
+      !this.router.url.includes('/forgot-password') &&
+      !this.router.url.includes('/reset-password');
   }
 }

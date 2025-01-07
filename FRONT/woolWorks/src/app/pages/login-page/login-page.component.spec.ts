@@ -19,11 +19,11 @@ describe('LoginComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LoginPageComponent ], 
+      declarations: [LoginPageComponent],
       imports: [PagesModule, AppModule, ComponentModule, HttpClientTestingModule],
       providers: [AuthService, Router, SnackBarService]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(LoginPageComponent);
     component = fixture.componentInstance;
@@ -40,7 +40,7 @@ describe('LoginComponent', () => {
   it('should login with success', () => {
     component.email = 'email'
     component.password = 'password'
-    spyOn(authService, 'login').and.returnValue(of({token: 'token'}))
+    spyOn(authService, 'login').and.returnValue(of({ token: 'token' }))
     spyOn(router, 'navigate')
     component.login()
     expect(component.email).toBe('')
@@ -69,7 +69,7 @@ describe('LoginComponent', () => {
     component.password = 'password'
     component.name = 'name'
     component.confirmPassword = 'password'
-    spyOn(authService, 'register').and.returnValue(of({token: 'token'}))
+    spyOn(authService, 'register').and.returnValue(of({ token: 'token' }))
     spyOn(router, 'navigate')
     component.register()
     expect(component.email).toBe('')
@@ -151,7 +151,7 @@ describe('LoginComponent', () => {
     component.password = 'password'
     component.name = 'name'
     component.confirmPassword = 'password'
-    component.emailFormControl.setErrors({email: true})
+    component.emailFormControl.setErrors({ email: true })
     component.clickRegister()
     expect(snackBarService.openSnackBarError).toHaveBeenCalledWith('error.email')
   });
@@ -186,7 +186,7 @@ describe('LoginComponent', () => {
     spyOn(snackBarService, 'openSnackBarError')
     component.email = 'email'
     component.password = 'password'
-    component.emailFormControl.setErrors({email: true})
+    component.emailFormControl.setErrors({ email: true })
     component.clickLogin()
     expect(snackBarService.openSnackBarError).toHaveBeenCalledWith('error.email')
   });

@@ -70,10 +70,16 @@ describe('SizeComponent', () => {
     expect(component.stringSize).toBe('generator.size.empty.information');
   });
 
-  it('should emit switchComponent event when clickArrow is called', () => {
-    spyOn(component.switchComponent, 'emit');
-    component.clickArrow();
-    expect(component.switchComponent.emit).toHaveBeenCalled();
+  it('should emit switchComponentLeft event when clickArrowLeft is called', () => {
+    spyOn(component.switchComponentLeft, 'emit');
+    component.clickArrowLeft();
+    expect(component.switchComponentLeft.emit).toHaveBeenCalled();
+  });
+
+  it('should emit switchComponentRight event when clickArrowRight is called', () => {
+    spyOn(component.switchComponentRight, 'emit');
+    component.clickArrowRight();
+    expect(component.switchComponentRight.emit).toHaveBeenCalled();
   });
 
   it('should return true for isDisabled if any form control is invalid', () => {

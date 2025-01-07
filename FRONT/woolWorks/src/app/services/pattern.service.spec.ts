@@ -5,8 +5,6 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { Difficulty } from '../models/pattern/difficulty.model';
 import { TypePattern } from '../models/pattern/typePattern.model';
 import { User } from '../models/User.model';
-import { CreatePattern } from '../models/pattern/createPattern.model';
-import { UpdatePattern } from '../models/pattern/updatePattern.model';
 
 describe('PatternService', () => {
   let service: PatternService;
@@ -16,6 +14,7 @@ describe('PatternService', () => {
     id: 1,
     username: 'mockUsername',
     email: 'mockEmail@example.com',
+    imageUrl: 'ahhh'
   };
 
   const mockPdfBlob = new Blob(

@@ -9,9 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.platine.woolworks.Utils;
 import com.platine.woolworks.pattern.model.CreatePattern;
-import com.platine.woolworks.pattern.model.Difficulty;
 import com.platine.woolworks.pattern.model.Pattern;
-import com.platine.woolworks.pattern.model.TypePattern;
 import com.platine.woolworks.pattern.model.UpdatePattern;
 import com.platine.woolworks.pattern.repository.PatternRepository;
 
@@ -95,6 +93,17 @@ public class PatternService {
     public Pattern deletePattern(Long id) {
         Pattern pattern = getPattern(id);
         patternRepository.deleteById(id);
+        return pattern;
+    }
+
+    public Pattern addComment(Long id, Double rating, Integer numberPattern) {
+        Pattern pattern = this.getPattern(id);
+        if (pattern.getRating() == null) {
+            pattern.setRating(rating);
+        } else {
+            pattern.setRating(((pattern.getRating()*(numberPattern-1)) + rating) / numberPattern);
+        }
+        this.patternRepository.save(pattern);
         return pattern;
     }
 }

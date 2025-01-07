@@ -1,0 +1,32 @@
+.content-file {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    label {
+        padding: 0.5rem 1rem;
+    }
+
+    input[type=file]::file-selector-button {
+        border: 1px solid grey;
+        border-radius: 20px;
+        background: transparent;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+    }
+
+    .file-upload {
+        display: flex;
+        gap: 1rem;
+    }
+}
+
+
+
+@media screen and (max-width: 550px) {
+    .file-upload {
+        display: flex;
+        gap: 1rem;
+        flex-direction: column;
+    }
+}

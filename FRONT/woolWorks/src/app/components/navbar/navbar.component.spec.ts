@@ -4,8 +4,6 @@ import { NavbarComponent } from './navbar.component';
 import { AuthService } from 'src/app/services/auth.service';
 import { Router } from '@angular/router';
 import { AppModule } from 'src/app/app.module';
-import { PagesModule } from 'src/app/pages/pages.module';
-import { ComponentModule } from '../component.module';
 
 describe('NavbarComponent', () => {
   let component: NavbarComponent;

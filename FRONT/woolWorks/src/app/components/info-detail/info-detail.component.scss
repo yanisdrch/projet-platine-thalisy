@@ -1,0 +1,38 @@
+.info-detail {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 40vw;
+
+    .info-detail-item {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        border-bottom: var(--grey-dark) 1px solid;
+        padding: 1rem 0rem;
+
+        .info-detail-item-value {
+            font-weight: 500;
+        }
+    }
+}
+
+
+
+@media screen and (max-width: 1400px) {
+    .info-detail {
+        width: 33vw;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .info-detail {
+        width: 30vw;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .info-detail {
+        width: 80vw;
+    }
+}

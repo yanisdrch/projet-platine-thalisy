@@ -59,9 +59,7 @@ export class FilterSelectComponent implements ControlValueAccessor {
   }
 
   onBlur(): void {
-    if (this.hasSelectionChange) {
-      console.log("dans le blur");
-      
+    if (this.hasSelectionChange) {      
       if (!this.formControlInput.value) {
         this.value = '';
         this.onChange(this.value);

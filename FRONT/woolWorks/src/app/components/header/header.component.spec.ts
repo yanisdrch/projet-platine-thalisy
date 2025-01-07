@@ -34,8 +34,8 @@ describe('HeaderComponent', () => {
   });
 
   it('goToProfilePage should console log "Profile"', () => {
-    // spyOn(router, 'navigate');
-    // component.goToProfilePage();
-    // expect(router.navigate).toHaveBeenCalledWith(['/profile']);
+    spyOn(router, 'navigate');
+    component.goToProfilePage();
+    expect(router.navigate).toHaveBeenCalledWith(['/my-pattern']);
   });
 });

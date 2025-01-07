@@ -1,0 +1,22 @@
+<app-page-background backgroundUrl="/assets/image/background/bread-apple.jpg" position="left">
+    <h1> {{ 'contact.title' | translate }} </h1>
+    <p> {{ 'contact.content' | translate }} </p>
+    <div class="form">
+        <div class="form-row">
+            <app-input [name]="'login.username'" [(ngModel)]="contact.username" [formControlInput]="usernameFormControl"
+                messageError="error.required"></app-input>
+            <app-input [name]="'login.name'" [(ngModel)]="contact.name" [formControlInput]="nameFormControl"
+                messageError="error.required"></app-input>
+        </div>
+        <app-input [name]="'login.email'" [(ngModel)]="contact.email" [formControlInput]="emailFormControl"
+            messageError="error.email.format"></app-input>
+        <app-filter-select [options]="listObject" [values]="listObject" [label]="'object' | translate"
+            [(ngModel)]="contact.object" [formControlInput]="objectFormControl"></app-filter-select>
+        <app-input [name]="'message'" type="textarea" [formControlInput]="messageFormControl"
+            messageError="error.required" [(ngModel)]="contact.content"></app-input>
+        <app-loader-button [label]="'forgetPassword.sent' | translate" (onClick)="sendMessage()"
+            [isLoading]="isLoading"
+            [isDisabled]="isDisabled">
+        </app-loader-button>
+    </div>
+</app-page-background>

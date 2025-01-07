@@ -1,0 +1,14 @@
+<div class="star-rating">
+  <mat-icon
+    *ngFor="let star of stars; let i = index"
+    (click)="rate(i + 1)"
+    [ngClass]="{
+      'active': i + 1 <= Math.floor(rating),
+      'half-active': Math.ceil(rating) === i + 1 && rating % 1 !== 0,
+      'readonly': readonly,
+      'small': small
+    }"
+  >
+    {{ i + 1 <= Math.floor(rating) ? 'star' : i + 1 === Math.ceil(rating) && rating % 1 !== 0 ? 'star_half' : 'star_border' }}
+  </mat-icon>
+</div>

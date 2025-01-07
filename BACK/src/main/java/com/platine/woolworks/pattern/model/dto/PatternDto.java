@@ -9,6 +9,8 @@ import com.platine.woolworks.user.dto.UserDto;
 import lombok.Builder;
 import lombok.Getter;
 
+import java.util.List;
+
 @Getter
 @Builder
 public class PatternDto {
@@ -19,7 +21,8 @@ public class PatternDto {
     private TypePattern type; 
     private Difficulty difficulty;
     private String imageUrl;
-    private String pdfUrl;    
+    private String pdfUrl;   
+    private Double rating;
     
     public static PatternDto fromPattern(Pattern pattern) {
         if (pattern == null) {
@@ -34,6 +37,7 @@ public class PatternDto {
                     .difficulty(pattern.getDifficulty())
                     .imageUrl(pattern.getImageUrl())
                     .pdfUrl(pattern.getPdfUrl())
+                    .rating(pattern.getRating())
                     .build();
     }
 }

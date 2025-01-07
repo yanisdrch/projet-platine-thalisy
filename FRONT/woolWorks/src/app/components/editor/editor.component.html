@@ -1,0 +1,5 @@
+<div class="editor">
+  <ngx-editor-menu [editor]="editor" [toolbar]="toolbar"></ngx-editor-menu>
+  <ngx-editor [editor]="editor" [placeholder]="name | translate" [(ngModel)]="content"
+    (ngModelChange)="onContentChange($event)"></ngx-editor>
+</div>

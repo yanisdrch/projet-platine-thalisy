@@ -44,5 +44,10 @@
   "email.button": "Réinitialiser le mot de passe",
   "email.thank": "Merci",
   "email.team": "L'équipe de support",
-  "neckline_finishes": "Finitions de l'encolure"
+  "neckline_finishes": "Finitions de l'encolure",
+  "email.object": "Nous avons bien réceptionné votre demande", 
+  "email.title": "Confirmation de réception",
+  "email.body": "Merci de nous avoir contactés. Nous avons bien reçu votre message et notre équipe vous répondra dans les plus brefs délais.",
+  "email.recab": "Voici un récapitulatif de votre demande :",
+  "email.footer": "Cordialement,<br>L'équipe Support"
 }

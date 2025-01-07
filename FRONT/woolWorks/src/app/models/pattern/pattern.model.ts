@@ -1,4 +1,5 @@
 import { User } from "../User.model";
+import { Comment } from "../comment/Comment.model";
 import { Difficulty } from "./difficulty.model";
 import { TypePattern } from "./typePattern.model";
 
@@ -11,4 +12,6 @@ export interface Pattern {
     imageUrl?: string;
     type?: TypePattern;
     difficulty?: Difficulty;
+    comments?: number[];
+    rating?: number;
 }

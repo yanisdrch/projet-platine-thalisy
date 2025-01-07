@@ -1,17 +1,23 @@
 <div class="shared-card clickable">
     <img [src]="imageUrl" [alt]="pattern.name">
-    <div class="content-text">
-        <div>
+    <div class="card-content">
+        <div class="card-content-header">
             <p class="title-card">
                 {{ pattern.name }}
             </p>
+            <div *ngIf="pattern.rating" class="rating">
+                <p> {{ pattern.rating | number:'1.1-1' }}</p>
+                <mat-icon>star</mat-icon>
+            </div>
+        </div>
+        <div class="card-content-footer">
             <p>
                 {{ pattern.user.username }}
             </p>
-        </div>
-        <div class="chips">
-            <app-chip [text]="pattern.type"></app-chip>
-            <app-chip [text]="pattern.difficulty"></app-chip>
+            <div class="chips">
+                <app-chip [text]="pattern.type"></app-chip>
+                <app-chip [text]="pattern.difficulty"></app-chip>
+            </div>
         </div>
     </div>
 </div>

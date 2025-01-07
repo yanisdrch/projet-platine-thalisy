@@ -14,6 +14,7 @@ describe('SharedCardComponent', () => {
     id: 1,
     username: 'mockUsername',
     email: 'mockEmail@example.com',
+    imageUrl: "ahhhh"
   };
 
   const mockPdfBlob = new Blob(

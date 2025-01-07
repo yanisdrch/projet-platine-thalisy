@@ -1,0 +1,9 @@
+
+
+textarea#mat-input-3 {
+    height: 5rem;
+
+    .mdc-text-field--filled.mdc-text-field--invalid:not(.mdc-text-field--disabled) .mdc-text-field__input {
+        height: 5rem;
+    }
+}

@@ -1,0 +1,10 @@
+<div class="image-preview-container">
+    <div class="image-upload-preview" (click)="triggerFileInput()">
+        <div *ngIf="!imageUrl" class="placeholder">
+            <span>+</span>
+        </div>
+        <img *ngIf="imageUrl" [src]="imageUrl" alt="Image Preview" />
+    </div>
+    <input id="imageUpload" type="file" accept="image/*" hidden (change)="onImageSelected($event)" />
+    <label *ngIf="title">{{ title | translate }}*</label>
+</div>

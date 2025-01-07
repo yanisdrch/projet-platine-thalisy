@@ -1,9 +1,13 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import {  TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { UserService } from 'src/app/services/user.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 import { User } from 'src/app/models/User.model';
 import { UpdateRequest } from 'src/app/models/UpdateRequest.model';
+import { FileService } from 'src/app/services/file.service';
+import { firstValueFrom } from 'rxjs';
+import { Utils } from 'src/app/utils/utils';
+import { UserStateService } from 'src/app/services/user-state-service.service';
 
 @Component({
   selector: 'app-profile-page',
@@ -13,38 +17,38 @@ import { UpdateRequest } from 'src/app/models/UpdateRequest.model';
 })
 export class ProfilePageComponent implements OnInit {
   selectedCategory: string = 'information';
-  username: string = '';
-  email: string = '';
   currentPassword: string = '';
-  newPassword: string = '';
   confirmPassword: string = '';
   isEditingUsername: boolean = false;
-  tempUsername: string = '';
   currentLanguage: string = 'fr';
+  userUpdateRequest: UpdateRequest = {
+    username: '',
+    password: '',
+    imageUrl: ''
+  };
+  imageFile!: File;
+  isEditingImage: boolean = false;
+  user: User = {
+    id: 0,
+    username: '',
+    email: '',
+    imageUrl: '',
+  };
+
 
   constructor(
     private userService: UserService,
     private snackBarService: SnackBarService,
-    private translateService: TranslateService
-  ) {}
+    private translateService: TranslateService,
+    private fileService: FileService,
+    private userStateService: UserStateService
+  ) { }
 
   ngOnInit() {
-    this.loadUserInfo();
+    this.user = Utils.getUserFromLocalStorage();
     this.currentLanguage = localStorage.getItem('language') || 'fr';
   }
-
-  private loadUserInfo() {
-    this.userService.getCurrentUser().subscribe({
-      next: (response: User) => {
-        this.username = response.username;
-        this.email = response.email;
-      },
-      error: (error) => {
-        this.snackBarService.openSnackBarError('error.default');
-      }
-    });
-  }
-
+  
   selectCategory(category: string) {
     this.selectedCategory = category;
   }
@@ -55,40 +59,73 @@ export class ProfilePageComponent implements OnInit {
 
   toggleUsernameEdit() {
     if (!this.isEditingUsername) {
-      this.tempUsername = this.username;
+      this.userUpdateRequest.username = this.user.username;
     }
     this.isEditingUsername = !this.isEditingUsername;
   }
 
-  updateUsername() {
-    if (this.tempUsername.trim() === '') {
-      this.snackBarService.openSnackBarError('error.empty');
-      return;
+  toggleImageEdit() {
+    if (!this.isEditingImage) {
+      this.userUpdateRequest.imageUrl = this.user.imageUrl;
     }
+    this.isEditingImage = !this.isEditingImage;
+  }
 
-    this.userService.updateUser({ username: this.tempUsername, password: this.currentPassword }).subscribe({
-      next: (response) => {
-        this.username = this.tempUsername;
-        this.isEditingUsername = false;
-        this.snackBarService.openSnackBarSuccess('success.update.username');
-      },
-      error: (error) => {
-        this.snackBarService.openSnackBarError('error.update.username');
+  async updateUsername() {
+    if (this.userUpdateRequest.username) {
+      if (this.userUpdateRequest.username.trim() === '') {
+        this.snackBarService.openSnackBarError('error.empty');
+        return;
       }
-    });
+
+      this.userService.updateUser(this.userUpdateRequest).subscribe({
+        next: (userResponse) => {
+          this.isEditingUsername = false;
+          this.snackBarService.openSnackBarSuccess('success.update.username');
+          this.user.username = userResponse.username;
+          Utils.saveUserInLocalStorage(this.user);
+        },
+        error: (_error) => {
+          this.snackBarService.openSnackBarError('error.update.username');
+        }
+      });
+    }
+  }
+
+  async updateImage() {
+    if (this.imageFile) {
+      this.userUpdateRequest.imageUrl = await firstValueFrom(this.fileService.uploadFile(this.imageFile, 'image'));
+      this.userService.updateUser(this.userUpdateRequest).subscribe({
+        next: (userResponse) => {
+          this.snackBarService.openSnackBarSuccess('success.update.image');
+          this.isEditingImage = false;
+          this.user.imageUrl = userResponse.imageUrl;
+          this.userStateService.updateUser(this.user);
+          Utils.saveUserInLocalStorage(this.user);
+        },
+        error: (_error) => {
+          this.snackBarService.openSnackBarError('error.update.username');
+        }
+      });
+    }
   }
 
   cancelEdit() {
     this.isEditingUsername = false;
-    this.tempUsername = this.username;
+    this.userUpdateRequest.username = this.user.username;
+  }
+
+  cancelImageEdit() {
+    this.isEditingImage = false;
+    this.userUpdateRequest.imageUrl = this.user.imageUrl;
   }
 
   private validatePasswordUpdate(): boolean {
-    if (!this.newPassword || !this.confirmPassword) {
+    if (!this.userUpdateRequest.password || !this.confirmPassword) {
       this.snackBarService.openSnackBarError('error.empty');
       return false;
     }
-    if (this.newPassword !== this.confirmPassword) {    
+    if (this.userUpdateRequest.password !== this.confirmPassword) {
       this.snackBarService.openSnackBarError('error.password');
       return false;
     }
@@ -101,7 +138,7 @@ export class ProfilePageComponent implements OnInit {
     }
 
     const updateRequest: UpdateRequest = {
-      password: this.newPassword
+      password: this.userUpdateRequest.password
     };
 
     this.userService.updateUser(updateRequest).subscribe({
@@ -120,7 +157,7 @@ export class ProfilePageComponent implements OnInit {
   }
 
   private resetPasswordFields() {
-    this.newPassword = '';
+    this.userUpdateRequest.password = '';
     this.confirmPassword = '';
   }
 
@@ -128,5 +165,9 @@ export class ProfilePageComponent implements OnInit {
     this.currentLanguage = lang;
     localStorage.setItem('language', lang);
     this.translateService.use(lang);
+  }
+
+  onImageFileChange(file: File): void {
+    this.imageFile = file;
   }
 }

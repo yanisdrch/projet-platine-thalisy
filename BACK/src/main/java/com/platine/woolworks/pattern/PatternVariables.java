@@ -37,7 +37,6 @@ public class PatternVariables {
     @Getter
     private BodyWidthEnum bodyWidth;
 
-
     public PatternVariables(final double needleSize, final int nbStitch, final int nbRow, final float heightLogo, final float widthLogo, final String name, final BodyLengthEnum bodyLengthEnum, final SleeveLengthEnum sleeveLengthEnum, final BodyWidthEnum bodyWidthEnum) {
         this.needleSize = needleSize;
         this.nbStitch = nbStitch;

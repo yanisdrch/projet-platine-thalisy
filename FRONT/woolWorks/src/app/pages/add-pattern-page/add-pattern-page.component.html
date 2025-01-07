@@ -1,42 +1,34 @@
-<div class="addSharedPatternPage">
-    <app-generator-card [title]="'shared.create.title' | translate ">
+<div class="add-pattern-page">
+    <div class="card">
+        <h1> {{ 'shared.create.title' | translate }} </h1>
         <div class="content-card-shared-pattern">
-            <div class="content-right-left">
-                <div class="content-left">
+            <div class="content-header">
+                <app-card-upload-image
+                    (imageChange)="onImageFileChange($event)"
+                    [title]="'shared.create.image'">
+                </app-card-upload-image>
+                <div class="content-header-right">
                     <app-input [name]="'shared.create.name'" [(ngModel)]="name" [formControlInput]="nameFormControl"
                         messageError="error.required"></app-input>
-                    <app-input [name]="'shared.create.description'" [(ngModel)]="description"
-                        [formControlInput]="descriptionFormControl" messageError="error.required"></app-input>
-                </div>
-                <div class="content-right">
-                    <app-filter-select [options]="difficulties" [values]="difficultiesValues"
-                        [label]="'shared.difficulty' | translate" [(ngModel)]="difficulty"
-                        [formControlInput]="difficultyFormControl" messageError="error.required" />
-                    <app-filter-select [options]="patternTypes" [values]="patternTypesValues"
-                        [label]="'shared.patternType' | translate" [(ngModel)]="type"
-                        [formControlInput]="typeFormControl" messageError="error.required" />
-                </div>
-            </div>
-            <div class="content-file">
-                <div class="file-upload">
-                    <label for="pdfUpload">{{ 'shared.create.pdf' | translate }}*</label>
-                    <input id="pdfUpload" type="file" accept="application/pdf" (change)="onFileSelected($event, 'pdf')"
-                        [required]="true" />
-                </div>
-                <div class="file-upload">
-                    <label for="imageUpload">{{ 'shared.create.image' | translate }}*</label>
-                    <input id="imageUpload" type="file" accept="image/*" (change)="onFileSelected($event, 'image')"
-                        [required]="true" />
+                    <div class="filter">
+                        <app-filter-select [options]="difficulties" [values]="difficultiesValues"
+                            [label]="'shared.difficulty' | translate" [(ngModel)]="difficulty"
+                            [formControlInput]="difficultyFormControl" messageError="error.required" />
+                        <app-filter-select [options]="patternTypes" [values]="patternTypesValues"
+                            [label]="'shared.patternType' | translate" [(ngModel)]="type"
+                            [formControlInput]="typeFormControl" messageError="error.required" />
+                    </div>
+                    <app-file-upload [label]="'shared.create.pdf'"
+                        (fileChange)="onPdfFileChange($event)">
+                    </app-file-upload>
                 </div>
             </div>
-            <button 
-                mat-button 
-                (click)="addPattern()" 
-                mat-flat-button 
-                [disabled]="isDisabled() || isLoading">
-                <mat-spinner *ngIf="isLoading" [diameter]="20"></mat-spinner>
-                <span *ngIf="!isLoading">{{ "shared.create.button" | translate }}</span>
-            </button>
+            <app-editor [name]="'shared.create.description'" [(ngModel)]="description"
+                [formControlInput]="descriptionFormControl"></app-editor>
+            <app-loader-button class="shared-button" [label]="'shared.create.button' | translate" (onClick)="addPattern()"
+            [isLoading]="isLoading"
+            [isDisabled]="isDisabled">
+        </app-loader-button>
         </div>
-    </app-generator-card>
+    </div>
 </div>

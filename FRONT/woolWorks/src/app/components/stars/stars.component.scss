@@ -1,0 +1,29 @@
+.star-rating {
+  display: flex;
+  gap: 0.5rem;
+
+  mat-icon {
+    font-size: 2.5rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.3s;
+    width: auto;
+    height: auto;
+
+    &.small {
+      font-size: 1.5rem;
+    }
+
+    &.active {
+      color: var(--secondary);
+    }
+
+    &.readonly {
+      cursor: default;
+    }
+
+    &.half-active {
+      color: var(--secondary);
+    }
+  }
+}

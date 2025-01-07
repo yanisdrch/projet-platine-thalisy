@@ -1,21 +1,15 @@
 .profile-background {
   display: flex;
-  height: 100vh;
+  height: 70vh;
   width: 100vw;
-  position: fixed;
-  top: 0;
-  left: 0;
   justify-content: center;
   align-items: center;
+  z-index: 1
 }
 
-.profile-page {
-  background-color: var(--grey-light);
-  overflow: hidden;
-}
 
 .profile-container {
-  background-color: white;
+  background-color: var(--white);
   border-radius: 20px;
   display: flex;
   flex-direction: column;
@@ -27,9 +21,13 @@
   padding: 1.25rem;
   transition: all 0.3s ease-in-out;
 
-  @media (min-width: 31.25rem) {
+  @media (min-width: 45rem) {
     flex-direction: row;
     padding: 2.5rem;
+  }
+
+  @media (max-width: 1000px) {
+    max-width: 65vw;
   }
 }
 
@@ -190,6 +188,34 @@ p {
   }
 }
 
+.image-container {
+  display: flex;
+
+  .profile-image {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 100%;
+  }
+
+  .card-upload-image {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+
+    app-card-upload-image {
+      .image-preview-container {
+        .image-upload-preview {
+          width: 8rem;
+          height: 8rem;
+        }
+      }
+    }
+  }
+}
+
+
+
+
 .language-display {
   display: flex;
   gap: 0.5rem;
@@ -213,5 +239,11 @@ p {
     .mdc-text-field--filled:not(.mdc-text-field--disabled) {
       width: 7.5rem !important;
     }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    max-width: 65vw;
   }
 }

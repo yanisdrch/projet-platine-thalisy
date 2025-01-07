@@ -6,16 +6,16 @@
           <mat-icon>close</mat-icon>
         </button>
         <ng-container *ngFor="let route of routes">
-          <div class="navigation-item" (click)="goToPage(route.route)">
+          <div tabindex="0" class="navigation-item" (click)="goToPage(route.route)" [accessibleClick]="goToPage.bind(this, route.route)">
             <mat-icon> {{ route.icon }} </mat-icon>
-            <a mat-list-item> {{ route.name | translate }} </a>
+            <a mat-list-item>{{ route.name | translate }}</a>
           </div>
         </ng-container>
       </div>
       <div class="bottom-content">
-        <div class="navigation-item disconnect" (click)="disconnect()">
+        <div tabindex="0" class="navigation-item disconnect" (click)="disconnect()" [accessibleClick]="disconnect.bind(this)">
           <mat-icon> logout </mat-icon>
-          <a mat-list-item> {{ 'navbar.disconnect' | translate }} </a>
+          <a mat-list-item>{{ 'navbar.disconnect' | translate }}</a>
         </div>    
       </div>
     </div>

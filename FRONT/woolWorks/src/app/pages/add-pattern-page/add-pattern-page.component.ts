@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CreatePattern } from 'src/app/models/pattern/createPattern.model';
@@ -7,11 +7,13 @@ import { TypePattern } from 'src/app/models/pattern/typePattern.model';
 import { PatternService } from 'src/app/services/pattern.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 import { firstValueFrom } from 'rxjs';
+import { FileService } from 'src/app/services/file.service';
 
 @Component({
   selector: 'app-add-pattern-page',
   templateUrl: './add-pattern-page.component.html',
-  styleUrl: './add-pattern-page.component.scss'
+  styleUrl: './add-pattern-page.component.scss',
+  encapsulation: ViewEncapsulation.None,
 })
 export class AddPatternPageComponent {
 
@@ -31,7 +33,7 @@ export class AddPatternPageComponent {
 
   isLoading: boolean = false;
 
-  descriptionFormControl: FormControl = new FormControl('', [
+  descriptionFormControl: FormControl = new FormControl(this.description, [
     Validators.required,
   ]);
   nameFormControl: FormControl = new FormControl('', [
@@ -46,10 +48,10 @@ export class AddPatternPageComponent {
   pdfFileError: boolean = false;
   imageFileError: boolean = false;
 
-  constructor(private patternService: PatternService, private snackBarService: SnackBarService, private router: Router) { }
+  constructor(private patternService: PatternService, private snackBarService: SnackBarService, private router: Router, private fileService: FileService) { }
 
-  addPattern(): void {
-    if (this.isDisabled()) {
+  addPattern(): void {    
+    if (this.isDisabled) {
       this.snackBarService.openSnackBarError('error.empty');
     }
     else {
@@ -57,76 +59,72 @@ export class AddPatternPageComponent {
     }
   }
 
-  isDisabled(): boolean {
+  get isDisabled(): boolean {        
     if (!this.imageFile) {
-        this.imageFileError = true;
+      this.imageFileError = true;
     }
     if (!this.pdfFile) {
-        this.pdfFileError = true;
+      this.pdfFileError = true;
     }
 
+    if (this.description === "<p></p>") {
+      this.description = "";
+    }
     return (
-        this.imageFileError || 
-        this.pdfFileError || 
-        this.descriptionFormControl.invalid || 
-        this.nameFormControl.invalid || 
-        this.difficultyFormControl.invalid || 
-        this.typeFormControl.invalid ||
-        !this.imageFile ||
-        !this.pdfFile
+      this.imageFileError ||
+      this.pdfFileError ||
+      (this.description === "") ||
+      this.nameFormControl.invalid ||
+      this.difficultyFormControl.invalid ||
+      this.typeFormControl.invalid
     );
   }
 
   async createPattern() {
     try {
-        this.isLoading = true;
-        
-        if (this.imageFile) {
-            this.imageUrl = await firstValueFrom(this.patternService.uploadFile(this.imageFile, 'image'));
-        }
-        if (this.pdfFile) {
-            this.pdfUrl = await firstValueFrom(this.patternService.uploadFile(this.pdfFile, 'pdf'));
-        }
+      this.isLoading = true;
 
-        const createPattern: CreatePattern = {
-            name: this.name,
-            description: this.description,
-            type: this.type,
-            difficulty: this.difficulty,
-            imageUrl: this.imageUrl,
-            pdfUrl: this.pdfUrl
-        };
+      if (this.imageFile) {
+        this.imageUrl = await firstValueFrom(this.fileService.uploadFile(this.imageFile, 'image'));
+      }
+      if (this.pdfFile) {
+        this.pdfUrl = await firstValueFrom(this.fileService.uploadFile(this.pdfFile, 'pdf'));
+      }
 
-        this.patternService.createPattern(createPattern).subscribe({
-            next: (_response) => {
-                this.snackBarService.openSnackBarSuccess('success.create.pattern');
-                this.router.navigate(['/shared']);
-            },
-            error: (error) => {
-                console.error('Create pattern error:', error);
-                this.snackBarService.openSnackBarError('error.createPattern');
-            },
-            complete: () => {
-                this.isLoading = false; 
-            }
-        });
+      const createPattern: CreatePattern = {
+        name: this.name,
+        description: this.description,
+        type: this.type,
+        difficulty: this.difficulty,
+        imageUrl: this.imageUrl,
+        pdfUrl: this.pdfUrl
+      };
+
+      this.patternService.createPattern(createPattern).subscribe({
+        next: (_response) => {
+          this.snackBarService.openSnackBarSuccess('success.create.pattern');
+          this.router.navigate(['/shared']);
+        },
+        error: (_error) => {
+          this.snackBarService.openSnackBarError('error.createPattern');
+        },
+        complete: () => {
+          this.isLoading = false;
+        }
+      });
     } catch (error) {
-        console.error('Upload error:', error);
-        this.snackBarService.openSnackBarError('error.upload');
-        this.isLoading = false; 
+      this.snackBarService.openSnackBarError('error.upload');
+      this.isLoading = false;
     }
-}
+  }
 
-onFileSelected(event: Event, fileType: string): void {
-    const input = event.target as HTMLInputElement;
-    if (input?.files?.length) {
-        if (fileType === 'image') {
-            this.imageFile = input.files[0];
-            this.imageFileError = false;
-        } else if (fileType === 'pdf') {
-            this.pdfFile = input.files[0];
-            this.pdfFileError = false;
-        }
-    }
-}
+  onImageFileChange(file: File): void {
+    this.imageFile = file;
+    this.imageFileError = false;    
+  }
+  
+  onPdfFileChange(file: File): void {
+    this.pdfFile = file;
+    this.pdfFileError = false;
+  }
 }

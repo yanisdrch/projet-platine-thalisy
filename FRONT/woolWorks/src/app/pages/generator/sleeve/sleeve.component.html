@@ -1,0 +1,17 @@
+<div class="pageContainer">
+  <app-generator-option-select-information
+    [generatePatternParams]="generatePatternParams"
+    [stringInfoPath]="stringInfoPath"
+    [imgInfoPath]="imgInfoPath"
+    [values]="values"
+    [label]="label"
+  ></app-generator-option-select-information>
+  <div class="buttonContainer">
+    <app-arrow direction="left" (click)="clickLeftArrow()"></app-arrow>
+    <app-arrow
+      direction="right"
+      (click)="clickRightArrow()"
+      [isDisabled]="isDisabled()"
+    ></app-arrow>
+  </div>
+</div>

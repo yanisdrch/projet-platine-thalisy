@@ -16,9 +16,11 @@ import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.EnumType;
+import jakarta.persistence.ManyToMany;
 import jakarta.validation.constraints.NotNull;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+import java.util.List;
 
 @Getter
 @Setter
@@ -33,6 +35,7 @@ public class Pattern {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+    @Lob
     private String description;
     @ManyToOne
     private MyUserAuthentication user;
@@ -47,4 +50,5 @@ public class Pattern {
     @NotNull
     @JsonProperty("pdf")
     private String pdfUrl;     
+    private Double rating;
 }

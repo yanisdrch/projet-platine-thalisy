@@ -34,7 +34,7 @@ import com.platine.woolworks.pattern.model.UpdatePattern;
 import com.platine.woolworks.pattern.model.dto.PatternDto;
 import com.platine.woolworks.pattern.model.dto.PatternSimplifyDto;
 import com.platine.woolworks.pattern.service.PatternService;
-import com.platine.woolworks.pattern.service.StorageService; 
+import com.platine.woolworks.pattern.service.StorageService;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -65,28 +65,29 @@ class PatternControllerTest {
     @BeforeEach
     void init() {
         user = MyUserAuthentication.builder()
-        .id(1L)
-        .username("test")
-        .email("test@test.com")
-        .build();
-        
+                .id(1L)
+                .username("test")
+                .email("test@test.com")
+                .build();
+
         patterns = new PageImpl<>(Arrays.asList(mockPatternSimplifyDto));
         pattern = com.platine.woolworks.pattern.model.Pattern.builder()
-        .id(1L)
-        .name("pattern")
-        .type(TypePattern.SWEATER)
-        .user(user)
-        .description("description")
-        .difficulty(Difficulty.BEGINNER)
-        .imageUrl("https://test-url/storage/v1/object/public/images/test.jpg")
-        .pdfUrl("https://test-url/storage/v1/object/public/patterns/test.pdf")
-        .build();
+                .id(1L)
+                .name("pattern")
+                .type(TypePattern.SWEATER)
+                .user(user)
+                .description("description")
+                .difficulty(Difficulty.BEGINNER)
+                .imageUrl("https://test-url/storage/v1/object/public/images/test.jpg")
+                .pdfUrl("https://test-url/storage/v1/object/public/patterns/test.pdf")
+                .build();
     }
 
     @Test
     @WithMockUser
     public void generatePatternTest() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                .param("needleSize", String.valueOf(6.0))
                 .param("nbStitch", String.valueOf(10))
                 .param("nbRow", String.valueOf(10))
                 .param("name", pattern.getName())
@@ -108,14 +109,14 @@ class PatternControllerTest {
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON));
     }
 
-
     @Test
     @WithMockUser
     public void getWithNotFoundErrorTest() throws Exception {
-        when(patternService.getPattern(1L)).thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Pattern does not exist"));
+        when(patternService.getPattern(1L))
+                .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Pattern does not exist"));
         mockMvc.perform(MockMvcRequestBuilders.get("/api/v1/pattern/1")
-        .contentType(MediaType.APPLICATION_JSON))
-        .andExpect(status().isNotFound());
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
     }
 
     @Test
@@ -130,10 +131,11 @@ class PatternControllerTest {
     @Test
     @WithMockUser
     public void deleteWithNotFoundErrorTest() throws Exception {
-        when(patternService.deletePattern(1L)).thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Pattern does not exist"));
+        when(patternService.deletePattern(1L))
+                .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Pattern does not exist"));
         mockMvc.perform(MockMvcRequestBuilders.delete("/api/v1/pattern/1")
-        .contentType(MediaType.APPLICATION_JSON))
-        .andExpect(status().isNotFound());
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
     }
 
     @Test
@@ -143,28 +145,27 @@ class PatternControllerTest {
         MockMultipartFile imageFile = new MockMultipartFile("image", "image.jpg", "image/jpeg", "test".getBytes());
         MockMultipartFile pdfFile = new MockMultipartFile("pdf", "test.pdf", "application/pdf", "test".getBytes());
 
-        when(storageService.uploadImage(any())).thenReturn("https://test-url/storage/v1/object/public/images/test.jpg");
-        when(storageService.uploadPdf(any())).thenReturn("https://test-url/storage/v1/object/public/patterns/test.pdf");
         when(patternService.updatePattern(any(UpdatePattern.class))).thenReturn(pattern);
 
         mockMvc.perform(MockMvcRequestBuilders
-                        .multipart("/api/v1/pattern")
-                        .file(imageFile)
-                        .file(pdfFile)
-                        .param("id", String.valueOf(pattern.getId()))
-                        .param("name", pattern.getName())
-                        .param("description", pattern.getDescription())
-                        .param("type", pattern.getType().toString())
-                        .param("difficulty", pattern.getDifficulty().toString())
-                        .contentType(MediaType.MULTIPART_FORM_DATA)
-                        .with(request -> {
-                            request.setMethod("PUT");
-                            return request;
-                        }))
+                .multipart("/api/v1/pattern")
+                .file(imageFile)
+                .file(pdfFile)
+                .param("id", String.valueOf(pattern.getId()))
+                .param("name", pattern.getName())
+                .param("description", pattern.getDescription())
+                .param("type", pattern.getType().toString())
+                .param("difficulty", pattern.getDifficulty().toString())
+                .param("imageUrl", pattern.getImageUrl().toString())
+                .param("pdfUrl", pattern.getPdfUrl())
+                .contentType(MediaType.MULTIPART_FORM_DATA)
+                .with(request -> {
+                    request.setMethod("PUT");
+                    return request;
+                }))
                 .andExpect(status().isOk())
                 .andExpect(content().json(objectMapper.writeValueAsString(patternDto)));
     }
-
 
     @Test
     @WithMockUser
@@ -210,6 +211,5 @@ class PatternControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().json(objectMapper.writeValueAsString(patternDto)));
     }
-
 
 }

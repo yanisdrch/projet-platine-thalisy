@@ -1,14 +1,16 @@
-<mat-form-field [ngClass]="{'no-error': formControlInput.valid}">
-    <mat-label>{{ name | translate }}</mat-label>
-    <input matInput 
-    [value]="value"
-    [type]="type"
-    (input)="updateValue($event)"
-    [min]="min"
-    [formControl]="formControlInput"
-    >
-    <mat-icon matSuffix *ngIf="icon">{{ icon }}</mat-icon>
-    <mat-error *ngIf="formControlInput.invalid">
-      {{ messageError | translate }}
-    </mat-error>  
+<mat-form-field [ngClass]="{'no-error': formControlInput.valid}" *ngIf="type !== 'textarea'">
+  <mat-label>{{ name | translate }}</mat-label>
+  <input matInput [value]="value" [type]="type" (input)="updateValue($event)" [min]="min"
+    [formControl]="formControlInput">
+  <mat-icon matSuffix *ngIf="icon">{{ icon }}</mat-icon>
+  <mat-error *ngIf="formControlInput.invalid">
+    {{ messageError | translate }}
+  </mat-error>
+</mat-form-field>
+<mat-form-field *ngIf="type === 'textarea'" class="textarea">
+  <mat-label>{{ name | translate }}</mat-label>
+  <textarea matInput [value]="value" (input)="updateValue($event)" [formControl]="formControlInput"></textarea>
+  <mat-error *ngIf="formControlInput.invalid">
+    {{ messageError | translate }}
+  </mat-error>
 </mat-form-field>

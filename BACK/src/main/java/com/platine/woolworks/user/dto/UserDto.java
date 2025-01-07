@@ -15,6 +15,7 @@ public class UserDto{
     private Long id;
     private String username;
     private String email;
+    private String imageUrl;
 
     public static UserDto fromUser(MyUserAuthentication user){
         if(user == null){
@@ -24,6 +25,7 @@ public class UserDto{
             .id(user.getId())
             .username(user.getUsername())
             .email(user.getEmail())
+            .imageUrl(user.getImageUrl())
             .build();
     }
 }

@@ -1,123 +1,106 @@
 <div class="profile-page profile-background">
-  <app-page-background
-    backgroundUrl="/assets/image/background/pull-antarsia-2.jpg"
-    position="top"
-  >
-  <div class="profile-flex-container profile-background">
-    <div class="profile-container">
-      <div class="category-selector">
-        <button
-          (click)="selectCategory('information')"
-          [class.active]="isSelected('information')"
-          attr.aria-label="{{ 'profile.tabs.information' | translate }}"
-        >
-          <mat-icon
-            class="category-icon"
-            [class.active]="isSelected('information')"
-            >person_info</mat-icon
-          >
-          <span class="category-text">{{
-            "profile.tabs.information" | translate
-          }}</span>
-        </button>
-        <button
-          (click)="selectCategory('security')"
-          [class.active]="isSelected('security')"
-          attr.aria-label="{{ 'profile.tabs.security' | translate }}"
-        >
-          <mat-icon
-            class="category-icon"
-            [class.active]="isSelected('security')"
-            >shield</mat-icon
-          >
-          <span class="category-text">{{
-            "profile.tabs.security" | translate
-          }}</span>
-        </button>
-      </div>
-      <div class="category-content">
-        <ng-container [ngSwitch]="selectedCategory">
-          <div *ngSwitchCase="'information'">
-            <h2>{{ "profile.information.title" | translate }}</h2>
-            <div class="form-group">
-              <div class="username-container">
-                <div class="username-field">
-                  <label>{{
-                    "profile.information.username" | translate
-                  }}</label>
-                  <div class="username-edit-container">
-                    <ng-container *ngIf="!isEditingUsername">
-                      <span>{{ username }}</span>
-                      <button mat-icon-button (click)="toggleUsernameEdit()">
-                        <mat-icon>edit</mat-icon>
+  <app-page-background backgroundUrl="/assets/image/background/sweater.jpg" position="top">
+    <div class="profile-flex-container profile-background">
+      <div class="profile-container">
+        <div class="category-selector">
+          <button (click)="selectCategory('information')" [class.active]="isSelected('information')"
+            attr.aria-label="{{ 'profile.tabs.information' | translate }}">
+            <mat-icon class="category-icon" [class.active]="isSelected('information')">person_info</mat-icon>
+            <span class="category-text">{{
+              "profile.tabs.information" | translate
+              }}</span>
+          </button>
+          <button (click)="selectCategory('security')" [class.active]="isSelected('security')"
+            attr.aria-label="{{ 'profile.tabs.security' | translate }}">
+            <mat-icon class="category-icon" [class.active]="isSelected('security')">shield</mat-icon>
+            <span class="category-text">{{
+              "profile.tabs.security" | translate
+              }}</span>
+          </button>
+        </div>
+        <div class="category-content">
+          <ng-container [ngSwitch]="selectedCategory">
+            <div *ngSwitchCase="'information'">
+              <h2>{{ "profile.information.title" | translate }}</h2>
+              <div class="form-group">
+                <div class="image-container">
+                  <div *ngIf="!isEditingImage">
+                    <img *ngIf="!user.imageUrl" src="/assets/image/placeholder-profile.svg" alt="Profile"
+                      class="profile-image" />
+                    <img *ngIf="user.imageUrl" [src]="user.imageUrl" alt="Profile" class="profile-image" />
+                    <button mat-icon-button (click)="toggleImageEdit()">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                  </div>
+                  <div *ngIf="isEditingImage" class="card-upload-image">
+                    <app-card-upload-image (imageChange)="onImageFileChange($event)">
+                    </app-card-upload-image>
+                    <div class="edit-actions">
+                      <button mat-icon-button color="primary" (click)="updateImage()">
+                        <mat-icon>check</mat-icon>
                       </button>
-                    </ng-container>
-                    <ng-container *ngIf="isEditingUsername">
-                      <app-input [(ngModel)]="tempUsername"></app-input>
-                      <div class="edit-actions">
-                        <button
-                          mat-icon-button
-                          color="primary"
-                          (click)="updateUsername()"
-                        >
-                          <mat-icon>check</mat-icon>
-                        </button>
-                        <button
-                          mat-icon-button
-                          color="warn"
-                          (click)="cancelEdit()"
-                        >
-                          <mat-icon>close</mat-icon>
-                        </button>
-                      </div>
-                    </ng-container>
+                      <button mat-icon-button color="warn" (click)="cancelImageEdit()">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="email-display">
-                <label>{{ "profile.information.email" | translate }}</label>
-                <p>{{ email }}</p>
-              </div>
-              <div class="language-display">
-                <label>{{ "profile.information.language" | translate }}</label>
-                <mat-form-field>
-                  <mat-select
-                    [(value)]="currentLanguage"
-                    (selectionChange)="changeLanguage($event.value)"
-                  >
-                    <mat-option value="fr">Français</mat-option>
-                    <mat-option value="en">English</mat-option>
-                  </mat-select>
-                </mat-form-field>
+                <div class="username-container">
+                  <div class="username-field">
+                    <label>{{
+                      "profile.information.username" | translate
+                      }}</label>
+                    <div class="username-edit-container">
+                      <ng-container *ngIf="!isEditingUsername">
+                        <span>{{ user.username }}</span>
+                        <button mat-icon-button (click)="toggleUsernameEdit()">
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                      </ng-container>
+                      <ng-container *ngIf="isEditingUsername">
+                        <app-input [(ngModel)]="userUpdateRequest.username"></app-input>
+                        <div class="edit-actions">
+                          <button mat-icon-button color="primary" (click)="updateUsername()">
+                            <mat-icon>check</mat-icon>
+                          </button>
+                          <button mat-icon-button color="warn" (click)="cancelEdit()">
+                            <mat-icon>close</mat-icon>
+                          </button>
+                        </div>
+                      </ng-container>
+                    </div>
+                  </div>
+                </div>
+                <div class="email-display">
+                  <label>{{ "profile.information.email" | translate }}</label>
+                  <p>{{ user.email }}</p>
+                </div>
+                <div class="language-display">
+                  <label>{{ "profile.information.language" | translate }}</label>
+                  <mat-form-field>
+                    <mat-select [(value)]="currentLanguage" (selectionChange)="changeLanguage($event.value)">
+                      <mat-option value="fr">Français</mat-option>
+                      <mat-option value="en">English</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
               </div>
             </div>
-          </div>
-          <div *ngSwitchCase="'security'" class="security">
-            <h2>{{ "profile.security.title" | translate }}</h2>
-            <div class="form-group">
-              <app-password-input
-                [name]="'profile.security.newPassword'"
-                [(ngModel)]="newPassword"
-              >
-              </app-password-input>
-              <app-password-input
-                [name]="'profile.security.confirmPassword'"
-                [(ngModel)]="confirmPassword"
-              >
-              </app-password-input>
-              <button
-                mat-button
-                (click)="updatePassword()"
-                mat-flat-button
-                color="primary"
-              >
-                {{ "profile.security.update" | translate }}
-              </button>
+            <div *ngSwitchCase="'security'" class="security">
+              <h2>{{ "profile.security.title" | translate }}</h2>
+              <div class="form-group">
+                <app-password-input [name]="'profile.security.newPassword'" [(ngModel)]="userUpdateRequest.password">
+                </app-password-input>
+                <app-password-input [name]="'profile.security.confirmPassword'" [(ngModel)]="confirmPassword">
+                </app-password-input>
+                <button mat-button (click)="updatePassword()" mat-flat-button color="primary">
+                  {{ "profile.security.update" | translate }}
+                </button>
+              </div>
             </div>
-          </div>
-        </ng-container>
+          </ng-container>
+        </div>
       </div>
-    </div>
     </div>
   </app-page-background>
 </div>

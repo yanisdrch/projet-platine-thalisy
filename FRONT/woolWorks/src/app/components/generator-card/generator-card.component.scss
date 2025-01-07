@@ -1,5 +1,5 @@
 .cardContainer {
-  height: 100vh;
+  height: 70vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -12,10 +12,10 @@
   transition: all ease-in-out .3s;
   display: flex;
   flex-direction: column;
-  min-width: fit-content;
-  width: calc(55%);
+  width: 55%;
   max-width: 98vw;
   max-height: calc(100% + 2rem);
+  height: 40vh;
 }
 
 .cardTitle {
@@ -23,7 +23,13 @@
 }
 
 @media (max-width: 1048px) {
+  .cardContainer {
+    overflow: scroll;
+  }
+
   .card {
-    width: 75%;
+    margin-top: 5rem;
+    padding: 1.5rem 2.5rem;
+    height: auto;
   }
 }

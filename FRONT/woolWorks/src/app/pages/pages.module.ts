@@ -24,6 +24,13 @@ import { AddPatternPageComponent } from './add-pattern-page/add-pattern-page.com
 import { ClothingTypeGeneratorPageComponent } from './generator/clothing-type-generator-page/clothing-type-generator-page.component';
 import { SampleComponent } from './generator/sample/sample.component';
 import { SizeComponent } from './generator/size/size.component';
+import { ContactComponent } from './contact/contact.component';
+import { MatInputModule } from '@angular/material/input';
+import { MyPatternComponent } from './my-pattern/my-pattern.component';
+import { AccessibleClickDirective } from '../shared/directive/accessible-click.directive';
+import { SharedModule } from '../shared/shared.module';
+import { CollarComponent } from './generator/collar/collar.component';
+import { SleeveComponent } from './generator/sleeve/sleeve.component';
 
 @NgModule({
   declarations: [
@@ -39,7 +46,11 @@ import { SizeComponent } from './generator/size/size.component';
     DetailSharedPatternComponent,
     AddPatternPageComponent, 
     SampleComponent,
-    SizeComponent
+    SizeComponent,
+    ContactComponent,
+    MyPatternComponent,
+    CollarComponent,
+    SleeveComponent
   ],
   exports: [
     PasswordResetRequestPageComponent,
@@ -53,7 +64,10 @@ import { SizeComponent } from './generator/size/size.component';
     DetailSharedPatternComponent,
     AddPatternPageComponent,
     SampleComponent,
-    SizeComponent
+    SizeComponent,
+    MyPatternComponent,
+    CollarComponent,
+    SleeveComponent
   ],
   imports: [
     CommonModule,
@@ -62,15 +76,15 @@ import { SizeComponent } from './generator/size/size.component';
     TranslateModule,
     FormsModule,
     MatButtonModule,
-    MatIconModule,
     MatProgressSpinnerModule,
     MatButtonModule,
-    MatProgressSpinnerModule,
     MatPaginatorModule,
     MatIconModule,
     MatMenuModule,
     MatFormFieldModule,
-    MatSelectModule
+    MatSelectModule,
+    MatInputModule,
+    SharedModule
   ]
 })
 export class PagesModule { }

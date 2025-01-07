@@ -1,11 +1,13 @@
-<div class="header">
+<div class="header" *ngIf="user">
   <button (click)="toggleSidenav.emit()" class="icon-menu clickable">
     <mat-icon>menu</mat-icon>
   </button>
   <div id="logoContainer">
-    <img id="logo" src="/assets/image/logo/logo.svg" alt="logo" class="clickable" (click)="goToHomePage()"/>
-  </div>
+    <img id="logo" src="/assets/image/logo/logo.svg" alt="logo" class="clickable" (click)="goToHomePage()"
+      tabindex="0" [accessibleClick]="goToHomePage.bind(this)"/>
+    </div>
   <div id="profile" [class.active]="isProfileOpen" (click)="goToProfilePage()" class="clickable">
-    <img src="/assets/image/placeholder-profile.svg" alt="Profile" class="profile-image" />
+    <img *ngIf="!user!.imageUrl" src="/assets/image/placeholder-profile.svg" alt="Profile" class="profile-image" />
+    <img *ngIf="user!.imageUrl" id="logo" [src]="user!.imageUrl" alt="logo" class="clickable" class="profile-image"/>
   </div>
 </div>

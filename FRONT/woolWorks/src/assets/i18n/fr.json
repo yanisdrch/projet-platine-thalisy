@@ -8,7 +8,8 @@
     "email": "Adresse email",
     "password": "Mot de passe",
     "confirmPassword": "Confirmer le mot de passe",
-    "username": "Prénom"
+    "username": "Prénom",
+    "name": "Nom"
   },
   "home": {
     "title": "Bienvenue sur Thalisy, l’atelier numérique de vos créations de tricot !",
@@ -42,6 +43,7 @@
     "default": "Une erreur est survenue. Veuillez réessayer plus tard.",
     "subscribe.409": "Cet e-mail est déjà utilisé.",
     "password": "Les mots de passe ne correspondent pas",
+    "login.empty": "Veuillez remplir tous les champs.",
     "empty": "Veuillez remplir tous les champs.",
     "email.format": "L'email n'est pas au bon format.",
     "sent.email": "Erreur lors de l'envoie de l'email",
@@ -51,9 +53,14 @@
     "numberRows.format": "Le nombre de rangs doit être plus grand que 4",
     "width.format": "La largeur doit être plus grande que 2cm",
     "height.format": "La hauteur doit être plus grande que 2cm",
+    "needles.format": "La taille des aiguilles doit être plus grande que 0",
     "update.username": "Erreur lors de la modification du prénom",
     "download": "Erreur lors du téléchargement du patron.",
-    "required": "Ce champ est requis"
+    "required": "Ce champ est requis",
+    "createPattern": "Erreur lors de la création d'un patron",
+    "add.comment.rating": "Entrer une note",
+    "subscribe.400": "Un des champs est incorrect",
+    "password.format": "Le mot de passe de ne peut pas être vide"
   },
   "profile": {
     "tabs": {
@@ -80,20 +87,6 @@
       "password": "Entrer votre nouveau mot de passe",
       "confirmPassword": "Confirmer le mot de passe",
       "submit": "Valider"
-    },
-    "error": {
-      "login.404": "Cet e-mail ne correspond à aucun compte.",
-      "login.401": "Le mot de passe est incorrect.",
-      "default": "Une erreur est survenue. Veuillez réessayer plus tard.",
-      "subscribe.409": "Cet e-mail est déjà utilisé.",
-      "password": "Les mots de passe ne correspondent pas",
-      "login.empty": "Veuillez remplir tous les champs.",
-      "email.format": "L'email n'est pas au bon format.",
-      "sent.email": "Erreur lors de l'envoie de l'email",
-      "token.invalid": "Votre session a expiré. Veuillez recommencer la procédure.",
-      "change.password": "Erreur lors du changement de mot de passe",
-      "update.username": "Erreur lors de la modification du prénom",
-      "createPattern": "Erreur lors de la création d'un patron"
     },
     "success": {
       "subscribe": "Création de votre comptre réussie",
@@ -132,7 +125,8 @@
     "home": "Accueil",
     "generator": "Générateur de patrons",
     "shared": "Partage de patrons",
-    "add.pattern": "Ajouter un patron"
+    "add.pattern": "Ajouter un patron",
+    "settings": "Paramètres"
   },
   "generator": {
     "clothingType": {
@@ -146,6 +140,7 @@
       "rowNumberInputLabel": "Nombre de rangs",
       "stitchSizeInputLabel": "Largeur",
       "rowSizeInputLabel": "Hauteur",
+      "needlesInputLabel": "Taille des aiguilles",
       "submit": "Générer",
       "name": "Fil"
     },
@@ -159,6 +154,26 @@
       "height.information": "La hauteur du corps du vêtement souhaité de haut en bas",
       "sleeve.information": "La longueur de la manche souhaitée de l'épaule au poignet",
       "empty.information": "Cliquez sur un menu déroulant pour obtenir plus d’informations"
+    },
+    "collar": {
+      "name": "col",
+      "round": "Col rond",
+      "v": "Col en V",
+      "turtle": "Col roulé",
+      "round.information": "Un col rond est une encolure circulaire qui repose près de la base du cou, souvent utilisée dans les t-shirts et les pulls.",
+      "v.information": "Un col en V est une encolure en forme de lettre \"V\" qui descend vers la poitrine depuis les épaules.",
+      "turtle.information": "Un col roulé est une encolure haute qui couvre la totalité ou une grande partie du cou, souvent repliée pour un style classique.",
+      "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
+    },
+    "sleeve": {
+      "name": "manche",
+      "straight": "Manches droite",
+      "puffy": "Manches bouffantes",
+      "flared": "Manches évasées",
+      "straight.information": "Les manches droites offrent une coupe simple et classique, ajustée tout au long du bras.",
+      "puffy.information": "Les manches bouffantes se distinguent par leur volume ample, souvent resserrées au niveau du poignet pour un effet romantique et dramatique.",
+      "flared.information": "Les manches évasées s’élargissent progressivement vers le bas, apportant une touche de fluidité et d’élégance.",
+      "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
     }
   },
   "download": {
@@ -222,5 +237,41 @@
     "SMALL": "petit",
     "LARGE": "grand",
     "MEDIUM": "moyen"
+  },
+  "comment": {
+    "add": "Ajouter un commentaire",
+    "noComment": "Aucun commentaire pour le moment",
+    "button": "Ajouter",
+    "input": "description"
+  },
+  "detail": {
+    "type": "Type de vêtement",
+    "difficulty": "Niveau de difficulté"
+  },
+  "footer" : {
+    "pattern": "Les patrons",
+    "generator": "Générateur de patrons",
+    "shared": "Partage de patrons", 
+    "search": "Rechercher un patron",
+    "personal": "Espace personnel",
+    "profile": "Gérer mon profil",
+    "support": "support",
+    "contact": "Contact",
+    "follow": "Suivez-nous",
+    "instagram": "Instagram",
+    "myPattern": "Mes patrons"
+  },
+  "contact": {
+    "sent": "Votre message a bien été envoyé",
+    "object": {
+      "generator": "Générateur de patrons", 
+      "sharing": "Partage de patrons"
+    },
+    "title": "Contactez-nous",
+    "content": "Completez le formulaire, et envoyez nous un message, afin de permettre à l'équipe de Thalisy de vous aider."
+  },
+  "myPattern": {
+    "total": "Patrons",
+    "rating": "en moyenne"
   }
 }

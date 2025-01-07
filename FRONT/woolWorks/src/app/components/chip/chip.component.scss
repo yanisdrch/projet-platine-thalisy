@@ -9,17 +9,19 @@
     text-align: center;
 
     p {
-        font-weight: 500;
+        font-weight: 600;
         font-size: small;
     }
 }
 
 .chip-content.primary {
-    background: var(--primary-light);
-    color: white;
+    background: white;
+    color:  var(--primary-light);
+    border: var(--primary-light) 1px solid;
 }
 
 .chip-content.secondary {
-    background: var(--secondary-light); 
-    color: white;
+    background: white;
+    color: var(--secondary-light); 
+    border: var(--secondary-light) 1px solid;
 }

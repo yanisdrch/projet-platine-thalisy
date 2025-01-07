@@ -8,6 +8,7 @@
     "email": "Email address",
     "password": "Password",
     "confimPassword": "Confirm the password",
+    "name": "Name",
     "username": "First name"
   },
   "home": {
@@ -45,10 +46,14 @@
     "numberRows.format": "The number of rows has to be greater than 4",
     "width.format": "The width has to be greater than 2cm",
     "height.format": "The height has to be greater than 2cm",
+    "needles.format": "The needles size has to be greater than 2cm",
     "update.username": "An error occurred while updating the username.",
     "download": "An error occurred while downloading the pattern.",
     "required": "This field is required",
-    "createPattern": "An error occured while creating the pattern"
+    "createPattern": "An error occured while creating the pattern",
+    "add.comment.rating": "Entrer a rating",
+    "subscribe.400": "One of the fields is incorrect",
+    "password.format": "The password cannot be empty"
   },
   "success": {
     "update.username": "Your username has been updated.",
@@ -82,7 +87,7 @@
       "submit": "Submit",
       "sweater": "Sweater",
       "size": "Size",
-      "sample" : "yarn"
+      "sample": "yarn"
     },
     "yarn": {
       "title": "Last step, knit your sample and mesure it !",
@@ -90,6 +95,7 @@
       "rowNumberInputLabel": "Number of rows",
       "stitchSizeInputLabel": "Width",
       "rowSizeInputLabel": "Height",
+      "needlesInputLabel": "Needles size",
       "submit": "Generate",
       "name": "Yarn"
     },
@@ -103,6 +109,26 @@
       "height.information": "The desired garment body height from top to bottom",
       "sleeve.information": "The desired sleeve length from shoulder to wrist",
       "empty.information": "Click on a dropdown menu to get more information"
+    },
+    "collar": {
+      "name": "collar",
+      "round": "Round neck",
+      "v": "V-neck",
+      "turtle": "Turleneck",
+      "round.information": "A round neck is a circular neckline that sits close to the base of the neck, commonly seen in t-shirts and sweaters.",
+      "v.information": "A V-neck is a neckline shaped like the letter \"V\" plunging downwards from the shoulders to the chest.",
+      "turtle.information": "A turtleneck is a high neckline that covers most or all of the neck, often folded down for a classic look.",
+      "empty.information": "Click on an option to get more information"
+    },
+    "sleeve": {
+      "name": "sleeve",
+      "straight": "Straight sleeves",
+      "puffy": "Puff sleeves",
+      "flared": "Flared sleeves",
+      "straight.information": "Straight sleeves offer a simple and classic fit, snug along the entire",
+      "puffy.information": "Puff sleeves are characterized by their ample volume, often gathered at the wrist for a romantic and dramatic effect.",
+      "flared.information": "Flared sleeves gradually widen towards the bottom, adding a touch of flow and elegance.",
+      "empty.information": "Click on an option to get more information"
     }
   },
   "download": {
@@ -159,8 +185,9 @@
     "disconnect": "Log Out",
     "home": "Home",
     "generator": "Pattern Generator",
-    "shared": "Share Patterns",
-    "add.pattern": "Add a pattern"
+    "shared": "Shared Patterns",
+    "add.pattern": "Add a pattern",
+    "settings": "Settings"
   },
   "size": {
     "SHORT": "Short (55 cm)",
@@ -169,5 +196,41 @@
     "SMALL": "small ",
     "LARGE": "large",
     "MEDIUM": "medium"
+  },
+  "comment": {
+    "add": "Add a comment",
+    "noComment": "No comments yet",
+    "button": "Add",
+    "input": "description"
+  },
+  "detail": {
+    "type": "Type of clothing",
+    "difficulty": "Level of difficulty"
+  },
+  "footer": {
+    "pattern": "Patterns",
+    "generator": "Pattern generator",
+    "shared": "Pattern sharing",
+    "search": "Search for a pattern",
+    "personal": "Personal space",
+    "profile": "Manage my profile",
+    "support": "Support",
+    "contact": "Contact",
+    "follow": "Follow us",
+    "instagram": "Instagram",
+    "myPattern": "My patterns"
+  },
+  "contact": {
+    "sent": "Your message has been sent",
+    "object": {
+      "generator": "Pattern generator", 
+      "sharing": "Pattern sharing"
+    }, 
+    "title": "Contact us",
+    "content": "Complete the form, and send us a message, to allow the Thalisy team to help you."
+  },
+  "myPattern": {
+    "total": "Patterns",
+    "rating": "Rating"
   }
 }

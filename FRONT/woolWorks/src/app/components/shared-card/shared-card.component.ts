@@ -12,7 +12,7 @@ export class SharedCardComponent implements OnInit {
 
   imageUrl: string | undefined;
 
-  ngOnInit() {        
+  ngOnInit() {            
     this.imageUrl = this.pattern.imageUrl
   }
 }

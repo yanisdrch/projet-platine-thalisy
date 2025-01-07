@@ -26,14 +26,31 @@ import { FilterSelectComponent } from './filter-select/filter-select.component';
 import { MatSelectModule } from '@angular/material/select';
 import { NavigationItemComponent } from './navigation-item/navigation-item.component';
 import { ArrowComponent } from './arrow/arrow.component';
+import { StarsComponent } from './stars/stars.component';
+import { CardCommentsComponent } from './card-comments/card-comments.component';
+import { CommentComponent } from './comment/comment.component';
+import { InfoDetailComponent } from './info-detail/info-detail.component';
+import { FooterComponent } from './footer/footer.component';
+import { RouterModule } from '@angular/router';
+import { EditorComponent } from './editor/editor.component';
+import { NgxEditorModule } from 'ngx-editor';
+import { FileUploadComponent } from './file-upload/file-upload.component';
+import { CardUploadImageComponent } from './card-upload-image/card-upload-image.component';
+import { LoaderButtonComponent } from './loader-button/loader-button.component';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { SharedModule } from '../shared/shared.module';
+import { OptionSelectComponent } from './option-select/option-select.component';
+import { OptionSelectClusterComponent } from './option-select-cluster/option-select-cluster.component';
+import { GeneratorOptionSelectInformationComponent } from './generator-option-select-information/generator-option-select-information.component';
+
 
 @NgModule({
   declarations: [
     InputComponent,
     PasswordInputComponent,
     SnackBarComponent,
-    PageBackgroundComponent, 
-    NavbarComponent, 
+    PageBackgroundComponent,
+    NavbarComponent,
     HeaderComponent,
     IconButtonComponent,
     ChipComponent,
@@ -42,13 +59,31 @@ import { ArrowComponent } from './arrow/arrow.component';
     ImageButtonComponent,
     FilterSelectComponent,
     NavigationItemComponent,
-    ArrowComponent
+    ArrowComponent,
+    StarsComponent,
+    CardCommentsComponent,
+    CommentComponent,
+    InfoDetailComponent,
+    FooterComponent,
+    EditorComponent,
+    FileUploadComponent,
+    CardUploadImageComponent,
+    InfoDetailComponent,
+    LoaderButtonComponent,
+    FooterComponent,
+    EditorComponent,
+    FileUploadComponent,
+    CardUploadImageComponent,
+    InfoDetailComponent,
+    OptionSelectComponent,
+    OptionSelectClusterComponent,
+    GeneratorOptionSelectInformationComponent
   ],
   exports: [
     InputComponent,
     PasswordInputComponent,
-    SnackBarComponent,    
-    PageBackgroundComponent, 
+    SnackBarComponent,
+    PageBackgroundComponent,
     NavbarComponent,
     HeaderComponent,
     SharedCardComponent,
@@ -57,8 +92,21 @@ import { ArrowComponent } from './arrow/arrow.component';
     ChipComponent,
     ImageButtonComponent,
     FilterSelectComponent,
-    NavigationItemComponent, 
-    ArrowComponent
+    NavigationItemComponent,
+    ArrowComponent,
+    StarsComponent,
+    CardCommentsComponent,
+    CommentComponent,
+    InfoDetailComponent,
+    FooterComponent,
+    EditorComponent,
+    FileUploadComponent,
+    CardUploadImageComponent,
+    InfoDetailComponent,
+    LoaderButtonComponent,
+    OptionSelectComponent,
+    OptionSelectClusterComponent,
+    GeneratorOptionSelectInformationComponent
   ],
   imports: [
     CommonModule,
@@ -74,7 +122,12 @@ import { ArrowComponent } from './arrow/arrow.component';
     MatToolbarModule,
     MatListModule,
     MatChipsModule,
-    MatSelectModule
-]
+    MatSelectModule,
+    RouterModule,
+    NgxEditorModule,
+    MatProgressSpinnerModule,
+    SharedModule,
+    MatProgressSpinnerModule
+  ]
 })
 export class ComponentModule { }
