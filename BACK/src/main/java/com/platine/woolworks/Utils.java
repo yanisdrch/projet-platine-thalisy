@@ -1,5 +1,8 @@
 package com.platine.woolworks;
 
+import com.lowagie.text.Image;
+import java.io.ByteArrayOutputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -48,16 +51,45 @@ public class Utils {
         return typePattern;
     }
 
-    public static Difficulty toDifficulty(String difficulty) {
+    public static Difficulty toDifficulty(final String difficulty) {
         Difficulty difficultyEnum = null;
         if (difficulty != null && !difficulty.isEmpty()) {
             try {
                 difficultyEnum = Difficulty.valueOf(difficulty.toUpperCase());
-            } catch (IllegalArgumentException e) {
+            } catch (final IllegalArgumentException e) {
                 throw new IllegalArgumentException("Invalid difficulty value: " + difficulty);
             }
         }
         return difficultyEnum;
+    }
+
+    public static Image loadImage(final String path){
+        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+        if(classLoader == null){
+            classLoader = Utils.class.getClassLoader();
+        }
+        final InputStream inputStream = classLoader.getResourceAsStream(path);
+        if (inputStream == null) {
+            try {
+                throw new FileNotFoundException("Resource not found: " + path);
+            } catch (FileNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        // transform the byte into Image
+        final ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        final byte[] buffer = new byte[1024];
+        int length;
+        try{
+            while ((length = inputStream.read(buffer)) != -1) {
+                byteArrayOutputStream.write(buffer, 0, length);
+            }
+            inputStream.close();
+            return Image.getInstance(byteArrayOutputStream.toByteArray());
+        }
+        catch (final Exception e){
+            throw new RuntimeException("Exception when loading image: " + e.getMessage());
+        }
     }
 
 }

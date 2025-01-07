@@ -1,5 +1,6 @@
 package com.platine.woolworks.pattern.element;
 
+import com.platine.woolworks.Utils;
 import java.io.IOException;
 
 import com.lowagie.text.Document;
@@ -19,12 +20,7 @@ public class Logo extends Element{
     }
 
     public void add(final Document document, final PdfWriter writer) {
-        Image logo = null;
-        try {
-            logo = Image.getInstance("../FRONT/woolWorks/src/assets/image/logo/logo_with_name.png");
-        } catch (final IOException e) {
-            throw new RuntimeException(e);
-        }
+        Image logo = Utils.loadImage("assets/image/logo/logo_with_name.png");
         logo.setAbsolutePosition(centre_x(document, widthLogo-50), document.getPageSize().getHeight() - heightLogo);
         logo.scaleToFit(widthLogo, heightLogo);
         document.add(logo);
