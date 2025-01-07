@@ -41,6 +41,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedModule } from '../shared/shared.module';
 import { OptionSelectComponent } from './option-select/option-select.component';
 import { OptionSelectClusterComponent } from './option-select-cluster/option-select-cluster.component';
+import { GeneratorOptionSelectInformationComponent } from './generator-option-select-information/generator-option-select-information.component';
 
 
 @NgModule({
@@ -75,7 +76,8 @@ import { OptionSelectClusterComponent } from './option-select-cluster/option-sel
     CardUploadImageComponent,
     InfoDetailComponent,
     OptionSelectComponent,
-    OptionSelectClusterComponent
+    OptionSelectClusterComponent,
+    GeneratorOptionSelectInformationComponent
   ],
   exports: [
     InputComponent,
@@ -103,7 +105,8 @@ import { OptionSelectClusterComponent } from './option-select-cluster/option-sel
     InfoDetailComponent,
     LoaderButtonComponent,
     OptionSelectComponent,
-    OptionSelectClusterComponent
+    OptionSelectClusterComponent,
+    GeneratorOptionSelectInformationComponent
   ],
   imports: [
     CommonModule,

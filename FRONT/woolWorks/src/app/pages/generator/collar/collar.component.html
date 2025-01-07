@@ -1,27 +1,11 @@
 <div class="collarPageContainer">
-  <div class="collarFormSelect">
-    <div class="collarSelect">
-      <app-option-select-cluster 
-      [selectedValue]="collarType"
-      [values]="collarValues"
-      (selectionChange)="chooseSelect($event)"
-      />
-    </div>
-    <div class="separator"></div>
-    <div class="collarInformation" *ngIf="imgCollar !== ''">
-      <div class="collarInformationTitle">
-        <p>{{ stringInfo | translate }}</p>
-      </div>
-      <div class="collarInformationContent">
-        <img [src]="imgCollar" class="collar-icon" alt="collar" />
-      </div>
-    </div>
-    <div class="collarInformation" *ngIf="imgCollar === ''">
-      <div class="collarInformationTitleWithNoImage">
-        <p>{{ stringInfo | translate }}</p>
-      </div>
-    </div>
-  </div>
+  <app-generator-option-select-information
+    [generatePatternParams]="generatePatternParams"
+    [stringInfoPath]="stringInfoPath"
+    [imgInfoPath]="imgInfoPath"
+    [values]="collarValues"
+    [label]="label"
+  ></app-generator-option-select-information>
   <div class="buttonContainer">
     <app-arrow
       direction="right"

@@ -3,6 +3,7 @@ import { SizeComponent } from '../size/size.component';
 import { SampleComponent } from '../sample/sample.component';
 import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
 import { CollarComponent } from '../collar/collar.component';
+import { SleeveComponent } from '../sleeve/sleeve.component';
 
 type ComponentCallback = { [key: string]: () => void };
 
@@ -27,18 +28,28 @@ export class GeneratorPageComponent {
       name: 'generator.collar.name',
       component: CollarComponent,
       selected: true,
-      isClickable: false,
+      isClickable: true,
       callbacks: {
-        switchComponent: () => this.switchToSizeComponent(),
+        switchComponent: () => this.switchToSleeveComponent(),
+      },
+    },
+    {
+      name: 'generator.sleeve.name',
+      component: SleeveComponent,
+      selected: false,
+      isClickable: true,
+      callbacks: {
+        switchComponentLeft: () => this.switchToCollarComponent(),
+        switchComponentRight: () => this.switchToSizeComponent(),
       },
     },
     {
       name: 'generator.size.name',
       component: SizeComponent,
       selected: false,
-      isClickable: false,
+      isClickable: true,
       callbacks: {
-        switchComponentLeft: () => this.switchToCollarComponent(),
+        switchComponentLeft: () => this.switchToSleeveComponent(),
         switchComponentRight: () => this.switchToSampleComponent(),
       },
     },
@@ -46,7 +57,7 @@ export class GeneratorPageComponent {
       name: 'generator.yarn.name',
       component: SampleComponent,
       selected: false,
-      isClickable: false,
+      isClickable: true,
       callbacks: {
         switchComponent: () => this.switchToSizeComponent(),
 
@@ -105,6 +116,10 @@ export class GeneratorPageComponent {
 
   switchToCollarComponent() {
     this.switchComponent(CollarComponent, { generatePatternParams: this.generatePatternParam });
+  }
+
+  switchToSleeveComponent() {
+    this.switchComponent(SleeveComponent, { generatePatternParams: this.generatePatternParam });
   }
 
   switchToSampleComponent() {

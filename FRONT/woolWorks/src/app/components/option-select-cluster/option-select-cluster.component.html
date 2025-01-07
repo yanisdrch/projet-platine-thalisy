@@ -4,6 +4,6 @@
         (click)="this.onSelect(value)"
         (selectionChange)="this.onSelect('')"
         [isSelected]="selectedValue === value"
-        [name]="'generator.collar.' + value"
+        [name]="stringPath + value"
       ></app-option-select>
 </div>

@@ -30,6 +30,7 @@ import { MyPatternComponent } from './my-pattern/my-pattern.component';
 import { AccessibleClickDirective } from '../shared/directive/accessible-click.directive';
 import { SharedModule } from '../shared/shared.module';
 import { CollarComponent } from './generator/collar/collar.component';
+import { SleeveComponent } from './generator/sleeve/sleeve.component';
 
 @NgModule({
   declarations: [
@@ -48,7 +49,8 @@ import { CollarComponent } from './generator/collar/collar.component';
     SizeComponent,
     ContactComponent,
     MyPatternComponent,
-    CollarComponent
+    CollarComponent,
+    SleeveComponent
   ],
   exports: [
     PasswordResetRequestPageComponent,
@@ -64,7 +66,8 @@ import { CollarComponent } from './generator/collar/collar.component';
     SampleComponent,
     SizeComponent,
     MyPatternComponent,
-    CollarComponent
+    CollarComponent,
+    SleeveComponent
   ],
   imports: [
     CommonModule,

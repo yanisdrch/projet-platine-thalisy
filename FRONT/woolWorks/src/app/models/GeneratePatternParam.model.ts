@@ -13,4 +13,5 @@ export interface GeneratePatternParams {
   bodyLengthEnum?: Size;
   sleeveLengthEnum?: Size;
   collarType?: string;
+  sleeveType?: string;
 }

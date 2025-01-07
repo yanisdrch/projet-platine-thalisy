@@ -164,6 +164,16 @@
       "v.information": "Un col en V est une encolure en forme de lettre \"V\" qui descend vers la poitrine depuis les épaules.",
       "turtle.information": "Un col roulé est une encolure haute qui couvre la totalité ou une grande partie du cou, souvent repliée pour un style classique.",
       "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
+    },
+    "sleeve": {
+      "name": "manche",
+      "straight": "Manches droite",
+      "puffy": "Manches bouffantes",
+      "flared": "Manches évasées",
+      "straight.information": "Les manches droites offrent une coupe simple et classique, ajustée tout au long du bras.",
+      "puffy.information": "Les manches bouffantes se distinguent par leur volume ample, souvent resserrées au niveau du poignet pour un effet romantique et dramatique.",
+      "flared.information": "Les manches évasées s’élargissent progressivement vers le bas, apportant une touche de fluidité et d’élégance.",
+      "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
     }
   },
   "download": {

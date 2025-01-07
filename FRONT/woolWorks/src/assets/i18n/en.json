@@ -119,6 +119,16 @@
       "v.information": "A V-neck is a neckline shaped like the letter \"V\" plunging downwards from the shoulders to the chest.",
       "turtle.information": "A turtleneck is a high neckline that covers most or all of the neck, often folded down for a classic look.",
       "empty.information": "Click on an option to get more information"
+    },
+    "sleeve": {
+      "name": "sleeve",
+      "straight": "Straight sleeves",
+      "puffy": "Puff sleeves",
+      "flared": "Flared sleeves",
+      "straight.information": "Straight sleeves offer a simple and classic fit, snug along the entire",
+      "puffy.information": "Puff sleeves are characterized by their ample volume, often gathered at the wrist for a romantic and dramatic effect.",
+      "flared.information": "Flared sleeves gradually widen towards the bottom, adding a touch of flow and elegance.",
+      "empty.information": "Click on an option to get more information"
     }
   },
   "download": {
