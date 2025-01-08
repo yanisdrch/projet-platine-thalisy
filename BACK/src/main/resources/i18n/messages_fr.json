@@ -38,16 +38,17 @@
   "sew_underarm_of_each_sleeve_in_same_way": "Fermer le dessous de chaque manche de la même façon.",
   "pick_up_x_stitches_for_collar": "Reprendre sur vos aiguilles les {0} mailles qui composent le col.",
   "knit_ribbing_until_neckline_measures_4_cm": "Tricoter en côte jusqu'à ce que l’encolure mesure 4 cm de haut.",
-  "email.reset": "Réinitialisation de votre mot de passe", 
+  "email.reset": "Réinitialisation de votre mot de passe",
   "email.hello": "Bonjour,",
   "email.content": "Vous avez demandé la réinitialisation de votre mot de passe. Pour cela, veuillez cliquer sur le lien ci-dessous :",
   "email.button": "Réinitialiser le mot de passe",
   "email.thank": "Merci",
   "email.team": "L'équipe de support",
   "neckline_finishes": "Finitions de l'encolure",
-  "email.object": "Nous avons bien réceptionné votre demande", 
-  "email.title": "Confirmation de réception",
+  "email.object": "Nous avons bien réceptionné votre demande",
   "email.body": "Merci de nous avoir contactés. Nous avons bien reçu votre message et notre équipe vous répondra dans les plus brefs délais.",
   "email.recab": "Voici un récapitulatif de votre demande :",
-  "email.footer": "Cordialement,<br>L'équipe Support"
+  "email.footer": "Cordialement,<br>L'équipe Support",
+  "contact.object.generator": "Générateur de patrons",
+  "contact.object.sharing": "Partage de patrons"
 }

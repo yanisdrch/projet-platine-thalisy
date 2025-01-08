@@ -7,16 +7,38 @@
         display: flex;
         justify-content: space-between;
         padding: 2rem;
+        flex-wrap: wrap;
+        gap: 2rem;
+
+        @media screen and (max-width: 760px) {
+            justify-content: center;
+        }
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1rem;
+            padding-right: 2rem;
+            justify-content: space-between;
+
+        }
 
         .profile-information {
             display: flex;
             gap: 2rem;
+            flex-wrap: wrap;
+
+            @media screen and (max-width: 600px) {
+                justify-content: center;
+            }
 
             #profile {
                 .profile-image {
                     width: 15rem;
                     height: 15rem;
                     border-radius: 100%;
+                    object-fit: cover;
                 }
             }
 
@@ -53,8 +75,7 @@
         justify-items: center;
 
         app-shared-card {
-            padding-bottom: 2rem;
-            padding-right: 1.6rem;
+            padding: 1.6rem 2rem;
         }
     }
 
@@ -67,11 +88,6 @@
         width: 50vw;
         text-align: center;
         gap: 1rem;
-
-        .mat-mdc-unelevated-button:not(:disabled) {
-            background-color: var(--secondary);
-        }
-
     }
 }
 

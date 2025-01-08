@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component, Input, ViewEncapsulation } from '@angular/core';
+import { FormControl, Validators } from '@angular/forms';
 import { Comment } from 'src/app/models/comment/Comment.model';
 import { CreateComment } from 'src/app/models/comment/CreateComment.model';
 import { CommentService } from 'src/app/services/comment.service';
@@ -17,17 +18,20 @@ export class CardCommentsComponent {
   rating = 0;
   comment = '';
   isLoading = false;
+  commentFormControl: FormControl = new FormControl('', [
+    Validators.maxLength(255),
+  ]);
 
-  constructor(private commentService: CommentService, private snackBarService: SnackBarService,   private cdr: ChangeDetectorRef) { }
+  constructor(private commentService: CommentService, private snackBarService: SnackBarService, private cdr: ChangeDetectorRef) { }
 
   addComment() {
     this.isLoading = true;
-    const createComment : CreateComment = {
+    const createComment: CreateComment = {
       rating: this.rating,
-      description : this.comment
+      description: this.comment
     }
     this.commentService.addComment(this.idPattern, createComment).subscribe((comment) => {
-      this.reset(); 
+      this.reset();
       if (!this.comments) {
         this.comments = [];
       }
@@ -38,7 +42,7 @@ export class CardCommentsComponent {
   }
 
   changeRating(rating: number) {
-    this.rating = rating;    
+    this.rating = rating;
   }
 
   reset() {

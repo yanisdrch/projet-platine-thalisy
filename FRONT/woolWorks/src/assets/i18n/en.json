@@ -7,7 +7,7 @@
     "forgotPassword": "Forgot your password?",
     "email": "Email address",
     "password": "Password",
-    "confimPassword": "Confirm the password",
+    "confirmPassword": "Confirm the password",
     "name": "Name",
     "username": "First name"
   },
@@ -57,13 +57,15 @@
     "file": {
       "image": "Only JPG, PNG, SVG or GIF files are allowed",
       "pdf": "Only PDF files are allowed"
-    }
+    },
+    "maxLength": "The maximum length is 255 characters"
   },
   "success": {
     "update.username": "Your username has been updated.",
     "subscribe": "Your account has been successfully created.",
     "change.password": "Your password has been successfully changed",
-    "create.pattern": "Your pattern has been successfully created"
+    "create.pattern": "Your pattern has been successfully created",
+    "update.image": "Your image has been successfully updated"
   },
   "profile": {
     "tabs": {
@@ -189,9 +191,11 @@
     "disconnect": "Log Out",
     "home": "Home",
     "generator": "Pattern Generator",
-    "shared": "Shared Patterns",
+    "shared": "Search for a pattern",
     "add.pattern": "Add a pattern",
-    "settings": "Settings"
+    "settings": "Settings",
+    "myPattern":"My patterns"
+
   },
   "size": {
     "SHORT": "Short (55 cm)",
@@ -235,6 +239,9 @@
   },
   "myPattern": {
     "total": "Patterns",
-    "rating": "Rating"
+    "rating": "Rating",
+    "my.empty": "You haven't published any patterns yet.",
+    "empty": "No patterns have been published at the moment."
+
   }
 }

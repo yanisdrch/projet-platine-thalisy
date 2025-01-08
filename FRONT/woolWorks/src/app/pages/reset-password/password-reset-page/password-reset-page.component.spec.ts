@@ -34,12 +34,6 @@ describe('PasswordResetPageComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('shoul reset password with empty element', () => {
-    spyOn(snackBarService, 'openSnackBarError')
-    component.resetPassword()
-    expect(snackBarService.openSnackBarError).toHaveBeenCalledWith('error.empty')
-  });
-
   it('should reset password with empty newPassword', () => {
     spyOn(snackBarService, 'openSnackBarError')
     component.confirmNewPassword = 'test'

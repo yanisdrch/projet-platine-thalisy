@@ -1,4 +1,8 @@
 .content-shared-page {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+
     .header-shared-page {
         display: flex;
         justify-content: space-between;
@@ -44,8 +48,7 @@
         justify-items: center;
 
         app-shared-card {
-            padding-bottom: 2rem;
-            padding-right: 1.6rem;
+            padding: 1.6rem 2rem;
         }
     }
 
@@ -65,11 +68,6 @@
         width: 50vw;
         text-align: center;
         gap: 1rem;
-    
-        .mat-mdc-unelevated-button:not(:disabled) {
-            background-color: var(--secondary);
-        }
-        
     }
 }
 

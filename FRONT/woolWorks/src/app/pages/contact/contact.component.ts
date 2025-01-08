@@ -16,8 +16,6 @@ export class ContactComponent {
     email: "",
     object: "",
     content: "",
-    name: "", 
-    username: ""
   }
   
   listObject: string[] = [
@@ -27,8 +25,6 @@ export class ContactComponent {
   emailFormControl = new FormControl('', [Utils.customEmailValidator(), Validators.required]);
   messageFormControl = new FormControl('', [Validators.required])
   objectFormControl = new FormControl('', [Validators.required])
-  nameFormControl = new FormControl('', [Validators.required])
-  usernameFormControl = new FormControl('', [Validators.required])
   isLoading = false;
 
   constructor(private contactService: ContactService, private snackBarService: SnackBarService) {}
@@ -38,15 +34,25 @@ export class ContactComponent {
     this.contactService.sendEmail(this.contact).subscribe(() => {
       this.snackBarService.openSnackBarSuccess('contact.sent');
       this.isLoading = false;
+      this.reset();
     });
   }
 
   get isDisabled(): boolean {
     return this.emailFormControl.invalid || 
            this.messageFormControl.invalid || 
-           this.objectFormControl.invalid || 
-           this.nameFormControl.invalid || 
-           this.usernameFormControl.invalid;
+           this.objectFormControl.invalid;
+  }
+
+  reset() {
+    this.contact = {
+      email: "",
+      object: "",
+      content: "",
+    }
+    this.emailFormControl.reset();
+    this.messageFormControl.reset();
+    this.objectFormControl.reset();
   }
   
 }

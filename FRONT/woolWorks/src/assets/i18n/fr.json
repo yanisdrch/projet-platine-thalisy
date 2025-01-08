@@ -35,7 +35,8 @@
     "subscribe": "Création de votre comptre réussie",
     "change.password": "Votre mot de passe a été changé avec succès",
     "update.username": "Votre prénom a été modifié.",
-    "create.pattern": "Votre patron a été créé avec succès"
+    "create.pattern": "Votre patron a été créé avec succès",
+    "update.image": "Votre image a été modifiée avec succès"
   },
   "error": {
     "login.404": "Cet e-mail ne correspond à aucun compte.",
@@ -64,7 +65,8 @@
     "file": {
       "image": "Seuls les fichiers JPG, PNG, SVG ou GIF sont acceptés",
       "pdf": "Seuls les fichiers PDF sont acceptés"
-    }
+    },
+    "maxLength": "La longueur maximale est de 255 caractères"
   },
   "profile": {
     "tabs": {
@@ -91,11 +93,6 @@
       "password": "Entrer votre nouveau mot de passe",
       "confirmPassword": "Confirmer le mot de passe",
       "submit": "Valider"
-    },
-    "success": {
-      "subscribe": "Création de votre comptre réussie",
-      "change.password": "Votre mot de passe a été changé avec succès",
-      "update.username": "Votre prénom a été modifié."
     },
     "profile": {
       "tabs": {
@@ -128,9 +125,10 @@
     "disconnect": "Déconnexion",
     "home": "Accueil",
     "generator": "Générateur de patrons",
-    "shared": "Partage de patrons",
+    "shared": "Rechercher un patron",
     "add.pattern": "Ajouter un patron",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "myPattern": "Mes patrons"
   },
   "generator": {
     "clothingType": {
@@ -152,7 +150,7 @@
       "name": "Taille",
       "width": "Largeur",
       "body": "Corps",
-      "sleeve": "Manche", 
+      "sleeve": "Manche",
       "body.information": "La longueur du corps du vêtement souhaité de bout à bout",
       "width.information": "La largeur du corps du vêtement souhaité de bout à bout",
       "height.information": "La hauteur du corps du vêtement souhaité de haut en bas",
@@ -252,10 +250,10 @@
     "type": "Type de vêtement",
     "difficulty": "Niveau de difficulté"
   },
-  "footer" : {
+  "footer": {
     "pattern": "Les patrons",
     "generator": "Générateur de patrons",
-    "shared": "Partage de patrons", 
+    "shared": "Partage de patrons",
     "search": "Rechercher un patron",
     "personal": "Espace personnel",
     "profile": "Gérer mon profil",
@@ -268,7 +266,7 @@
   "contact": {
     "sent": "Votre message a bien été envoyé",
     "object": {
-      "generator": "Générateur de patrons", 
+      "generator": "Générateur de patrons",
       "sharing": "Partage de patrons"
     },
     "title": "Contactez-nous",
@@ -276,6 +274,8 @@
   },
   "myPattern": {
     "total": "Patrons",
-    "rating": "en moyenne"
+    "rating": "en moyenne",
+    "my.empty": "Vous n'avez pas encore publié de patron",
+    "empty": "Aucun patron n'a été publié pour le moment"
   }
 }

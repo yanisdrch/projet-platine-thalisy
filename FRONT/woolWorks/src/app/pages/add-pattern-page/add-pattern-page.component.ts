@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CreatePattern } from 'src/app/models/pattern/createPattern.model';
@@ -14,6 +14,7 @@ import { FileService } from 'src/app/services/file.service';
   templateUrl: './add-pattern-page.component.html',
   styleUrl: './add-pattern-page.component.scss',
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddPatternPageComponent {
 
@@ -30,13 +31,14 @@ export class AddPatternPageComponent {
   difficulty!: Difficulty;
   imageFile!: File;
   pdfFile!: File;
-
+  messageErrorName = "error.required"
   isLoading: boolean = false;
 
   descriptionFormControl: FormControl = new FormControl(this.description, [
     Validators.required,
   ]);
   nameFormControl: FormControl = new FormControl('', [
+    Validators.maxLength(255),
     Validators.required,
   ]);
   difficultyFormControl: FormControl = new FormControl('', [
@@ -50,7 +52,7 @@ export class AddPatternPageComponent {
 
   constructor(private patternService: PatternService, private snackBarService: SnackBarService, private router: Router, private fileService: FileService) { }
 
-  addPattern(): void {    
+  addPattern(): void {
     if (this.isDisabled) {
       this.snackBarService.openSnackBarError('error.empty');
     }
@@ -59,7 +61,10 @@ export class AddPatternPageComponent {
     }
   }
 
-  get isDisabled(): boolean {        
+  get isDisabled(): boolean {
+    if (this.nameFormControl.invalid) {
+      this.messageErrorName = this.nameFormControl.errors?.['required'] ? "error.required" : "error.maxLength";
+    }
     if (!this.imageFile) {
       this.imageFileError = true;
     }
@@ -103,10 +108,11 @@ export class AddPatternPageComponent {
       this.patternService.createPattern(createPattern).subscribe({
         next: (_response) => {
           this.snackBarService.openSnackBarSuccess('success.create.pattern');
-          this.router.navigate(['/shared']);
+          this.router.navigate(['/my-pattern']);
         },
         error: (_error) => {
           this.snackBarService.openSnackBarError('error.createPattern');
+          this.isLoading = false;
         },
         complete: () => {
           this.isLoading = false;
@@ -120,9 +126,9 @@ export class AddPatternPageComponent {
 
   onImageFileChange(file: File): void {
     this.imageFile = file;
-    this.imageFileError = false;    
+    this.imageFileError = false;
   }
-  
+
   onPdfFileChange(file: File): void {
     this.pdfFile = file;
     this.pdfFileError = false;

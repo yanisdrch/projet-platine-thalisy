@@ -35,7 +35,6 @@ export class ProfilePageComponent implements OnInit {
     imageUrl: '',
   };
 
-
   constructor(
     private userService: UserService,
     private snackBarService: SnackBarService,
@@ -48,7 +47,7 @@ export class ProfilePageComponent implements OnInit {
     this.user = Utils.getUserFromLocalStorage();
     this.currentLanguage = localStorage.getItem('language') || 'fr';
   }
-  
+
   selectCategory(category: string) {
     this.selectedCategory = category;
   }
@@ -72,24 +71,22 @@ export class ProfilePageComponent implements OnInit {
   }
 
   async updateUsername() {
-    if (this.userUpdateRequest.username) {
-      if (this.userUpdateRequest.username.trim() === '') {
-        this.snackBarService.openSnackBarError('error.empty');
-        return;
-      }
-
-      this.userService.updateUser(this.userUpdateRequest).subscribe({
-        next: (userResponse) => {
-          this.isEditingUsername = false;
-          this.snackBarService.openSnackBarSuccess('success.update.username');
-          this.user.username = userResponse.username;
-          Utils.saveUserInLocalStorage(this.user);
-        },
-        error: (_error) => {
-          this.snackBarService.openSnackBarError('error.update.username');
-        }
-      });
+    if (this.userUpdateRequest.username!.trim() === '') {
+      this.snackBarService.openSnackBarError('error.empty');
+      return;
     }
+    this.userService.updateUser(this.userUpdateRequest).subscribe({
+      next: (userResponse) => {
+        this.isEditingUsername = false;
+        this.snackBarService.openSnackBarSuccess('success.update.username');
+        this.user.username = userResponse.username;
+        Utils.saveUserInLocalStorage(this.user);
+      },
+      error: (_error) => {
+        this.snackBarService.openSnackBarError('error.update.username');
+      }
+    });
+
   }
 
   async updateImage() {
@@ -136,12 +133,7 @@ export class ProfilePageComponent implements OnInit {
     if (!this.validatePasswordUpdate()) {
       return;
     }
-
-    const updateRequest: UpdateRequest = {
-      password: this.userUpdateRequest.password
-    };
-
-    this.userService.updateUser(updateRequest).subscribe({
+    this.userService.updateUser(this.userUpdateRequest).subscribe({
       next: (_response) => {
         this.snackBarService.openSnackBarSuccess('success.change.password');
         this.resetPasswordFields();

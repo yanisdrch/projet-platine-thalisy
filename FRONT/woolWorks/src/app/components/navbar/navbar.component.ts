@@ -16,6 +16,7 @@ export class NavbarComponent {
     { name: 'navbar.generator', icon: 'build', route: '/generator-clothing-type' },
     { name: 'navbar.shared', icon: 'search', route: '/shared' },
     { name: 'navbar.add.pattern', icon: 'add', route: '/add-pattern' },
+    { name: 'navbar.myPattern', icon: 'checkroom', route: '/my-pattern' },
     { name: 'navbar.settings', icon: 'settings', route: '/profile' }
   ];
 

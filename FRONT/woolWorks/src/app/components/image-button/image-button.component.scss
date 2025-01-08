@@ -1,13 +1,12 @@
 #image-button-container {
 
   position: relative;
-  
+
   .background-image {
     width: 30vw;
     height: 33vw;
     max-width: 538px;
     max-height: 464px;
-    transition: all ease-in-out 0.3s;
     object-fit: cover;
   }
 
@@ -35,6 +34,16 @@
     .background-image {
       width: 77vw;
       height: 76vw;
+    }
+
+    .end {
+      text-align: start;
+    }
+  }
+
+  @media screen and (max-width: 900px) {
+    .label {
+      font-size: 2.2rem;
     }
   }
 }

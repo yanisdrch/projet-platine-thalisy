@@ -1,25 +1,35 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Validators } from '@angular/forms';
 import { ResetPasswordService } from 'src/app/services/reset-password.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 
 @Component({
   selector: 'app-password-reset-page',
   templateUrl: './password-reset-page.component.html',
-  styleUrl: './password-reset-page.component.scss',  
+  styleUrl: './password-reset-page.component.scss',
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+
 })
 export class PasswordResetPageComponent {
   newPassword: string = '';
   confirmNewPassword: string = ''
   token: string = '';
-  
-  constructor(private resetPasswordService: ResetPasswordService, 
-    private snackBarService: SnackBarService,
-    private router: Router, 
-    private route: ActivatedRoute) {}
+  passwordFormControl: FormControl = new FormControl('', [
+    Validators.maxLength(255),
+    Validators.required,
+  ]);
+  passwordError: string = 'error.required';
 
-  ngOnInit(): void {    
+
+  constructor(private resetPasswordService: ResetPasswordService,
+    private snackBarService: SnackBarService,
+    private router: Router,
+    private route: ActivatedRoute) { }
+
+  ngOnInit(): void {
     this.token = this.route.snapshot.queryParams['token'];
   }
 
@@ -28,16 +38,12 @@ export class PasswordResetPageComponent {
       this.snackBarService.openSnackBarError('error.password');
       return;
     }
-    else if (this.newPassword == '' || this.confirmNewPassword == '') {
-      this.snackBarService.openSnackBarError("error.empty");
-      return;
-    }
     this.resetPasswordService.resetPassword(this.token, this.newPassword).subscribe({
-      next: (_response) => {        
+      next: (_response) => {
         this.snackBarService.openSnackBarSuccess("success.change.password");
         this.router.navigate(['/login']);
       },
-      error: (err) => {        
+      error: (err) => {
         if (err.status === 404) {
           this.snackBarService.openSnackBarError("error.token.invalid");
         }
@@ -50,5 +56,12 @@ export class PasswordResetPageComponent {
 
   goToLoginPage() {
     this.router.navigate(['/login']);
+  }
+
+  get isDisabled(): boolean {
+    if (this.passwordFormControl.invalid) {
+      this.passwordError = this.passwordFormControl.errors?.['required'] ? "error.required" : "error.maxLength";
+    }
+    return this.passwordFormControl.invalid || this.confirmNewPassword == '';
   }
 }

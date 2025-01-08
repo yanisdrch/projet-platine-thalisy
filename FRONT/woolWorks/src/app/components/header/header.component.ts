@@ -36,11 +36,16 @@ export class HeaderComponent {
   }
 
   getUser() {
-    this.userService.getCurrentUser().subscribe({
-      next: (response) => {
-        Utils.saveUserInLocalStorage(response);
-        this.user = response;
-      }
-    });
+    if (Utils.getUserFromLocalStorage()) {
+      this.user = Utils.getUserFromLocalStorage();
+    }
+    if (sessionStorage.getItem('access_token')) {
+      this.userService.getCurrentUser().subscribe({
+        next: (response) => {
+          Utils.saveUserInLocalStorage(response);
+          this.user = response;
+        }
+      });
+    }
   }
 }
