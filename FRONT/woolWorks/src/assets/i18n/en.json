@@ -53,7 +53,11 @@
     "createPattern": "An error occured while creating the pattern",
     "add.comment.rating": "Entrer a rating",
     "subscribe.400": "One of the fields is incorrect",
-    "password.format": "The password cannot be empty"
+    "password.format": "The password cannot be empty",
+    "file": {
+      "image": "Only JPG, PNG, SVG or GIF files are allowed",
+      "pdf": "Only PDF files are allowed"
+    }
   },
   "success": {
     "update.username": "Your username has been updated.",

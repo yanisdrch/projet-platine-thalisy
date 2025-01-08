@@ -60,7 +60,11 @@
     "createPattern": "Erreur lors de la création d'un patron",
     "add.comment.rating": "Entrer une note",
     "subscribe.400": "Un des champs est incorrect",
-    "password.format": "Le mot de passe de ne peut pas être vide"
+    "password.format": "Le mot de passe de ne peut pas être vide",
+    "file": {
+      "image": "Seuls les fichiers JPG, PNG, SVG ou GIF sont acceptés",
+      "pdf": "Seuls les fichiers PDF sont acceptés"
+    }
   },
   "profile": {
     "tabs": {
