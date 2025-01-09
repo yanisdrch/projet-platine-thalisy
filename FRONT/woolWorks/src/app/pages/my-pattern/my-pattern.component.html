@@ -17,7 +17,7 @@
             </div>
         </div>
         <div class="navigation" *ngIf="isMyPattern">
-            <div tabindex="0" class="navigation-item" (click)="goToPageParameter()"
+            <div tabindex="0" class="navigation-item clickable" (click)="goToPageParameter()"
                 [accessibleClick]="goToPageParameter.bind(this)">
                 <mat-icon> settings </mat-icon>
             </div>
