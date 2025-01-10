@@ -1,0 +1,11 @@
+<div class="recap-row">
+    <p class="reacp-row-title">
+        {{label | translate}}
+    </p>
+    <p *ngIf="value != undefined" class="recap-defined">
+        {{value | translate}}
+    </p>
+    <p *ngIf="value == undefined" class="recap-undefined">
+        {{"generator.undefined" | translate}}
+    </p>
+</div>

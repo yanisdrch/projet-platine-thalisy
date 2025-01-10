@@ -4,6 +4,7 @@ import { SampleComponent } from '../sample/sample.component';
 import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
 import { CollarComponent } from '../collar/collar.component';
 import { SleeveComponent } from '../sleeve/sleeve.component';
+import { Router } from '@angular/router';
 
 type ComponentCallback = { [key: string]: () => void };
 
@@ -133,4 +134,6 @@ export class GeneratorPageComponent {
   changeClickable(component: Type<any>) {
     return !this.currentComponentRef!.instance.isDisabled();
   }
+
+  
 }

@@ -16,23 +16,27 @@ export class SampleComponent {
 
   numberStitchesFormControl: FormControl = new FormControl(
     "",
-    [Validators.required, this.greaterThanValidator(4)]
+    [Validators.required, this.greaterThanValidator(4), this.smallerThanValidator(100)]
   );
   numberRowsFormControl: FormControl = new FormControl("", [
     Validators.required,
     this.greaterThanValidator(4),
+    this.smallerThanValidator(100)
   ]);
   widthFormControl: FormControl = new FormControl("", [
     Validators.required,
     this.greaterThanValidator(2),
+    this.smallerThanValidator(40)
   ]);
   heightFormControl: FormControl = new FormControl("", [
     Validators.required,
     this.greaterThanValidator(2),
+    this.smallerThanValidator(40)
   ]);
   needlesFormControl: FormControl = new FormControl("", [
     Validators.required,
     this.greaterThanValidator(0),
+    this.smallerThanValidator(25)
   ]);
 
   constructor(private router: Router, private route: ActivatedRoute) { }
@@ -64,7 +68,22 @@ export class SampleComponent {
       }
 
       if (value < toBeGreaterThan) {
-        return { greaterThanFour: true };
+        return { greaterThan: true };
+      }
+      return null;
+    };
+  }
+
+  smallerThanValidator(toBeSmallerThan: number): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const value = control.value;
+
+      if (value == null || value === '' || isNaN(value)) {
+        return null;
+      }
+
+      if (value > toBeSmallerThan) {
+        return { smallerThan: true };
       }
       return null;
     };
@@ -93,10 +112,16 @@ export class SampleComponent {
 
   isDisabled() {
     return (
+      !this.generatePatternParams.collarType ||
+      !this.generatePatternParams.sleeveType ||
+      !this.generatePatternParams.bodyLengthEnum ||
+      !this.generatePatternParams.sleeveLengthEnum ||
+      !this.generatePatternParams.bodyWidthEnum ||
       this.numberStitchesFormControl.invalid ||
       this.numberRowsFormControl.invalid ||
       this.widthFormControl.invalid ||
-      this.heightFormControl.invalid
+      this.heightFormControl.invalid ||
+      this.needlesFormControl.invalid
     );
   }
 

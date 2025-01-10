@@ -1,35 +1,24 @@
 .navigationItem {
-    display: flex;
-    justify-content: center;
-    border-radius: 10px;
-    width: 5vw;
-    text-align: center;
-    min-width: fit-content;
-    padding: 0rem 2rem;
+  display: flex;
+  justify-content: center;
+  border-radius: 10px;
+  text-align: center;
+  min-width: fit-content;
+  width: 4vw;
+  padding: 0rem 1rem;
 
-    h1 {
-        font-size: medium;
-    }
+  h1 {
+    font-size: 0.9rem;
+  }
 
-    &.selected  {
-        background-color: var(--primary);
-        color: var(--white);
-    }
-    
-    &.clickable:hover {
-        background-color: var(--grey);
-        color: black
-    }
+  &.selected {
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  &.clickable:hover {
+    background-color: var(--grey);
+    color: black;
+  }
 }
 
-
-@media screen and (max-width: 950px) {
-    .navigationItem {
-        width: 4vw;
-        padding: 0rem 1rem;
-
-        h1 {
-            font-size: .8rem;
-        }
-    }
-}

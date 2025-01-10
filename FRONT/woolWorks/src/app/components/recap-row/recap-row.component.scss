@@ -1,0 +1,24 @@
+.recap-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .9rem;
+    transition: all ease-in-out .3s;
+    gap: .5rem;
+
+    .reacp-row-title {
+        font-weight: 100;
+        text-align: start;
+    }
+
+    .recap-defined {
+        font-weight: 400;
+        text-align: end;
+    }
+
+    .recap-undefined {
+        font-style: italic;
+        color: #bbb;
+        text-align: end;
+    }
+}

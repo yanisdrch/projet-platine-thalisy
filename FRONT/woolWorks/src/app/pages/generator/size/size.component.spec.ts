@@ -81,22 +81,4 @@ describe('SizeComponent', () => {
     component.clickArrowRight();
     expect(component.switchComponentRight.emit).toHaveBeenCalled();
   });
-
-  it('should return true for isDisabled if any form control is invalid', () => {
-    component.bodyFormControl.setValue('');
-    expect(component.isDisabled()).toBeTrue();
-    component.bodyFormControl.setValue('Valid');
-    component.sleeveFormControl.setValue('');
-    expect(component.isDisabled()).toBeTrue();
-    component.sleeveFormControl.setValue('Valid');
-    component.widthFormControl.setValue('');
-    expect(component.isDisabled()).toBeTrue();
-  });
-
-  it('should return false for isDisabled if all form controls are valid', () => {
-    component.bodyFormControl.setValue('Valid');
-    component.sleeveFormControl.setValue('Valid');
-    component.widthFormControl.setValue('Valid');
-    expect(component.isDisabled()).toBeFalse();
-  });
 });

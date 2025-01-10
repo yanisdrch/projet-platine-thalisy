@@ -1,0 +1,22 @@
+<div class="card">
+    <p class="recap-title">
+        {{"generator.recap" | translate}}
+    </p>
+    <div class="reacp-values">
+        <app-recap-row [label]="'generator.clothingType.name'" [value]="type ? 'generator.clothingType.' + type : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.collar.name'" [value]="generatePatternParams.collarType ? 'generator.collar.' + generatePatternParams.collarType : undefined"  />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.sleeve.name'" [value]="generatePatternParams.sleeveType ? 'generator.sleeve.' + generatePatternParams.sleeveType : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.size.body.name'" [value]="generatePatternParams.bodyLengthEnum ? 'size.' + generatePatternParams.bodyLengthEnum : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.size.sleeve.name'" [value]="generatePatternParams.sleeveLengthEnum ? 'size.' + generatePatternParams.sleeveLengthEnum : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.size.width.name'" [value]="generatePatternParams.bodyWidthEnum ? 'size.' + generatePatternParams.bodyWidthEnum : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.yarn.name'" [value]="generatePatternParams.nbStitch && generatePatternParams.nbRow ? generatePatternParams.nbStitch + ('generator.yarn.stitches' | translate) + ' x ' + generatePatternParams.nbRow + ('generator.yarn.rows' | translate) + '-> ' + generatePatternParams.yarnWidth + ' x ' + generatePatternParams.yarnHeight + 'cm' : undefined" />
+            <div class="recap-separator"></div>
+            <app-recap-row [label]="'generator.yarn.needlesInputLabel'" [value]="generatePatternParams.needleSize ? generatePatternParams.needleSize.toString() : undefined" />
+    </div>
+</div>

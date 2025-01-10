@@ -42,11 +42,11 @@
     "email.format": "The email format is incorrect.",
     "token.invalid": "Your session has expired.",
     "change.password": "An error occurred while changing the password.",
-    "numberStitches.format": "The number of stitches has to be greater than 4",
-    "numberRows.format": "The number of rows has to be greater than 4",
-    "width.format": "The width has to be greater than 2cm",
-    "height.format": "The height has to be greater than 2cm",
-    "needles.format": "The needles size has to be greater than 2cm",
+    "numberStitches.format": "The number of stitches should be between 4 and 100",
+    "numberRows.format": "The number of rows should be between 4 and 100",
+    "width.format": "The widthshould be between 2cm and 40cm",
+    "height.format": "The height should be between 2cm and 40cm",
+    "needles.format": "The needles size should be between 0 and 25",
     "update.username": "An error occurred while updating the username.",
     "download": "An error occurred while downloading the pattern.",
     "required": "This field is required",
@@ -88,7 +88,10 @@
     }
   },
   "generator": {
+    "undefined": "Unspecified",
+    "recap": "Recap",
     "clothingType": {
+      "name": "Clothing type",
       "title": "Choose the clothing type",
       "submit": "Submit",
       "sweater": "Sweater",
@@ -99,13 +102,18 @@
       "title": "Last step, knit your sample and mesure it !",
       "stitchNumberInputLabel": "Number of stitches",
       "rowNumberInputLabel": "Number of rows",
+      "stitches" : "stitches",
+      "rows" : "rows",
       "stitchSizeInputLabel": "Width",
       "rowSizeInputLabel": "Height",
       "needlesInputLabel": "Needles size",
       "submit": "Generate",
-      "name": "Yarn"
+      "name": "Sample"
     },
     "size": {
+      "body.name": "Size of the body",
+      "sleeve.name": "Size of the sleeves",
+      "width.name": "Width",
       "name": "size",
       "width": "Width",
       "body": "Body",
@@ -127,7 +135,7 @@
       "empty.information": "Click on an option to get more information"
     },
     "sleeve": {
-      "name": "sleeve",
+      "name": "sleeves",
       "straight": "Straight sleeves",
       "puffy": "Puff sleeves",
       "flared": "Flared sleeves",
@@ -135,6 +143,11 @@
       "puffy.information": "Puff sleeves are characterized by their ample volume, often gathered at the wrist for a romantic and dramatic effect.",
       "flared.information": "Flared sleeves gradually widen towards the bottom, adding a touch of flow and elegance.",
       "empty.information": "Click on an option to get more information"
+    },
+    "contact": {
+      "title": "Ask us !",
+      "content": "If you have questions about certain paramters or techniques",
+      "call-to-action": "Contact us" 
     }
   },
   "download": {

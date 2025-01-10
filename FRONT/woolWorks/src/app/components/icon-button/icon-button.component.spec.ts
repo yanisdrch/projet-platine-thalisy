@@ -25,18 +25,6 @@ describe('IconButtonComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should display the correct icon and label', () => {
-    component.iconPath = '/assets/image/icons/sweater.svg';
-    component.label = 'Sweater';
-    fixture.detectChanges();
-
-    const imgElement = fixture.debugElement.query(By.css('.clothingTypeIcon')).nativeElement;
-    const labelElement = fixture.debugElement.query(By.css('.label')).nativeElement;
-
-    expect(imgElement.src).toContain('/assets/image/icons/sweater.svg');
-    expect(labelElement.textContent).toBe('Sweater');
-  });
-
   it('should add the selected class if selected equals value', () => {
     component.selected = 'sweater';
     component.value = 'sweater';

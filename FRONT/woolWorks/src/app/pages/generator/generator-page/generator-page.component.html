@@ -1,11 +1,30 @@
-<div class="generatorPage">
-  <app-generator-card>
-    <div class="navigation-items">
-      <ng-container *ngFor="let item of listComponent">
-        <app-navigation-item [title]="item.name" (click)="switchComponent(item.component, { generatePatternParams: generatePatternParam })" [isSelected]="item.selected"></app-navigation-item>
-      </ng-container>
+<app-page-background
+  backgroundUrl="/assets/image/background/white_knitting.jpg"
+  position="top"
+>
+  <div class="generatorPage">
+    <div class="cardContainer">
+      <app-generator-card>
+        <div class="navigation-items">
+          <ng-container *ngFor="let item of listComponent">
+            <app-navigation-item
+              [title]="item.name"
+              (click)="
+                switchComponent(item.component, {
+                  generatePatternParams: generatePatternParam
+                })
+              "
+              [isSelected]="item.selected"
+            ></app-navigation-item>
+          </ng-container>
+        </div>
+        <ng-container #dynamicContainer> </ng-container>
+      </app-generator-card>
     </div>
-    <ng-container #dynamicContainer>
-    </ng-container>
-  </app-generator-card>
-</div>
+
+    <div id="generator-info-column">
+      <app-recap-card [generatePatternParams]="generatePatternParam" />
+      <app-contact-card />
+    </div>
+  </div>
+</app-page-background>

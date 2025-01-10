@@ -50,11 +50,11 @@
     "sent.email": "Erreur lors de l'envoie de l'email",
     "token.invalid": "Votre session a expiré. Veuillez recommencer la procédure.",
     "change.password": "Erreur lors du changement de mot de passe",
-    "numberStitches.format": "Le nombre de mailles doit être plus grand que 4",
-    "numberRows.format": "Le nombre de rangs doit être plus grand que 4",
-    "width.format": "La largeur doit être plus grande que 2cm",
-    "height.format": "La hauteur doit être plus grande que 2cm",
-    "needles.format": "La taille des aiguilles doit être plus grande que 0",
+    "numberStitches.format": "Le nombre de mailles doit être compris entre 4 et 100",
+    "numberRows.format": "Le nombre de rangs doit être compris entre 4 et 100",
+    "width.format": "La largeur doit être comprise entre 2cm et 40cm",
+    "height.format": "La hauteur doit être comprise entre 2cm et 40cm",
+    "needles.format": "La taille des aiguilles doit être comprise entre 0 et 25",
     "update.username": "Erreur lors de la modification du prénom",
     "download": "Erreur lors du téléchargement du patron.",
     "required": "Ce champ est requis",
@@ -131,7 +131,10 @@
     "myPattern": "Mes patrons"
   },
   "generator": {
+    "undefined": "Non renseigné",
+    "recap": "Récapitulatif",
     "clothingType": {
+      "name": "Type de vêtement",
       "title": "Choisissez le type de vêtement",
       "submit": "Valider",
       "sweater": "Pull"
@@ -140,13 +143,18 @@
       "title": "Dernière étape, tircotez votre échantillon et mesurez le !",
       "stitchNumberInputLabel": "Nombre de mailles",
       "rowNumberInputLabel": "Nombre de rangs",
+      "stitches" : "mailles",
+      "rows" : "rangs",
       "stitchSizeInputLabel": "Largeur",
       "rowSizeInputLabel": "Hauteur",
       "needlesInputLabel": "Taille des aiguilles",
       "submit": "Générer",
-      "name": "Fil"
+      "name": "Échantillon"
     },
     "size": {
+      "body.name": "Taille du corps",
+      "sleeve.name": "Taille des manches",
+      "width.name": "Largeur",
       "name": "Taille",
       "width": "Largeur",
       "body": "Corps",
@@ -168,7 +176,7 @@
       "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
     },
     "sleeve": {
-      "name": "manche",
+      "name": "manches",
       "straight": "Manches droite",
       "puffy": "Manches bouffantes",
       "flared": "Manches évasées",
@@ -176,6 +184,11 @@
       "puffy.information": "Les manches bouffantes se distinguent par leur volume ample, souvent resserrées au niveau du poignet pour un effet romantique et dramatique.",
       "flared.information": "Les manches évasées s’élargissent progressivement vers le bas, apportant une touche de fluidité et d’élégance.",
       "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
+    },
+    "contact": {
+      "title": "Demandez nous !",
+      "content": "Si vous avez des questions sur certains paramétres ou certaines techniques",
+      "call-to-action": "Nous contacter" 
     }
   },
   "download": {

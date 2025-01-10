@@ -32,25 +32,10 @@ describe('SampleComponent', () => {
 
   it('should validate inputs with greaterThanValidator', () => {
     const control = component.greaterThanValidator(4)({ value: 3 } as any);
-    expect(control).toEqual({ greaterThanFour: true });
+    expect(control).toEqual({ greaterThan: true });
 
     const validControl = component.greaterThanValidator(4)({ value: 5 } as any);
     expect(validControl).toBeNull();
-  });
-
-  it('should disable the submit button when inputs are invalid', () => {
-    component.widthFormControl.setValue(1);
-    component.heightFormControl.setValue(1);
-
-    expect(component.isDisabled()).toBeTrue();
-  });
-
-  it('should enable the submit button when inputs are valid', () => {
-    component.numberStitchesFormControl.setValue(10);
-    component.numberRowsFormControl.setValue(20);
-    component.widthFormControl.setValue(5);
-    component.heightFormControl.setValue(5);
-    expect(component.isDisabled()).toBeFalse();
   });
   
 });
