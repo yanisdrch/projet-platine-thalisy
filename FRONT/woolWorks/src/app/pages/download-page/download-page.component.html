@@ -12,7 +12,8 @@
         {{ 'download.noPatternNameMessage' | translate }}
     </p>
     <app-input [name]="'download.inputPatternNamePlaceholder'" [(ngModel)]="patternName"></app-input>
-    <button mat-button (click)="download()" mat-flat-button>{{ 'download.button' | translate }}</button>
+    <app-loader-button class="addButton" [label]="'download.button' | translate" (onClick)="download()" [isLoading]="isLoading" [isDisabled]="isLoading">
+</app-loader-button>
     <p [ngClass]="errorDisplayed"></p>
 </div>
 </app-page-background>

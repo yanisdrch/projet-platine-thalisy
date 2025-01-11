@@ -15,7 +15,7 @@ export class DownloadPageComponent {
   patternName: string = '';
   defaultPatternName: string = '';
   generatePatternParams!: GeneratePatternParams;
-
+  isLoading = false
   errorDisplayed : string = "no-name-error";
 
   constructor(
@@ -35,7 +35,7 @@ export class DownloadPageComponent {
 
 
   download() {
-    console.log(this.generatePatternParams)
+    this.isLoading = true;
     this.patternName = Utils.toFileName(this.patternName);
     this.generatePatternParams.name = this.patternName.trim() == '' ? this.defaultPatternName : this.patternName.trim()    
     this.patternService
@@ -44,10 +44,11 @@ export class DownloadPageComponent {
         next: (data) => {
           this.errorDisplayed = "no-name-error";
           Utils.downloadFile(data as Blob, `${this.generatePatternParams.name}.pdf`, 'application/pdf');
+          this.isLoading = false;
         },
-        error: (error) => {
+        error: (_error) => {
           this.errorDisplayed = "error";
-          console.error('Error fetching pattern:', error);
+          this.isLoading = false;
         },
       });
   }

@@ -257,7 +257,7 @@
     "add": "Ajouter un commentaire",
     "noComment": "Aucun commentaire pour le moment",
     "button": "Ajouter",
-    "input": "description"
+    "input": "commentaire"
   },
   "detail": {
     "type": "Type de vêtement",

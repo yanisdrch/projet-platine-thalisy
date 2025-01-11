@@ -11,9 +11,8 @@
             messageError="error.email.format"></app-input>
           <app-password-input [name]="'login.password'" [showForgotPasswordLink]="true" [(ngModel)]="password"
             [formControlInput]="passwordFormControl" [messageError]="nameError"></app-password-input>
-          <button mat-button (click)="login()" mat-flat-button color="primary" [disabled]="isDisabledLogin">
-            {{ "login.connexion" | translate }}
-          </button>
+          <app-loader-button [label]="'login.connexion' | translate" (onClick)="login()" [isLoading]="isLoading" [isDisabled]="isDisabledLogin">
+          </app-loader-button>
         </div>
       </mat-tab>
       <mat-tab [label]="'login.subscribe' | translate">
@@ -26,9 +25,8 @@
             [messageError]="passwordError"></app-password-input>
           <app-password-input [name]="'login.confirmPassword'" [(ngModel)]="confirmPassword"
             [formControlInput]="confirmPasswordFormControl"></app-password-input>
-          <button mat-button (click)="register()" mat-flat-button [disabled]="isDisabledRegister">
-            {{ "login.subscribe" | translate }}
-          </button>
+          <app-loader-button  [label]="'login.subscribe' | translate" (onClick)="register()" [isLoading]="isLoading" [isDisabled]="isDisabledRegister">
+          </app-loader-button>
         </div>
       </mat-tab>
     </mat-tab-group>

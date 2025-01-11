@@ -222,7 +222,7 @@
     "add": "Add a comment",
     "noComment": "No comments yet",
     "button": "Add",
-    "input": "description"
+    "input": "comment"
   },
   "detail": {
     "type": "Type of clothing",

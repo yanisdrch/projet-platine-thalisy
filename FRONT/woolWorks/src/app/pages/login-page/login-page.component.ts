@@ -30,32 +30,39 @@ export class LoginPageComponent {
   confirmPasswordFormControl: FormControl = new FormControl('', [Validators.required]);
   nameError: string = 'error.required';
   passwordError: string = 'error.required';
+  isLoading = false;
   
   constructor(private authService: AuthService, private router: Router, private snackBarService: SnackBarService, private userService: UserService) { }
 
   login() {
+    this.isLoading = true;
     this.authService.login(this.email, this.password).subscribe({
       next: (response) => {
         sessionStorage.setItem('access_token', response.token);
         this.router.navigate(['/home']);
         this.reset();
+        this.isLoading = false;
       },
       error: (errorMessage) => {
         this.snackBarService.openSnackBarError(errorMessage);
+        this.isLoading = false;
       }
     })
   }
 
   register() {
+    this.isLoading = true;
     this.authService.register(this.email, this.password, this.name).subscribe({
       next: (response) => {
         sessionStorage.setItem('access_token', response.token);
         this.router.navigate(['/home']);
         this.snackBarService.openSnackBarSuccess('success.subscribe');
         this.reset();
+        this.isLoading = false;
       },
       error: (errorMessage) => {
         this.snackBarService.openSnackBarError(errorMessage);
+        this.isLoading = false;
 
       }
     });
