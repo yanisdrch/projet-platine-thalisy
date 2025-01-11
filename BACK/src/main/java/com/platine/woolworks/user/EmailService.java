@@ -92,18 +92,18 @@ public class EmailService {
                     "<head>" +
                     "    <meta charset='UTF-8'>" +
                     "    <meta name='viewport' content='width=device-width, initial-scale=1.0'>" +
-                    "    <title>" +  messages.getString("email.title") + "</title>" +
+                    "    <title>" +  messages.getString("email.object") + "</title>" +
                     "    <style>" + styles + "</style>" +
                     "</head>" +
                     "<body>" +
                     "    <div class='email-container'>" +
                     "        <div class='header'>" + messages.getString("email.object") + "</div>" +
                     "        <div class='content'>" +
-                    "            " + messages.getString("email.hello") + " " + contact.getName() + " " + contact.getUsername() +  " !" +
+                    "            " + messages.getString("email.hello") +  " !" +
                     "            <p>" + messages.getString("email.body") + "</p>" +
-                    "            <p>" + messages.getString("email.recab") + "</p>" +
+                    "            <p>" + messages.getString("email.recap") + "</p>" +
                     "            <div class='recap'>" +
-                    "                <p><strong>Objet :</strong> " + contact.getObject() + "</p>" +
+                    "                <p><strong>Objet :</strong> " + messages.getString(contact.getObject()) + "</p>" +
                     "                <p><strong>Message :</strong><br>" + contact.getContent() + "</p>" +
                     "            </div>" +
                     "        </div>" +
@@ -113,7 +113,7 @@ public class EmailService {
                     "</html>";
 
             helper.setTo(contact.getEmail());
-            helper.setSubject(messages.getString("email.title"));
+            helper.setSubject(messages.getString("email.object"));
             helper.setText(htmlContent, true);
             mailSender.send(message);
         } catch (MessagingException e) {

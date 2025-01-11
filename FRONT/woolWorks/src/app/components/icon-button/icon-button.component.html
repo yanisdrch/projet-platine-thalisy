@@ -1,4 +1,7 @@
 <button class="iconButton" [class.selected]="selected === value" (click)="onClick()">
-    <img class="clothingTypeIcon" src="{{iconPath}}" />
+    <!-- <img class="clothingTypeIcon" src="{{iconPath}}" /> -->
+    <div class="clothingTypeIcon">
+        <ng-content />
+    </div>
     <p class="label">{{label}}</p>
 </button>

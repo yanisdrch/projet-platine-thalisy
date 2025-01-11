@@ -20,6 +20,6 @@ export class CollarComponent {
   }
 
   isDisabled() {
-    return this.generatePatternParams.collarType == '' || this.generatePatternParams.collarType == undefined;
+    return false;
   }
 }

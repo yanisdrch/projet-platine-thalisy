@@ -23,26 +23,27 @@
 }
 
 .selected {
-  background-color: var(--primary);
+  // background-color: var(--primary);
 
   .clothingTypeIcon {
-    filter: invert(1);
+    fill: var(--primary);
   }
   .label {
-    color: var(--white);
+    color: var(--primary);
   }
+  border: solid 1.5px var(--primary);
 }
 
 .iconButton:hover {
-  background-color: var(--primary-light);
-  .clothingTypeIcon {
-    filter: invert(1);
-  }
-  .label {
-    color: var(--white);
-  }
+  background-color: var(--grey);
+  // .clothingTypeIcon {
+  //   filter: invert(1);
+  // }
+  // .label {
+  //   color: var(--white);
+  // }
 }
 
-.selected:hover {
-    background-color: var(--primary);
-  }
+// .selected:hover {
+//     background-color: var(--primary);
+//   }

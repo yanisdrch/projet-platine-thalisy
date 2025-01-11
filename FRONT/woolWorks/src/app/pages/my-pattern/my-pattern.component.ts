@@ -102,4 +102,8 @@ export class MyPatternComponent {
   goToAddPage() {
     this.router.navigate(['add-pattern']);
   }
+
+  goToPageParameter() {
+    this.router.navigate(['profile'])
+  }
 }

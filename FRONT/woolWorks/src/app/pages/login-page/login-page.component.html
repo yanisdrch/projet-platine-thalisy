@@ -1,59 +1,32 @@
-<app-page-background
-  backgroundUrl="/assets/image/background/browm_yarn.jpg" position="left"
->
+<app-page-background backgroundUrl="/assets/image/background/browm_yarn.jpg" position="left">
   <img alt="logo" src="/assets/image/logo/logo.svg" class="logo" />
   <h1>{{ "login.title" | translate }}</h1>
   <p>{{ "login.content" | translate }}</p>
 
   <div class="tab">
-    <mat-tab-group
-      mat-stretch-tabs="false"
-      mat-align-tabs="center"
-      (selectedIndexChange)="reset()"
-    >
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center" (selectedIndexChange)="reset()">
       <mat-tab [label]="'login.connexion' | translate">
         <div class="form">
-          <app-input
-            [name]="'login.email'"
-            [(ngModel)]="email"
-            [formControlInput]="emailFormControl"
-            messageError="error.email.format"
-          ></app-input>
-          <app-password-input
-            [name]="'login.password'"
-            [showForgotPasswordLink]="true"
-            [(ngModel)]="password"
-          ></app-password-input>
-          <button
-            mat-button
-            (click)="clickLogin()"
-            mat-flat-button
-            color="primary"
-          >
-            {{ "login.connexion" | translate }}
-          </button>
+          <app-input [name]="'login.email'" [(ngModel)]="email" [formControlInput]="emailFormControl"
+            messageError="error.email.format"></app-input>
+          <app-password-input [name]="'login.password'" [showForgotPasswordLink]="true" [(ngModel)]="password"
+            [formControlInput]="passwordFormControl" [messageError]="nameError"></app-password-input>
+          <app-loader-button [label]="'login.connexion' | translate" (onClick)="login()" [isLoading]="isLoading" [isDisabled]="isDisabledLogin">
+          </app-loader-button>
         </div>
       </mat-tab>
       <mat-tab [label]="'login.subscribe' | translate">
         <div class="form">
-          <app-input [name]="'login.username'" [(ngModel)]="name"></app-input>
-          <app-input
-            [name]="'login.email'"
-            [(ngModel)]="email"
-            [formControlInput]="emailFormControl"
-            messageError="error.email.format"
-          ></app-input>
-          <app-password-input
-            [name]="'login.password'"
-            [(ngModel)]="password"
-          ></app-password-input>
-          <app-password-input
-            [name]="'login.confirmPassword'"
-            [(ngModel)]="confirmPassword"
-          ></app-password-input>
-          <button mat-button (click)="clickRegister()" mat-flat-button>
-            {{ "login.subscribe" | translate }}
-          </button>
+          <app-input [name]="'login.username'" [(ngModel)]="name" [formControlInput]="nameFormControl"
+            [messageError]="nameError"></app-input>
+          <app-input [name]="'login.email'" [(ngModel)]="email" [formControlInput]="emailFormControl"
+            messageError="error.email.format"></app-input>
+          <app-password-input [name]="'login.password'" [(ngModel)]="password" [formControlInput]="passwordFormControl"
+            [messageError]="passwordError"></app-password-input>
+          <app-password-input [name]="'login.confirmPassword'" [(ngModel)]="confirmPassword"
+            [formControlInput]="confirmPasswordFormControl"></app-password-input>
+          <app-loader-button  [label]="'login.subscribe' | translate" (onClick)="register()" [isLoading]="isLoading" [isDisabled]="isDisabledRegister">
+          </app-loader-button>
         </div>
       </mat-tab>
     </mat-tab-group>

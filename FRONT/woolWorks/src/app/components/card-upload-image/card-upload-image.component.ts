@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { SnackBarService } from 'src/app/services/snack-bar.service';
 
 @Component({
   selector: 'app-card-upload-image',
@@ -10,17 +11,29 @@ export class CardUploadImageComponent {
   @Output() imageChange = new EventEmitter<File>();
   @Input() title!: string;
 
+  constructor(
+    private snackBarService: SnackBarService,
+  ) { }
+
   onImageSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (input?.files?.length) {
-      this.imageChange.emit(input.files[0]);
+    const file = input?.files?.[0];
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/svg'];
+
+    if (file && allowedTypes.includes(file.type)) {
+      this.imageChange.emit(file);
 
       const reader = new FileReader();
       reader.onload = () => {
         this.imageUrl = reader.result as string;
       };
-      reader.readAsDataURL(input.files[0]);
+      reader.readAsDataURL(file);
+    } else {
+      input.value = '';
+      this.snackBarService.openSnackBarError('error.file.image');
     }
+
   }
 
   triggerFileInput(): void {

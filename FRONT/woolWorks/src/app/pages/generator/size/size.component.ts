@@ -74,6 +74,6 @@ export class SizeComponent {
   }
 
   isDisabled() {
-    return this.bodyFormControl.invalid || this.sleeveFormControl.invalid || this.widthFormControl.invalid;
+    return false;
   }
 }

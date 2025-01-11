@@ -4,7 +4,7 @@
 }
 
 .tab { 
-    padding-top: 2rem;
+    padding: 2rem 0rem;
 
     .form {
         display: flex;
@@ -19,3 +19,9 @@
         border-bottom: none !important;
     }
 }    
+
+@media (max-width: 700px) {
+    .backgroundBlock {
+        display: none;
+    }
+}

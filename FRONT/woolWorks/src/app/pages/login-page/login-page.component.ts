@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
@@ -10,67 +10,83 @@ import { Utils } from 'src/app/utils/utils';
   selector: 'app-login-page',
   templateUrl: './login-page.component.html',
   styleUrls: ['./login-page.component.scss'],
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPageComponent {
   name: string = ''
   email: string = ''
   password: string = ''
   confirmPassword: string = ''
-  emailFormControl = new FormControl('', [Utils.customEmailValidator()]);
-
+  emailFormControl = new FormControl('', [Utils.customEmailValidator(), Validators.required]);
+  nameFormControl: FormControl = new FormControl('', [
+    Validators.maxLength(255),
+    Validators.required,
+  ]);
+  passwordFormControl: FormControl = new FormControl('', [
+    Validators.maxLength(255),
+    Validators.required,
+  ]);
+  confirmPasswordFormControl: FormControl = new FormControl('', [Validators.required]);
+  nameError: string = 'error.required';
+  passwordError: string = 'error.required';
+  isLoading = false;
+  
   constructor(private authService: AuthService, private router: Router, private snackBarService: SnackBarService, private userService: UserService) { }
 
   login() {
+    this.isLoading = true;
     this.authService.login(this.email, this.password).subscribe({
       next: (response) => {
         sessionStorage.setItem('access_token', response.token);
         this.router.navigate(['/home']);
         this.reset();
+        this.isLoading = false;
       },
       error: (errorMessage) => {
         this.snackBarService.openSnackBarError(errorMessage);
+        this.isLoading = false;
       }
     })
   }
 
   register() {
+    this.isLoading = true;
     this.authService.register(this.email, this.password, this.name).subscribe({
       next: (response) => {
         sessionStorage.setItem('access_token', response.token);
         this.router.navigate(['/home']);
         this.snackBarService.openSnackBarSuccess('success.subscribe');
         this.reset();
+        this.isLoading = false;
       },
       error: (errorMessage) => {
         this.snackBarService.openSnackBarError(errorMessage);
+        this.isLoading = false;
 
       }
     });
   }
 
-  clickRegister() {
-    if (this.email === '' || this.password === '' || this.name === '' || this.confirmPassword === '') {
-      this.snackBarService.openSnackBarError('error.empty');
-    } else if (this.password.trim() === '') {
-      this.snackBarService.openSnackBarError('error.password.format');
-    } else if (this.password !== this.confirmPassword) {
-      this.snackBarService.openSnackBarError('error.password');
-    } else if (this.emailFormControl.hasError('email')) {
-      this.snackBarService.openSnackBarError('error.email');
-    } else {
-      this.register();
+  get isDisabledRegister(): boolean {
+    if (this.nameFormControl.invalid) {
+      this.nameError = this.nameFormControl.errors?.['required'] ? "error.required" : "error.maxLength";
     }
+    if (this.passwordFormControl.invalid) {
+      this.passwordError = this.passwordFormControl.errors?.['required'] ? "error.required" : "error.maxLength";
+    }
+    return (
+      [this.email, this.password, this.name, this.confirmPassword].some(field => field.trim() === '') ||
+      this.password.trim() === '' ||
+      this.passwordFormControl.invalid ||
+      this.nameFormControl.invalid ||
+      this.password !== this.confirmPassword ||
+      this.emailFormControl.hasError('email')
+    );
   }
-
-  clickLogin() {
-    if (this.email === '' || this.password === '') {
-      this.snackBarService.openSnackBarError('error.empty');
-    } else if (this.emailFormControl.hasError('email')) {
-      this.snackBarService.openSnackBarError('error.email');
-    } else {
-      this.login();
-    }
+  
+  get isDisabledLogin(): boolean {
+    return this.passwordFormControl.invalid || this.emailFormControl.invalid;
   }
 
   reset() {

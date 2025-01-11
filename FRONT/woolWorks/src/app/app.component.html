@@ -1,13 +1,20 @@
 <div *ngIf="isLogin()">
-    <div>
-      <app-navbar>
-        <div class="main-content">
-          <router-outlet></router-outlet>
-        </div>
-        <app-footer></app-footer>
-      </app-navbar>
-    </div>
+  <div>
+    <app-navbar>
+      <div class="main-content">
+        <router-outlet></router-outlet>
+      </div>
+      <app-footer></app-footer>
+    </app-navbar>
+  </div>
 </div>
 <div *ngIf="!isLogin()">
-  <router-outlet></router-outlet>
+  <div class="content">
+    <div class="header">
+    </div>
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+    <app-footer [isSimple]="true"></app-footer>
+  </div>
 </div>

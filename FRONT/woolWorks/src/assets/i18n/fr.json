@@ -35,7 +35,8 @@
     "subscribe": "Création de votre comptre réussie",
     "change.password": "Votre mot de passe a été changé avec succès",
     "update.username": "Votre prénom a été modifié.",
-    "create.pattern": "Votre patron a été créé avec succès"
+    "create.pattern": "Votre patron a été créé avec succès",
+    "update.image": "Votre image a été modifiée avec succès"
   },
   "error": {
     "login.404": "Cet e-mail ne correspond à aucun compte.",
@@ -49,18 +50,23 @@
     "sent.email": "Erreur lors de l'envoie de l'email",
     "token.invalid": "Votre session a expiré. Veuillez recommencer la procédure.",
     "change.password": "Erreur lors du changement de mot de passe",
-    "numberStitches.format": "Le nombre de mailles doit être plus grand que 4",
-    "numberRows.format": "Le nombre de rangs doit être plus grand que 4",
-    "width.format": "La largeur doit être plus grande que 2cm",
-    "height.format": "La hauteur doit être plus grande que 2cm",
-    "needles.format": "La taille des aiguilles doit être plus grande que 0",
+    "numberStitches.format": "Le nombre de mailles doit être compris entre 4 et 100",
+    "numberRows.format": "Le nombre de rangs doit être compris entre 4 et 100",
+    "width.format": "La largeur doit être comprise entre 2cm et 40cm",
+    "height.format": "La hauteur doit être comprise entre 2cm et 40cm",
+    "needles.format": "La taille des aiguilles doit être comprise entre 0 et 25",
     "update.username": "Erreur lors de la modification du prénom",
     "download": "Erreur lors du téléchargement du patron.",
     "required": "Ce champ est requis",
     "createPattern": "Erreur lors de la création d'un patron",
     "add.comment.rating": "Entrer une note",
     "subscribe.400": "Un des champs est incorrect",
-    "password.format": "Le mot de passe de ne peut pas être vide"
+    "password.format": "Le mot de passe de ne peut pas être vide",
+    "file": {
+      "image": "Seuls les fichiers JPG, PNG, SVG ou GIF sont acceptés",
+      "pdf": "Seuls les fichiers PDF sont acceptés"
+    },
+    "maxLength": "La longueur maximale est de 255 caractères"
   },
   "profile": {
     "tabs": {
@@ -87,11 +93,6 @@
       "password": "Entrer votre nouveau mot de passe",
       "confirmPassword": "Confirmer le mot de passe",
       "submit": "Valider"
-    },
-    "success": {
-      "subscribe": "Création de votre comptre réussie",
-      "change.password": "Votre mot de passe a été changé avec succès",
-      "update.username": "Votre prénom a été modifié."
     },
     "profile": {
       "tabs": {
@@ -124,12 +125,16 @@
     "disconnect": "Déconnexion",
     "home": "Accueil",
     "generator": "Générateur de patrons",
-    "shared": "Partage de patrons",
+    "shared": "Rechercher un patron",
     "add.pattern": "Ajouter un patron",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "myPattern": "Mes patrons"
   },
   "generator": {
+    "undefined": "Non renseigné",
+    "recap": "Récapitulatif",
     "clothingType": {
+      "name": "Type de vêtement",
       "title": "Choisissez le type de vêtement",
       "submit": "Valider",
       "sweater": "Pull"
@@ -138,17 +143,22 @@
       "title": "Dernière étape, tircotez votre échantillon et mesurez le !",
       "stitchNumberInputLabel": "Nombre de mailles",
       "rowNumberInputLabel": "Nombre de rangs",
+      "stitches" : "mailles",
+      "rows" : "rangs",
       "stitchSizeInputLabel": "Largeur",
       "rowSizeInputLabel": "Hauteur",
       "needlesInputLabel": "Taille des aiguilles",
       "submit": "Générer",
-      "name": "Fil"
+      "name": "Échantillon"
     },
     "size": {
+      "body.name": "Taille du corps",
+      "sleeve.name": "Taille des manches",
+      "width.name": "Largeur",
       "name": "Taille",
       "width": "Largeur",
       "body": "Corps",
-      "sleeve": "Manche", 
+      "sleeve": "Manche",
       "body.information": "La longueur du corps du vêtement souhaité de bout à bout",
       "width.information": "La largeur du corps du vêtement souhaité de bout à bout",
       "height.information": "La hauteur du corps du vêtement souhaité de haut en bas",
@@ -166,7 +176,7 @@
       "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
     },
     "sleeve": {
-      "name": "manche",
+      "name": "manches",
       "straight": "Manches droite",
       "puffy": "Manches bouffantes",
       "flared": "Manches évasées",
@@ -174,6 +184,11 @@
       "puffy.information": "Les manches bouffantes se distinguent par leur volume ample, souvent resserrées au niveau du poignet pour un effet romantique et dramatique.",
       "flared.information": "Les manches évasées s’élargissent progressivement vers le bas, apportant une touche de fluidité et d’élégance.",
       "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
+    },
+    "contact": {
+      "title": "Demandez nous !",
+      "content": "Si vous avez des questions sur certains paramétres ou certaines techniques",
+      "call-to-action": "Nous contacter" 
     }
   },
   "download": {
@@ -242,16 +257,16 @@
     "add": "Ajouter un commentaire",
     "noComment": "Aucun commentaire pour le moment",
     "button": "Ajouter",
-    "input": "description"
+    "input": "commentaire"
   },
   "detail": {
     "type": "Type de vêtement",
     "difficulty": "Niveau de difficulté"
   },
-  "footer" : {
+  "footer": {
     "pattern": "Les patrons",
     "generator": "Générateur de patrons",
-    "shared": "Partage de patrons", 
+    "shared": "Partage de patrons",
     "search": "Rechercher un patron",
     "personal": "Espace personnel",
     "profile": "Gérer mon profil",
@@ -264,7 +279,7 @@
   "contact": {
     "sent": "Votre message a bien été envoyé",
     "object": {
-      "generator": "Générateur de patrons", 
+      "generator": "Générateur de patrons",
       "sharing": "Partage de patrons"
     },
     "title": "Contactez-nous",
@@ -272,6 +287,8 @@
   },
   "myPattern": {
     "total": "Patrons",
-    "rating": "en moyenne"
+    "rating": "en moyenne",
+    "my.empty": "Vous n'avez pas encore publié de patron",
+    "empty": "Aucun patron n'a été publié pour le moment"
   }
 }

@@ -1,5 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
+
+export type FooterLink = {
+  label: string;
+  path: string;
+  type?: string;
+  icon?: string;
+  blank?: true;
+};
+
+export type FooterLinksGroup = {
+  label: string;
+  list: FooterLink[];
+};
 
 @Component({
   selector: 'app-footer',
@@ -8,7 +21,9 @@ import { Router } from '@angular/router';
 })
 export class FooterComponent {
 
-  links: {label: string, list: {label: string, path: string, type?: string, icon?: string, blank?: true}[]}[] = [
+  @Input() isSimple: boolean = false;
+
+  links: FooterLinksGroup[] = [
     {
       label: 'footer.pattern', list: [
         { label: 'footer.generator', path: '/generator-clothing-type' },
@@ -26,6 +41,19 @@ export class FooterComponent {
       label: 'footer.support', list: [
         { label: 'mail', path: 'thalisy.contacts@gmail.com', type: 'email' },
         { label: 'footer.contact', path: '/contact' },
+      ]
+    },
+    {
+      label: 'footer.follow', list: [
+        { label: 'footer.instagram', path: 'https://www.instagram.com/thalisy_platine/', icon: '/assets/image/icons/Instagram.png', blank: true }
+      ]
+    }
+  ]
+
+  simpleFooterLinks: FooterLinksGroup[] = [
+    {
+      label: 'footer.support', list: [
+        { label: 'mail', path: 'thalisy.contacts@gmail.com', type: 'email' },
       ]
     },
     {

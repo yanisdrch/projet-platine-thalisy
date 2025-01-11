@@ -1,11 +1,11 @@
 import { Component, forwardRef, Input } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-password-input',
   templateUrl: './password-input.component.html',
-  styleUrls: ['./password-input.component.scss'],  
+  styleUrls: ['./password-input.component.scss'],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -17,14 +17,16 @@ import { Router } from '@angular/router';
 export class PasswordInputComponent implements ControlValueAccessor {
   @Input() showForgotPasswordLink: boolean = false;
   @Input() name: string = '';
-  value: string = ''; 
+  @Input() formControlInput: FormControl = new FormControl();
+  @Input() messageError!: string;
+  value: string = '';
   hide = true;
 
   constructor(private router: Router) { }
 
-  onChange: (value: any) => void = () => {};
-  onTouched: () => void = () => {};
-  
+  onChange: (value: any) => void = () => { };
+  onTouched: () => void = () => { };
+
   togglePasswordVisibility(): void {
     this.hide = !this.hide;
   }
@@ -43,12 +45,12 @@ export class PasswordInputComponent implements ControlValueAccessor {
   }
 
   registerOnTouched(fn: any): void {
-    this.onTouched = fn;  
+    this.onTouched = fn;
   }
 
   updateValue(event: any): void {
     this.value = event.target.value;
     this.onChange(this.value);
-    this.onTouched();  
+    this.onTouched();
   }
 }

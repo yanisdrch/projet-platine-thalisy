@@ -67,13 +67,7 @@ describe('SharedPageComponent', () => {
     component.ngOnInit();
     expect(component.loadPatterns).toHaveBeenCalled();
   });
-
-  it('should call getPattern in retry', () => {
-    spyOn(component, 'getAllPatterns');
-    component.retry();
-    expect(component.getAllPatterns).toHaveBeenCalled();
-  });
-
+  
   it('should call getPattern in loadPatterns', () => {
     spyOn(component, 'getAllPatterns');
     component.loadPatterns();

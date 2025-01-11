@@ -1,4 +1,4 @@
-<div class="myPattern-page" *ngIf="!isLoading && user" >
+<div class="myPattern-page" *ngIf="!isLoading && user">
     <div class="profile-container">
         <div class="profile-information">
             <div id="profile">
@@ -16,10 +16,16 @@
                 </div>
             </div>
         </div>
+        <div class="navigation" *ngIf="isMyPattern">
 
-        <div *ngIf="isMyPattern">
-            <button mat-button (click)="goToAddPage()" mat-flat-button>{{ 'navbar.add.pattern' | translate
-                }}</button>
+            <div tabindex="0" class="navigation-item clickable" (click)="goToPageParameter()"
+                [accessibleClick]="goToPageParameter.bind(this)">
+                <mat-icon> settings </mat-icon>
+            </div>
+            <div class="add-pattern">
+                <button mat-button (click)="goToAddPage()" mat-flat-button>{{ 'navbar.add.pattern' | translate
+                    }}</button>
+            </div>
         </div>
     </div>
     <div *ngIf="totalPatterns != 0">
@@ -38,12 +44,12 @@
             <h1>
                 {{ "shared.cards.empty.title" | translate }}
             </h1>
-            <p>
-                {{ "shared.cards.empty.content" | translate }}
+            <p *ngIf="isMyPattern">
+                {{ "myPattern.my.empty" | translate }}
             </p>
-            <button mat-button (click)="retry()" mat-flat-button>
-                {{ "shared.cards.empty.button" | translate }}
-            </button>
+            <p *ngIf="!isMyPattern">
+                {{ "myPattern.empty" | translate }}
+            </p>
         </div>
     </div>
 </div>

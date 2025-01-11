@@ -42,6 +42,9 @@ import { SharedModule } from '../shared/shared.module';
 import { OptionSelectComponent } from './option-select/option-select.component';
 import { OptionSelectClusterComponent } from './option-select-cluster/option-select-cluster.component';
 import { GeneratorOptionSelectInformationComponent } from './generator-option-select-information/generator-option-select-information.component';
+import { RecapCardComponent } from './recap-card/recap-card.component';
+import { ContactCardComponent } from './contact-card/contact-card.component';
+import { RecapRowComponent } from './recap-row/recap-row.component';
 
 
 @NgModule({
@@ -77,7 +80,11 @@ import { GeneratorOptionSelectInformationComponent } from './generator-option-se
     InfoDetailComponent,
     OptionSelectComponent,
     OptionSelectClusterComponent,
-    GeneratorOptionSelectInformationComponent
+    GeneratorOptionSelectInformationComponent,
+    RecapCardComponent,
+    ContactCardComponent,
+    RecapRowComponent,
+    FooterComponent
   ],
   exports: [
     InputComponent,
@@ -106,7 +113,11 @@ import { GeneratorOptionSelectInformationComponent } from './generator-option-se
     LoaderButtonComponent,
     OptionSelectComponent,
     OptionSelectClusterComponent,
-    GeneratorOptionSelectInformationComponent
+    GeneratorOptionSelectInformationComponent,
+    RecapCardComponent,
+    ContactCardComponent,
+    RecapRowComponent,
+    FooterComponent
   ],
   imports: [
     CommonModule,

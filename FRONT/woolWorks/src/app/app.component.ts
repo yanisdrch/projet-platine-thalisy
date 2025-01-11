@@ -14,10 +14,11 @@ export class AppComponent {
 
   constructor(
     private languageService: LanguageService,
-    private router: Router, 
+    private router: Router,
     private faviconService: FaviconService
   ) {
     this.languageService.initializeLanguage();
+    this.faviconService.listenToThemeChanges();
   }
 
   isLogin(): boolean {

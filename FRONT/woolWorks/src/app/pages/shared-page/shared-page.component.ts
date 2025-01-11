@@ -68,10 +68,6 @@ export class SharedPageComponent {
     this.getAllPatterns();
   }
 
-  retry() {
-    this.getAllPatterns();
-  }
-
   loadPatterns() {
     this.isLoading = true;
     const cachedData = this.pageCache.get(this.page);

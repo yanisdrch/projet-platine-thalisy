@@ -6,7 +6,7 @@
     <img id="logo" src="/assets/image/logo/logo.svg" alt="logo" class="clickable" (click)="goToHomePage()"
       tabindex="0" [accessibleClick]="goToHomePage.bind(this)"/>
     </div>
-  <div id="profile" [class.active]="isProfileOpen" (click)="goToProfilePage()" class="clickable">
+  <div id="profile" tabindex="0" [class.active]="isProfileOpen" (click)="goToProfilePage()" class="clickable" [accessibleClick]="goToProfilePage.bind(this)">
     <img *ngIf="!user!.imageUrl" src="/assets/image/placeholder-profile.svg" alt="Profile" class="profile-image" />
     <img *ngIf="user!.imageUrl" id="logo" [src]="user!.imageUrl" alt="logo" class="clickable" class="profile-image"/>
   </div>

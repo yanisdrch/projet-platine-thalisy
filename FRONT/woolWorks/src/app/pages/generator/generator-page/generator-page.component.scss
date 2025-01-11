@@ -1,15 +1,42 @@
 .generatorPage {
   overflow: hidden;
   display: flex;
+  flex-wrap: wrap;
   z-index: 2;
-  flex-direction: column;
   justify-content: space-between;
+  gap: 1rem;
+  padding: 4rem;
+  transition: all .3s ease-in-out;
+
+  .cardContainer {
+    flex: 1 25%;
+    height: fit-content;
+  }
 
   .navigation-items {
-    display: flex; 
-    gap: 2rem;
+    display: flex;
     flex-wrap: wrap;
     flex: 1;
-    
+    justify-content: space-between;
+  }
+
+  #generator-info-column {
+    flex: 1;
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+    // justify-content: space-between;
+  }
+}
+
+@media screen and (max-width: 1048px) {
+  .generatorPage {
+    padding: 3rem;
+  }
+}
+
+@media screen and (max-width: 650px) {
+  .generatorPage {
+    padding: 2rem;
   }
 }

@@ -1,0 +1,29 @@
+.card {
+  flex: 1;
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 2rem 3rem;
+  transition: all ease-in-out 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: all ease-in-out .3s;
+
+  .recap-title {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .reacp-values {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+
+    .recap-separator {
+      height: 1px;
+      width: 100%;
+      background-color: #bbb;
+    }
+  }
+}

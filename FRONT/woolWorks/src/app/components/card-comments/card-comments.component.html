@@ -17,7 +17,8 @@
         </p>
         <app-stars [rating]="rating" [small]="true" [readonly]="false"
             (ratingChange)="changeRating($event)"></app-stars>
-        <app-input [name]="'comment.input'" [(ngModel)]="comment"></app-input>
+        <app-input [name]="'comment.input'" [(ngModel)]="comment" [formControlInput]="commentFormControl"
+        messageError="error.maxLength"></app-input>
         <app-loader-button class="addButton" [label]="'comment.button' | translate" (onClick)="clickAddComment()" [isLoading]="isLoading"
             [isDisabled]="isDisabled">
         </app-loader-button>

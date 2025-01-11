@@ -38,15 +38,14 @@
   "sew_underarm_of_each_sleeve_in_same_way": "Fermer le dessous de chaque manche de la même façon.",
   "pick_up_x_stitches_for_collar": "Reprendre sur vos aiguilles les {0} mailles qui composent le col.",
   "knit_ribbing_until_neckline_measures_4_cm": "Tricoter en côte jusqu'à ce que l’encolure mesure 4 cm de haut.",
-  "email.reset": "Réinitialisation de votre mot de passe", 
+  "email.reset": "Réinitialisation de votre mot de passe",
   "email.hello": "Bonjour,",
   "email.content": "Vous avez demandé la réinitialisation de votre mot de passe. Pour cela, veuillez cliquer sur le lien ci-dessous :",
   "email.button": "Réinitialiser le mot de passe",
   "email.thank": "Merci",
   "email.team": "L'équipe de support",
   "neckline_finishes": "Finitions de l'encolure",
-  "email.object": "Nous avons bien réceptionné votre demande", 
-  "email.title": "Confirmation de réception",
+  "email.object": "Nous avons bien réceptionné votre demande",
   "email.body": "Merci de nous avoir contactés. Nous avons bien reçu votre message et notre équipe vous répondra dans les plus brefs délais.",
   "email.recab": "Voici un récapitulatif de votre demande :",
   "email.footer": "Cordialement,<br>L'équipe Support",
@@ -58,4 +57,7 @@
   "beanie_normal": "Tournez votre travail, coté envers face à vous, et tricotez en maille jersey maintenant à partir de l''envers (qui devient maintenant l''endroit de l''ouvrage). Travaillez {0} cm en jersey, mesurés à partir de quand vous avez tourné. (Pour ne pas créer de jour, utilisez la technique de rangs raccourcis à l’allemande quand vous tournerez le travail.)",
   "diminutions": "Diminutions",
   "diminutions_beanie_explication": "Vous allez maintenant façonner le haut du bonnet à l’aide de diminutions. Prenez des aiguilles doubles-pointes 3.5 mm quand vous n’aurez plus assez de mailles pour l’aiguille 40 cm.\n\n Sur le tour suivant : toujours en maille jersey, travaillez {0} mailles, placez un marqueur, répétez cette étape jusqu’à la fin du tour (4 marqueurs en tout). Ensuite, travaillez des diminutions un tour sur deux, comme suit :\n\n Tour 1 : Travaillez jusqu’à 2 mailles avant le marqueur, glissez 1 maille, 1 maille endroit, passez la maille glissée sur la maille tricotée, glissez le marqueur, 1 maille endroit, tricotez 2 mailles ensemble,\n\n répétez cette étape jusqu’à la fin du tour (diminution de 8 m).\n\n Tour 2 : Travaillez le tour en maille endroit.\n\nRépétez les tours 1 et 2 : 8 fois en tout. Vous aurez 40 mailles sur vos aiguilles.\n\n Travaillez maintenant des diminutions sur tous les tours, comme suit :\n\nTour 1 : Travaillez jusqu’à 2 mailles avant le marqueur, glissez 1 maille, 1 maille endroit, passez la maille glissée sur la maille tricotée, glissez le marqueur, 1 maille endroit, tricotez 2 mailles ensemble, répétez cette étape jusqu’à la fin du tour (diminution de 8 mailles).\n\nRépétez le Tour 1 jusqu’à ce qu’il vous reste 16 mailles sur vos aiguilles. Sur le tour suivant : travaillez 2 mailles ensemble jusqu’à ce qu’il vous reste 8 mailles sur vos aiguilles. Cassez le fil, passez-le dans les mailles restantes et serrez bien. Rentrez tous les fils. Pliez le bord inférieur sur le tour que vous avez tricoté ensemble pour porter un bonnet à bord triple."
+  "email.footer": "Cordialement,<br>L'équipe Support",
+  "contact.object.generator": "Générateur de patrons",
+  "contact.object.sharing": "Partage de patrons"
 }

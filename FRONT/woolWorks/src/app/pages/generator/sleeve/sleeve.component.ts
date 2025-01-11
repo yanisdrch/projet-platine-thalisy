@@ -26,6 +26,6 @@ export class SleeveComponent {
   }
 
   isDisabled() {
-    return this.generatePatternParams.sleeveType == '' || this.generatePatternParams.sleeveType == undefined;
+    return false;
   }
 }

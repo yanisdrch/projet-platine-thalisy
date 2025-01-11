@@ -140,7 +140,7 @@ describe('AddPatternPageComponent', () => {
         imageUrl: mockImageUrl,
         pdfUrl: mockImageUrl 
     });
-    expect(router.navigate).toHaveBeenCalledWith(['/shared']);
+    expect(router.navigate).toHaveBeenCalledWith(['/my-pattern']);
     expect(snackBarService.openSnackBarSuccess).toHaveBeenCalledWith('success.create.pattern');
   });
 

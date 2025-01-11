@@ -1,7 +1,5 @@
 .main-content {
-  display: grid;
-  align-items: start;
-  padding: 0rem 2rem 4rem 2rem;
+  padding: 2rem 2rem 4rem 2rem;
   min-height: 70vh;
 }
 
@@ -23,4 +21,16 @@ app-footer {
 
 app-page-background {
   position: relative;
+}
+
+
+
+.content {
+  height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--grey-light)
+}
+
+.header {
+  height: 5rem;
 }

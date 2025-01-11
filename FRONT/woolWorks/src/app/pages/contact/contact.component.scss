@@ -5,30 +5,6 @@
     padding-top: 3.5rem;
     gap: 1rem;
 
-    .form-row {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-        justify-content: center;
-
-        .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-            max-width: 12rem;
-
-            @media screen and (max-width: 1028px) {
-                max-width: 25rem;
-            }
-
-            @media screen and (max-width: 1000px) {
-                max-width: 17rem;
-            }
-
-            @media screen and (max-width: 400px) {
-                max-width: 15rem;
-            }
-        }
-    }
-
-
     #select-form-field {
         .mat-mdc-text-field-wrapper {
             width: auto;

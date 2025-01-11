@@ -22,6 +22,7 @@ export class InputComponent implements ControlValueAccessor {
   @Input() icon!: string;
   @Input() defaultValue!: any;
   @Input() min: number | null = null;
+  @Input() max: number | null = null;
   value: string = ''; 
 
   ngOnInit() {

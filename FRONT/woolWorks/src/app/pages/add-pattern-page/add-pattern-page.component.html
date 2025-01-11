@@ -9,7 +9,7 @@
                 </app-card-upload-image>
                 <div class="content-header-right">
                     <app-input [name]="'shared.create.name'" [(ngModel)]="name" [formControlInput]="nameFormControl"
-                        messageError="error.required"></app-input>
+                        [messageError]="messageErrorName"></app-input>
                     <div class="filter">
                         <app-filter-select [options]="difficulties" [values]="difficultiesValues"
                             [label]="'shared.difficulty' | translate" [(ngModel)]="difficulty"

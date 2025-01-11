@@ -15,6 +15,4 @@ public class Contact{
     private String email;
     private String object;
     private String content;
-    private String name;
-    private String username;
 }
