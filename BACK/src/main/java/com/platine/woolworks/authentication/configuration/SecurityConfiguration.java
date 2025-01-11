@@ -88,7 +88,7 @@ public class SecurityConfiguration {
                 .disable()
                 .cors().and()
                 .authorizeHttpRequests()
-                .requestMatchers("/api/v1/auth/*", "/api/v1/user/send/email/**", "/api/v1/pattern/upload", "/api/v1/user/password/email/**", "/api/v1/pattern/**", "/api/v1/pattern/all", "/api/v1/pattern/generate")  
+                .requestMatchers("/api/v1/auth/*", "/api/v1/user/send/email/**", "/api/v1/pattern/upload", "/api/v1/user/password/email/**", "/api/v1/pattern/**", "/api/v1/pattern/all", "/api/v1/pattern/generateSweater")  
                 .permitAll()
                 .requestMatchers(SWAGGER_WHITELIST)
                 .permitAll()

@@ -2,6 +2,7 @@ package com.platine.woolworks.pattern.element.armHole;
 
 import com.lowagie.text.Document;
 import com.lowagie.text.pdf.PdfWriter;
+import com.platine.woolworks.pattern.PatternSweaterVariables;
 import com.platine.woolworks.pattern.PatternVariables;
 import com.platine.woolworks.pattern.element.Element;
 import com.platine.woolworks.pattern.element.ParagraphElement;
@@ -14,9 +15,9 @@ import org.json.JSONObject;
 
 public class BackArmHole extends ArmHole{
     private final BodyLength bodyLength;
-    final PatternVariables param;
+    final PatternSweaterVariables param;
 
-    public BackArmHole(final JSONObject messages, final PatternVariables param) {
+    public BackArmHole(final JSONObject messages, final PatternSweaterVariables param) {
         super(messages);
         this.param = param;
         this.bodyLength = new BodyLength(56,57,59);

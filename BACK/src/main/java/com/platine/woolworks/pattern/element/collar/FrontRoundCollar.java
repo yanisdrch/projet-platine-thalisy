@@ -2,6 +2,7 @@ package com.platine.woolworks.pattern.element.collar;
 
 import com.lowagie.text.Document;
 import com.lowagie.text.pdf.PdfWriter;
+import com.platine.woolworks.pattern.PatternSweaterVariables;
 import com.platine.woolworks.pattern.PatternVariables;
 import com.platine.woolworks.pattern.element.ParagraphElement;
 import com.platine.woolworks.pattern.element.SpaceElement;
@@ -13,13 +14,13 @@ import java.util.List;
 import org.json.JSONObject;
 
 public class FrontRoundCollar extends Collar {
-    private final PatternVariables param;
+    private final PatternSweaterVariables param;
     private final BodyWidth bodyWidthKnit;
     private final BodyWidth bodyWidthBindOff;
     private final BodyWidth bodyWidthShoulderBindOff;
 
 
-    public FrontRoundCollar(final JSONObject messages, final PatternVariables param) {
+    public FrontRoundCollar(final JSONObject messages, final PatternSweaterVariables param) {
         super(messages);
         this.param = param;
         this.bodyWidthKnit = new BodyWidth(44, 47, 53);

@@ -28,28 +28,16 @@ public class PatternVariables {
     @Getter
     private float ratioStitch;
 
-    @Getter
-    private BodyLengthEnum bodyLengthEnum;
-
-    @Getter
-    private SleeveLengthEnum sleeveLength;
-
-    @Getter
-    private BodyWidthEnum bodyWidth;
-
-    public PatternVariables(final double needleSize, final int nbStitch, final int nbRow, final float heightLogo, final float widthLogo, final String name, final BodyLengthEnum bodyLengthEnum, final SleeveLengthEnum sleeveLengthEnum, final BodyWidthEnum bodyWidthEnum) {
+    public PatternVariables(final double needleSize, final int nbStitch, final int nbRow, final float heightLogo, final float widthLogo, final String name, final int stitchOrigin, final int rowOrigin) {
         this.needleSize = needleSize;
         this.nbStitch = nbStitch;
         this.heightLogo = heightLogo;
         this.widthLogo = widthLogo;
         this.name = name;
-        this.ratioStitch = (float) nbStitch / 18;
+        this.ratioStitch = (float) nbStitch / stitchOrigin;
         this.ribNeedleSize = needleSize - 0.5;
         this.nbRow = nbRow;
-        this.ratioRow = (float) nbRow / 28;
-        this.bodyLengthEnum = bodyLengthEnum;
-        this.sleeveLength = sleeveLengthEnum;
-        this.bodyWidth = bodyWidthEnum;
+        this.ratioRow = (float) nbRow / rowOrigin;
     }
 
     public int ratioStitch(final int nbrStitchBase){
