@@ -24,7 +24,7 @@ export class NavbarComponent {
   
   goToPage(page: string) {
     this.router.navigateByUrl(page);
-    this.openToggle()
+    this.isOpen = false;
   }
 
   openToggle() {

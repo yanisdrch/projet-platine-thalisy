@@ -83,7 +83,8 @@ import { RecapRowComponent } from './recap-row/recap-row.component';
     GeneratorOptionSelectInformationComponent,
     RecapCardComponent,
     ContactCardComponent,
-    RecapRowComponent
+    RecapRowComponent,
+    FooterComponent
   ],
   exports: [
     InputComponent,
@@ -115,7 +116,8 @@ import { RecapRowComponent } from './recap-row/recap-row.component';
     GeneratorOptionSelectInformationComponent,
     RecapCardComponent,
     ContactCardComponent,
-    RecapRowComponent
+    RecapRowComponent,
+    FooterComponent
   ],
   imports: [
     CommonModule,

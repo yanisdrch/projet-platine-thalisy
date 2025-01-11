@@ -3,7 +3,7 @@
         <img tabindex="0" id="logo" src="/assets/image/logo/logo.svg" alt="logo" class="clickable"
             (click)="goTo('/home')" [accessibleClick]="goTo.bind(this, '/home')"/>
     </div>
-    <ng-container *ngFor="let table of links">
+    <ng-container *ngFor="let table of (isSimple ? simpleFooterLinks : links)">
         <div class="all-links">
             <p> {{ table.label | translate }} </p>
             <div class="sub-links">

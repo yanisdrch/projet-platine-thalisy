@@ -22,3 +22,15 @@ app-footer {
 app-page-background {
   position: relative;
 }
+
+
+
+.content {
+  height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--grey-light)
+}
+
+.header {
+  height: 5rem;
+}

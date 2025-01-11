@@ -9,5 +9,12 @@
   </div>
 </div>
 <div *ngIf="!isLogin()">
-  <router-outlet></router-outlet>
+  <div class="content">
+    <div class="header">
+    </div>
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+    <app-footer [isSimple]="true"></app-footer>
+  </div>
 </div>
