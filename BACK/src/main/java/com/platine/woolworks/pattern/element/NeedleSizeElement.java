@@ -21,8 +21,12 @@ public class NeedleSizeElement extends Element {
     public void add(final Document document, final PdfWriter writer) {
         final List<Element> content = new ArrayList<>();
         final double mainNeedleSize = patternVariables.getNeedleSize();
-        final double secondaryNeedleSize = mainNeedleSize - 0.5;
-        final String needleSizeDetails = MessageFormat.format(messages.getString("needle_size_details"), mainNeedleSize, secondaryNeedleSize);
+        final double ribNeedleSize = patternVariables.getRibNeedleSize();
+        final String needleSizeDetails = MessageFormat.format(
+            messages.getString("needle_size_details"), 
+            mainNeedleSize, 
+            ribNeedleSize
+        );
         content.add(new ParagraphElement(messages, needleSizeDetails));
         content.add(new SpaceElement(messages, little_space));
         content.forEach(element -> element.add(document, writer));
