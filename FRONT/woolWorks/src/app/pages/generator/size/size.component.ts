@@ -2,9 +2,9 @@ import { EventEmitter, ViewEncapsulation } from '@angular/core';
 import { Input } from '@angular/core';
 import { Component, Output } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
-import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
 import { Size } from 'src/app/models/pattern/Size.model';
 import { SizeWidth } from 'src/app/models/pattern/SizeWidth.model';
+import { SweaterParams } from 'src/app/models/pattern/SweaterParams.model';
 
 @Component({
   selector: 'app-size',
@@ -13,7 +13,7 @@ import { SizeWidth } from 'src/app/models/pattern/SizeWidth.model';
   encapsulation: ViewEncapsulation.None
 })
 export class SizeComponent {
-  @Input() generatePatternParams!: GeneratePatternParams;
+  @Input() generatePatternParams!: SweaterParams;
   @Output() switchComponentLeft = new EventEmitter<void>();
   @Output() switchComponentRight = new EventEmitter<void>();
 

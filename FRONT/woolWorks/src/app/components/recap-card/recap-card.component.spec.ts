@@ -17,7 +17,6 @@ describe('RecapCardComponent', () => {
 
     fixture = TestBed.createComponent(RecapCardComponent);
     component = fixture.componentInstance;
-    component.generatePatternParams = {collarType: undefined};
     fixture.detectChanges();
   });
 

@@ -9,6 +9,7 @@
   align-items: center;
 
   .clothingTypeIcon {
+    height: 135px;
     width: 125px;
     transition: ease-in-out 0.2s;
   }
@@ -23,7 +24,6 @@
 }
 
 .selected {
-  // background-color: var(--primary);
 
   .clothingTypeIcon {
     fill: var(--primary);
@@ -36,14 +36,4 @@
 
 .iconButton:hover {
   background-color: var(--grey);
-  // .clothingTypeIcon {
-  //   filter: invert(1);
-  // }
-  // .label {
-  //   color: var(--white);
-  // }
 }
-
-// .selected:hover {
-//     background-color: var(--primary);
-//   }

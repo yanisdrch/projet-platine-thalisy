@@ -6,8 +6,13 @@
     padding: 1rem;
     border-radius: 20rem;
     color: var(--black);
+    font-size: 1rem;
     font-weight: bold;
     transition: all ease-in-out .2s;
+
+    &:hover {
+        background-color: var(--grey);
+    }
     
     .option-circle {
         height: 16px;

@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CollarComponent } from './collar.component';
-import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
 import { GeneratorPageComponent } from '../generator-page/generator-page.component';
 import { PagesModule } from '../../pages.module';
 import { AppModule } from 'src/app/app.module';

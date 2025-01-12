@@ -6,7 +6,7 @@
     <div class="cardContainer">
       <app-generator-card>
         <div class="navigation-items">
-          <ng-container *ngFor="let item of listComponent">
+          <ng-container *ngFor="let item of listComponent.get(clothingType)">
             <app-navigation-item
               [title]="item.name"
               (click)="
@@ -23,7 +23,7 @@
     </div>
 
     <div id="generator-info-column">
-      <app-recap-card [generatePatternParams]="generatePatternParam" />
+      <app-recap-card [sweaterParams]="generatePatternParam" [beanieParams]="generatePatternParam" />
       <app-contact-card />
     </div>
   </div>

@@ -1,0 +1,30 @@
+<div class="sizePageContainer">
+    <div class="sizeFormSelect">
+        <div class="sizeSelect">            
+            <app-filter-select [options]="lengthOptions" [values]="lengthValues" [label]="'generator.beanieSize.length' | translate"
+                [(ngModel)]="generatePatternParams.length" [formControlInput]="lengthFormControl" (click)="chooseSelect('length')"
+                (selectionChange)="this.chooseSelect('')"[defaultValue]="generatePatternParams.length"></app-filter-select>
+            <app-filter-select [options]="widthOptions" [values]="widtValues" [label]="'generator.beanieSize.width' | translate"
+                [(ngModel)]="generatePatternParams.width" [formControlInput]="widthFormControl" (click)="chooseSelect('width')"
+                (selectionChange)="this.chooseSelect('')" [defaultValue]="generatePatternParams.width"></app-filter-select>
+        </div>
+        <div class="separator"></div>
+        <div class="sizeInformation" *ngIf="imgSize !== ''">
+            <div class="sizeInformationTitle">
+                <p>{{ stringSize | translate }}</p>
+            </div>
+            <div class="sizeInformationContent">
+                <img [src]="imgSize" class="info-icon" alt="size">
+            </div>
+        </div>
+        <div class="sizeInformation" *ngIf="imgSize === ''">
+            <div class="sizeInformationTitleWithNoImage">
+                <p>{{ stringSize | translate }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="buttonContainer">
+        <app-arrow direction="left" (click)="clickArrowLeft()"></app-arrow>
+        <app-arrow direction="right" (click)="clickArrowRight()" [isDisabled]="isDisabled()"></app-arrow>
+    </div>
+</div>

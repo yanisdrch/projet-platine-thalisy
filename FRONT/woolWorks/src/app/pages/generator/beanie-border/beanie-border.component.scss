@@ -1,0 +1,10 @@
+.pageContainer {
+    padding: 1rem;
+    transition: all 0.3s ease-in-out;
+  
+    .buttonContainer {
+      display: flex;
+      justify-content: end;
+      gap: 1rem;
+    }
+  }

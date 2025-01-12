@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
+import { BeanieParams } from 'src/app/models/pattern/BeanieParams.model';
+import { SweaterParams } from 'src/app/models/pattern/SweaterParams.model';
 
 @Component({
   selector: 'app-generator-option-select-information',
@@ -7,7 +8,7 @@ import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model
   styleUrl: './generator-option-select-information.component.scss'
 })
 export class GeneratorOptionSelectInformationComponent {
-  @Input() generatePatternParams!: GeneratePatternParams;
+  @Input() generatePatternParams!: SweaterParams | BeanieParams;
   @Input() stringInfoPath!: string;
   @Input() imgInfoPath!: string;
   @Input() values!: string[];

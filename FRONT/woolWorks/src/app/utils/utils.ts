@@ -1,8 +1,10 @@
 import { ValidatorFn, AbstractControl } from "@angular/forms";
-import { GeneratePatternParams } from "../models/GeneratePatternParam.model";
 import { Size } from "../models/pattern/Size.model";
 import { SizeWidth } from "../models/pattern/SizeWidth.model";
 import { User } from "../models/User.model";
+import { SweaterParams } from "../models/pattern/SweaterParams.model";
+import { BeanieParams } from "../models/pattern/BeanieParams.model";
+import { BeanieSize } from "../models/pattern/BeanieSize.model";
 
 export class Utils {
     static downloadFile(data: Blob, filename: string, fileType: string) {        
@@ -38,7 +40,7 @@ export class Utils {
       }, {} as Partial<T>);
   }
 
-  static mapQueryParamsToGeneratePatternParams(queryParams: { [key: string]: any }): GeneratePatternParams {
+  static mapQuerySweaterParamsToGeneratePatternParams(queryParams: { [key: string]: any }): SweaterParams {
     return {
       needleSize: parseFloat(queryParams['needleSize']),
       type: queryParams['type'],
@@ -48,6 +50,21 @@ export class Utils {
       bodyWidthEnum: queryParams['bodyWidthEnum'] ? queryParams['bodyWidthEnum'] as SizeWidth : undefined,
       bodyLengthEnum: queryParams['bodyLengthEnum'] ? queryParams['bodyLengthEnum'] as Size : undefined,
       sleeveLengthEnum: queryParams['sleeveLengthEnum'] ? queryParams['sleeveLengthEnum'] as Size : undefined,
+      collarType: queryParams['collarTyoe'] ? queryParams['collarType'] : undefined,
+      sleeveType: queryParams['sleeveType'] ? queryParams['sleeveType'] : undefined
+    };
+  }
+
+  static mapQueryBeanieParamsToGeneratePatternParams(queryParams: { [key: string]: any }): BeanieParams {
+    return {
+      needleSize: parseFloat(queryParams['needleSize']),
+      type: queryParams['type'],
+      nbStitch: queryParams['nbStitch'] ? +queryParams['nbStitch'] : undefined,
+      nbRow: queryParams['nbRow'] ? +queryParams['nbRow'] : undefined,
+      name: queryParams['name'],
+      border: queryParams['border'] ? queryParams['border'] : undefined,
+      length: queryParams['length'] ? queryParams['length'] as BeanieSize : undefined,
+      width: queryParams['width'] ? queryParams['width'] as SizeWidth : undefined,
     };
   }
 

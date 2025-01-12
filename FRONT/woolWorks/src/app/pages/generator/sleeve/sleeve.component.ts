@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
+import { SweaterParams } from 'src/app/models/pattern/SweaterParams.model';
 
 @Component({
   selector: 'app-sleeve',
@@ -7,7 +7,7 @@ import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model
   styleUrl: './sleeve.component.scss'
 })
 export class SleeveComponent {
-  @Input() generatePatternParams!: GeneratePatternParams;
+  @Input() generatePatternParams!: SweaterParams;
   @Output() switchComponentLeft = new EventEmitter<void>();
   @Output() switchComponentRight = new EventEmitter<void>();
 

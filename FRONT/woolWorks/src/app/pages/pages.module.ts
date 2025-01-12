@@ -31,6 +31,8 @@ import { AccessibleClickDirective } from '../shared/directive/accessible-click.d
 import { SharedModule } from '../shared/shared.module';
 import { CollarComponent } from './generator/collar/collar.component';
 import { SleeveComponent } from './generator/sleeve/sleeve.component';
+import { BeanieBorderComponent } from './generator/beanie-border/beanie-border.component';
+import { BeanieSizeComponent } from './generator/beanie-size/beanie-size.component';
 
 @NgModule({
   declarations: [
@@ -50,7 +52,9 @@ import { SleeveComponent } from './generator/sleeve/sleeve.component';
     ContactComponent,
     MyPatternComponent,
     CollarComponent,
-    SleeveComponent
+    SleeveComponent,
+    BeanieBorderComponent,
+    BeanieSizeComponent
   ],
   exports: [
     PasswordResetRequestPageComponent,
@@ -67,7 +71,9 @@ import { SleeveComponent } from './generator/sleeve/sleeve.component';
     SizeComponent,
     MyPatternComponent,
     CollarComponent,
-    SleeveComponent
+    SleeveComponent,
+    BeanieBorderComponent,
+    BeanieSizeComponent
   ],
   imports: [
     CommonModule,

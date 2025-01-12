@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SizeComponent } from './size.component';
-import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
 import { Size } from 'src/app/models/pattern/Size.model';
 import { PagesModule } from '../../pages.module';
 import { AppModule } from 'src/app/app.module';

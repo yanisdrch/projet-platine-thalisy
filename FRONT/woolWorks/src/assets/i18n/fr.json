@@ -137,7 +137,8 @@
       "name": "Type de vêtement",
       "title": "Choisissez le type de vêtement",
       "submit": "Valider",
-      "sweater": "Pull"
+      "sweater": "Pull",
+      "beanie": "Bonnet"
     },
     "yarn": {
       "title": "Dernière étape, tircotez votre échantillon et mesurez le !",
@@ -189,6 +190,24 @@
       "title": "Demandez nous !",
       "content": "Si vous avez des questions sur certains paramétres ou certaines techniques",
       "call-to-action": "Nous contacter" 
+    },
+    "beanieBorder": {
+      "name": "Bordure",
+      "simple": "Simple",
+      "double": "Double",
+      "none": "Aucune",
+      "simple.information": "La bordure simple est un bord replié une seule fois, offrant une finition élégante et discrète.",
+      "double.information": "La bordure double consiste en un bord replié deux fois, apportant une finition plus épaisse et structurée.",
+      "none.information": "L’absence de bordure signifie que le bord n’est pas plié du tout, donnant un look naturel et décontracté.",
+      "empty.information": "Cliquez sur une option pour obtenir plus d’informations"
+    },
+    "beanieSize": {
+      "name": "Taille",
+      "length": "Longueur",
+      "width": "Largeur",
+      "length.information": "La longueur du bonnet souhaitée de bout à bout",
+      "width.information": "La largeur du bonnet souhaitée de bout à bout",
+      "empty.information": "Cliquez sur un menu déroulant pour obtenir plus d’informations"
     }
   },
   "download": {
@@ -252,6 +271,11 @@
     "SMALL": "petit",
     "LARGE": "grand",
     "MEDIUM": "moyen"
+  },
+  "beanieSize": {
+    "SHORT": "Court",
+    "STANDARD": "Standard",
+    "LONG": "Long"
   },
   "comment": {
     "add": "Ajouter un commentaire",

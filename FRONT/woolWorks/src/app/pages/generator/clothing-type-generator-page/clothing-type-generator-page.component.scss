@@ -18,6 +18,8 @@
 #iconButtonRow {
     display: flex;
     justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
     margin: 20px 0 40px 0;
 }
 
@@ -29,4 +31,11 @@
 button {
     width: min-content;
     padding: 25px 50px;
+}
+
+@media screen and (max-width: 400px) {
+    .generatorPage {
+        padding: .5rem 2rem;
+    }
+    
 }

@@ -95,6 +95,7 @@
       "title": "Choose the clothing type",
       "submit": "Submit",
       "sweater": "Sweater",
+      "beanie": "Beanie",
       "size": "Size",
       "sample": "yarn"
     },
@@ -148,6 +149,24 @@
       "title": "Ask us !",
       "content": "If you have questions about certain paramters or techniques",
       "call-to-action": "Contact us" 
+    },
+    "beanieBorder": {
+      "name": "Brim",
+      "simple": "Single",
+      "double": "Double",
+      "none": "None",
+      "simple.information": "The single border is folded once, providing an elegant and subtle finish.",
+      "double.information": "The double border is folded twice, offering a thicker and more structured finish.",
+      "none.information": "None means the edge is not folded at all, giving a natural and relaxed look.",
+      "empty.information": "Click on an option to get more information"
+    },
+    "beanieSize": {
+      "name": "Size",
+      "length": "Length",
+      "width": "Width",
+      "length.information": "The desired beanie length from end to end",
+      "width.information": "The desired beanie width from end to end",
+      "empty.information": "Click on a dropdown menu to get more information"
     }
   },
   "download": {
@@ -217,6 +236,11 @@
     "SMALL": "small ",
     "LARGE": "large",
     "MEDIUM": "medium"
+  },
+  "beanieSize": {
+    "SHORT": "Short",
+    "STANDARD": "Standard",
+    "LONG": "Long"
   },
   "comment": {
     "add": "Add a comment",

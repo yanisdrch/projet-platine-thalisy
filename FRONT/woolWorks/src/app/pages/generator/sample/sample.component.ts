@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, FormControl, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
-import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
+import { BeanieParams } from 'src/app/models/pattern/BeanieParams.model';
+import { SweaterParams } from 'src/app/models/pattern/SweaterParams.model';
 import { Utils } from 'src/app/utils/utils';
 
 @Component({
@@ -11,7 +12,7 @@ import { Utils } from 'src/app/utils/utils';
   encapsulation: ViewEncapsulation.None,
 })
 export class SampleComponent {
-  @Input() generatePatternParams!: GeneratePatternParams;
+  @Input() generatePatternParams!: SweaterParams | BeanieParams;
   @Output() switchComponent = new EventEmitter<void>();
 
   numberStitchesFormControl: FormControl = new FormControl(
@@ -101,7 +102,6 @@ export class SampleComponent {
     this.generatePatternParams.type = type!;
 
     const queryParams = Utils.excludeParams(this.generatePatternParams, ['yarnWidth', 'yarnHeight']);
-    console.log(queryParams);
 
     if (type != null) {
       this.router.navigate(['/download-pattern'], {
@@ -111,18 +111,36 @@ export class SampleComponent {
   }
 
   isDisabled() {
-    return (
-      !this.generatePatternParams.collarType ||
-      !this.generatePatternParams.sleeveType ||
-      !this.generatePatternParams.bodyLengthEnum ||
-      !this.generatePatternParams.sleeveLengthEnum ||
-      !this.generatePatternParams.bodyWidthEnum ||
-      this.numberStitchesFormControl.invalid ||
-      this.numberRowsFormControl.invalid ||
-      this.widthFormControl.invalid ||
-      this.heightFormControl.invalid ||
-      this.needlesFormControl.invalid
-    );
+    var type = this.route.snapshot.queryParamMap.get('type');
+    if (type == 'sweater') {
+      return (
+        !(this.generatePatternParams as SweaterParams).collarType ||
+        !(this.generatePatternParams as SweaterParams).sleeveType ||
+        !(this.generatePatternParams as SweaterParams).bodyLengthEnum ||
+        !(this.generatePatternParams as SweaterParams).sleeveLengthEnum ||
+        !(this.generatePatternParams as SweaterParams).bodyWidthEnum ||
+        this.numberStitchesFormControl.invalid ||
+        this.numberRowsFormControl.invalid ||
+        this.widthFormControl.invalid ||
+        this.heightFormControl.invalid ||
+        this.needlesFormControl.invalid
+      );
+    } else if (type == 'beanie') {
+      return (
+        !(this.generatePatternParams as BeanieParams).border ||
+        !(this.generatePatternParams as BeanieParams).length ||
+        !(this.generatePatternParams as BeanieParams).width ||
+        this.numberStitchesFormControl.invalid ||
+        this.numberRowsFormControl.invalid ||
+        this.widthFormControl.invalid ||
+        this.heightFormControl.invalid ||
+        this.needlesFormControl.invalid
+      );
+    }
+    else {
+      return true;
+    }
+    
   }
 
   clickArrow() {

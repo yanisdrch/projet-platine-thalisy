@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model';
+import { BeanieParams } from 'src/app/models/pattern/BeanieParams.model';
+import { SweaterParams } from 'src/app/models/pattern/SweaterParams.model';
 
 @Component({
   selector: 'app-recap-card',
@@ -8,7 +9,8 @@ import { GeneratePatternParams } from 'src/app/models/GeneratePatternParam.model
   styleUrl: './recap-card.component.scss'
 })
 export class RecapCardComponent {
-  @Input() generatePatternParams!: GeneratePatternParams;
+  @Input() sweaterParams!: SweaterParams;
+  @Input() beanieParams!: BeanieParams
 
   type: string | null = "";
 
@@ -16,7 +18,6 @@ export class RecapCardComponent {
   
   ngOnInit() {
     this.type = this.route.snapshot.queryParamMap.get('type');
-    console.log(this.type);
   }
   
 }

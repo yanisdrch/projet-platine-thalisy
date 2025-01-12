@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GeneratorOptionSelectInformationComponent } from './generator-option-select-information.component';
 import { ComponentModule } from '../component.module';
 import { AppModule } from 'src/app/app.module';
+import { SweaterParams } from 'src/app/models/pattern/SweaterParams.model';
 
 describe('GeneratorOptionSelectInformationComponent', () => {
   let component: GeneratorOptionSelectInformationComponent;
@@ -63,7 +64,7 @@ describe('GeneratorOptionSelectInformationComponent', () => {
     component.chooseSelect('newValue');
 
     expect(component.selectedValue).toBe('newValue');
-    expect(component.generatePatternParams['collarType']).toBe('newValue');
+    expect((component.generatePatternParams as SweaterParams)['collarType']).toBe('newValue');
     expect(component.imgInfo).toBe('path/to/image/newValue.svg');
     expect(component.stringInfo).toBe('path/to/string/newValue.information');
   });

@@ -16,9 +16,16 @@ export class PatternService {
 
   URL = environment.apiURL + "pattern";
 
-  generatePattern(params: { [key: string]: any }): Observable<Blob> {    
-    const queryString = new URLSearchParams(params).toString();    
-    return this.http.post(`${this.URL}/generate?${queryString}`, {}, { responseType: 'blob' }).pipe(
+  generateSweaterPattern(params: { [key: string] : any}): Observable<Blob> {
+    const queryString = new URLSearchParams(params).toString();
+    return this.http.post(`${this.URL}/generateSweater?${queryString}`, {}, { responseType: 'blob' }).pipe(
+      map((response: Blob) => response as Blob)
+    );
+  }
+
+  generateBeaniePattern(params: { [key: string] : any}): Observable<Blob> {
+    const queryString = new URLSearchParams(params).toString();
+    return this.http.post(`${this.URL}/generateBeanie?${queryString}`, {}, { responseType: 'blob' }).pipe(
       map((response: Blob) => response as Blob)
     );
   }

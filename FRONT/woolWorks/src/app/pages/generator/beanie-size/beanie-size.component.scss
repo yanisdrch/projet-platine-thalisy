@@ -1,0 +1,63 @@
+.sizePageContainer {
+    padding: 1rem;
+    transition: all 0.3s ease-in-out;
+  
+    .sizeFormSelect {
+      padding: 1rem;
+      display: flex;
+      gap: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+  
+      .sizeSelect {
+        flex: 1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+      }
+  
+      .separator {
+          width: 40vw;
+          background-color: #bbb;
+          height: 1px;
+      }
+  
+      .sizeInformation {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        font-size: .9rem;
+  
+        .sizeInformationContent {
+          height: 6rem;
+          .info-icon {
+            width: 6rem;
+          }
+    
+        }
+  
+        .sizeInformationTitleWithNoImage {
+          margin-top: 2rem;
+          margin-bottom: 5rem;
+          p {
+              font-size: .9rem;
+            font-weight: 400;
+          }
+        }
+      }
+    }
+  
+    .buttonContainer {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  }
+  

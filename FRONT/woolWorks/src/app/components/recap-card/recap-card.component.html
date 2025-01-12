@@ -2,21 +2,32 @@
     <p class="recap-title">
         {{"generator.recap" | translate}}
     </p>
-    <div class="reacp-values">
+    <div class="reacp-values" *ngIf="type == 'sweater'">
         <app-recap-row [label]="'generator.clothingType.name'" [value]="type ? 'generator.clothingType.' + type : undefined" />
         <div class="recap-separator"></div>
-        <app-recap-row [label]="'generator.collar.name'" [value]="generatePatternParams.collarType ? 'generator.collar.' + generatePatternParams.collarType : undefined"  />
+        <app-recap-row [label]="'generator.collar.name'" [value]="sweaterParams.collarType ? 'generator.collar.' + sweaterParams.collarType : undefined"  />
         <div class="recap-separator"></div>
-        <app-recap-row [label]="'generator.sleeve.name'" [value]="generatePatternParams.sleeveType ? 'generator.sleeve.' + generatePatternParams.sleeveType : undefined" />
+        <app-recap-row [label]="'generator.sleeve.name'" [value]="sweaterParams.sleeveType ? 'generator.sleeve.' + sweaterParams.sleeveType : undefined" />
         <div class="recap-separator"></div>
-        <app-recap-row [label]="'generator.size.body.name'" [value]="generatePatternParams.bodyLengthEnum ? 'size.' + generatePatternParams.bodyLengthEnum : undefined" />
+        <app-recap-row [label]="'generator.size.body.name'" [value]="sweaterParams.bodyLengthEnum ? 'size.' + sweaterParams.bodyLengthEnum : undefined" />
         <div class="recap-separator"></div>
-        <app-recap-row [label]="'generator.size.sleeve.name'" [value]="generatePatternParams.sleeveLengthEnum ? 'size.' + generatePatternParams.sleeveLengthEnum : undefined" />
+        <app-recap-row [label]="'generator.size.sleeve.name'" [value]="sweaterParams.sleeveLengthEnum ? 'size.' + sweaterParams.sleeveLengthEnum : undefined" />
         <div class="recap-separator"></div>
-        <app-recap-row [label]="'generator.size.width.name'" [value]="generatePatternParams.bodyWidthEnum ? 'size.' + generatePatternParams.bodyWidthEnum : undefined" />
+        <app-recap-row [label]="'generator.size.width.name'" [value]="sweaterParams.bodyWidthEnum ? 'size.' + sweaterParams.bodyWidthEnum : undefined" />
         <div class="recap-separator"></div>
-        <app-recap-row [label]="'generator.yarn.name'" [value]="generatePatternParams.nbStitch && generatePatternParams.nbRow ? generatePatternParams.nbStitch + ('generator.yarn.stitches' | translate) + ' x ' + generatePatternParams.nbRow + ('generator.yarn.rows' | translate) + '-> ' + generatePatternParams.yarnWidth + ' x ' + generatePatternParams.yarnHeight + 'cm' : undefined" />
-            <div class="recap-separator"></div>
-            <app-recap-row [label]="'generator.yarn.needlesInputLabel'" [value]="generatePatternParams.needleSize ? generatePatternParams.needleSize.toString() : undefined" />
+        <app-recap-row [label]="'generator.yarn.name'" [value]="sweaterParams.nbStitch && sweaterParams.nbRow ? sweaterParams.nbStitch + ('generator.yarn.stitches' | translate) + ' x ' + sweaterParams.nbRow + ('generator.yarn.rows' | translate) + '-> ' + sweaterParams.yarnWidth + ' x ' + sweaterParams.yarnHeight + 'cm' : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.yarn.needlesInputLabel'" [value]="sweaterParams.needleSize ? sweaterParams.needleSize.toString() : undefined" />
+    </div>
+    <div class="reacp-values" *ngIf="type == 'beanie'">
+        <app-recap-row [label]="'generator.beanieBorder.name'" [value]="beanieParams.border ? 'generator.beanieBorder.' + beanieParams.border : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.beanieSize.length'" [value]="beanieParams.length ? 'beanieSize.' + beanieParams.length : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.yarn.name'" [value]="beanieParams.width ? 'size.' + beanieParams.width : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.yarn.name'" [value]="beanieParams.nbStitch && beanieParams.nbRow ? beanieParams.nbStitch + ('generator.yarn.stitches' | translate) + ' x ' + beanieParams.nbRow + ('generator.yarn.rows' | translate) + '-> ' + beanieParams.yarnWidth + ' x ' + beanieParams.yarnHeight + 'cm' : undefined" />
+        <div class="recap-separator"></div>
+        <app-recap-row [label]="'generator.yarn.needlesInputLabel'" [value]="beanieParams.needleSize ? beanieParams.needleSize.toString() : undefined" />
     </div>
 </div>

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { GeneratorPageComponent } from './generator-page.component';
 import { AppModule } from 'src/app/app.module';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PagesModule } from '../../pages.module';
 import { ComponentModule } from 'src/app/components/component.module';
 
@@ -15,7 +15,19 @@ describe('GeneratorPageComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [GeneratorPageComponent],
       imports: [PagesModule, AppModule, ComponentModule],
-      providers: [Router],
+      providers: [
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              queryParamMap: {
+                get: (key: string) => (key === 'type' ? 'sweater' : null),
+              },
+            },
+          },
+        },
+        Router,
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(GeneratorPageComponent);

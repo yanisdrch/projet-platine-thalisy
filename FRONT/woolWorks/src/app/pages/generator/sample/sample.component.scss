@@ -8,7 +8,7 @@ input::-webkit-inner-spin-button {
   padding: 1rem;
   .title {
     text-align: center;
-    font-size: 0.8rem;
+    font-size: .9rem;
   }
 
   .generatorForm {
@@ -64,7 +64,7 @@ input::-webkit-inner-spin-button {
     padding: 25px 50px;
   }
 
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: 1100px) {
     .arrowRightIcon {
       display: none;
     }
@@ -74,6 +74,10 @@ input::-webkit-inner-spin-button {
       justify-content: center;
       align-items: center;
       gap: 1rem;
+    }
+
+    .generatorForm {
+      width: auto;
     }
   }
 }
