@@ -17,8 +17,6 @@ public class BeanieElement extends Element {
     @Override
     public void add(final Document document, final PdfWriter writer) {
         final List<Element> content = new ArrayList<>();
-        content.add(new MediumTitleElement(messages, messages.getString("explication")));
-        content.add(new ParagraphElement(messages, messages.getString("Beanie_introduction")));
         content.add(new MediumTitleElement(messages, messages.getString("Beanie")));
         content.add(new ParagraphElement(messages, MessageFormat.format(messages.getString("beanie_edge_1"), 104, 19)));
         content.add(new ParagraphElement(messages, messages.getString("beanie_edge_2")));

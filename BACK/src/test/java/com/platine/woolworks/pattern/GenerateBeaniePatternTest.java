@@ -36,7 +36,6 @@ class GenerateBeaniePatternTest {
         final String text = generateSweaterPatternTest.getText(mvcResult);
 
         assertTrue(text.contains("Pattern Name"), "Le nom du patron devrait être présent.");
-        assertTrue(text.contains("Explication"), "Le titre 'Explication' devrait être présent.");
         assertTrue(text.contains("Bonnet"));
         assertTrue(text.contains("Montez 104 mailles sur aiguilles circulaires 3.5 mm / 40 cm. Joignez pour travailler"),
                 "La description de comment on doit faire la bordure doit etre présente");
@@ -59,7 +58,6 @@ class GenerateBeaniePatternTest {
         final String text = generateSweaterPatternTest.getText(mvcResult);
 
         assertTrue(text.contains("Pattern Name"), "The pattern name should be present.");
-        assertTrue(text.contains("Explanation"), "The title 'Explanation' should be present.");
         assertTrue(text.contains("Beanie"));
         assertTrue(text.contains("Cast on 104 stitches on 3.5 mm / 40 cm circular needles. Join to work"),
                 "The description of how to make the edge should be present");
