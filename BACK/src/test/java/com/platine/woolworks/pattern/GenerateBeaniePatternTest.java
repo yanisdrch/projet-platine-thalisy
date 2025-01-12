@@ -36,14 +36,14 @@ class GenerateBeaniePatternTest {
         final String text = generateSweaterPatternTest.getText(mvcResult);
 
         assertTrue(text.contains("Pattern Name"), "Le nom du patron devrait être présent.");
+        assertTrue(text.contains("10 mailles en largeur et 10 rangs en hauteur"), "La taille de l'échantillon doit être présente");
+        assertTrue(text.contains("Aiguilles 6 et 5,5"), "La taille des aiguilles doit être présente");
         assertTrue(text.contains("Bonnet"));
         assertTrue(text.contains("Montez 104 mailles sur aiguilles circulaires 3.5 mm / 40 cm. Joignez pour travailler"),
                 "La description de comment on doit faire la bordure doit etre présente");
         assertTrue(text.contains("Tournez votre travail, coté envers face à vous, et tricotez en maille jersey"), "la description de la continuité de bonnet en mode normal doit être présente");
         assertTrue(text.contains("Diminution"), "Le titre 'Diminution' devrait être présent.");
         assertTrue(text.contains("Vous allez maintenant façonner le haut du bonnet à l’aide de diminutions."), "L'explication de l'étape de Diminution du bonnet devrait être présent.");
-        assertTrue(text.contains("10 mailles en largeur et 10 rangs en hauteur"), "La taille de l'échantillon doit être présente");
-        assertTrue(text.contains("Aiguilles 6 et 5,5"), "La taille des aiguilles doit être présente");
 }
 
 

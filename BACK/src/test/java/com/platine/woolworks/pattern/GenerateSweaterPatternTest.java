@@ -49,6 +49,8 @@ class GenerateSweaterPatternTest {
                 final String text = getText(mvcResult);
 
                 assertTrue(text.contains("Pattern Name"), "Le nom du patron devrait être présent.");
+                assertTrue(text.contains("10 mailles en largeur et 10 rangs en hauteur"), "La taille de l'échantillon doit être présente");
+                assertTrue(text.contains("Aiguilles 6 et 5,5"), "La taille des aiguilles doit être présente");
                 assertTrue(text.contains("Explication"), "Le titre 'Explication' devrait être présent.");
                 assertTrue(text.contains("Pour tricoter le devant"),
                                 "Le titre 'Pour tricoter le devant' devrait être présent.");
@@ -56,8 +58,6 @@ class GenerateSweaterPatternTest {
                                 "Le titre 'Pour tricoter le dos' devrait être présent.");
                 assertTrue(text.contains("Manche"), "Le titre 'Manche' devrait être présent.");
                 assertTrue(text.contains("Finition"), "Le titre 'Finition' devrait être présent.");
-                assertTrue(text.contains("10 mailles en largeur et 10 rangs en hauteur"), "La taille de l'échantillon doit être présente");
-                assertTrue(text.contains("Aiguilles 6 et 5,5"), "La taille des aiguilles doit être présente");
         }
 
         /**
@@ -80,6 +80,8 @@ class GenerateSweaterPatternTest {
                                 .andReturn();
                 final String text = getText(mvcResult);
 
+                assertTrue(text.contains("15 mailles en largeur et 20 rangs en hauteur"), "La taille de l'échantillon doit être présente");
+                assertTrue(text.contains("Aiguilles 6 et 5,5"), "La taille des aiguilles doit être présente");
                 assertTrue(text.contains("Monter 90 mailles."));
                 assertTrue(text.contains(
                                 "Tricoter 40 mailles, rabattre les 12 mailles suivantes et tricoter les 40 dernières"));
@@ -117,6 +119,8 @@ class GenerateSweaterPatternTest {
                                 .andReturn();
                 final String text = getText(mvcResult);
 
+                assertTrue(text.contains("18 mailles en largeur et 28 rangs en hauteur"), "La taille de l'échantillon doit être présente");
+                assertTrue(text.contains("Aiguilles 6 et 5,5"), "La taille des aiguilles doit être présente");
                 assertTrue(text.contains("Monter 108 mailles."));
                 assertTrue(text.contains(
                                 "Tricoter 47 mailles, rabattre les 14 mailles suivantes et tricoter les 47 dernières"));
