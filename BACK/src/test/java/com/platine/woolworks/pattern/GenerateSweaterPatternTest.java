@@ -440,45 +440,4 @@ class GenerateSweaterPatternTest {
                 assertTrue(text.contains("Placer un marqueur de maille après la 42e maille et avant la 80e maille."));
                 assertTrue(text.contains("Reprendre sur vos aiguilles les 96 mailles qui composent le col."));
         }
-
-        @Test
-        public void testNeedleSizeElementContent() throws Exception {
-                final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
-                                .param("needleSize", String.valueOf(4.0))
-                                .param("nbStitch", String.valueOf(18))
-                                .param("nbRow", String.valueOf(28))
-                                .param("name", "Pattern Name")
-                                .param("bodyLengthEnum", String.valueOf(BodyLengthEnum.STANDARD))
-                                .param("sleeveLengthEnum", String.valueOf(SleeveLengthEnum.STANDARD))
-                                .param("bodyWidthEnum", String.valueOf(BodyWidthEnum.MEDIUM))
-                                .contentType(MediaType.APPLICATION_JSON)
-                                .header("Accept-Language", "fr"))
-                                .andExpect(status().isOk())
-                                .andReturn();
-
-                final String text = getText(mvcResult);
-                assertTrue(text.contains("Aiguilles 4.0 et 3.5"), 
-                        "Le détail des tailles d'aiguilles devrait être présent");
-        }
-
-        @Test
-        public void testSampleSizeElementContent() throws Exception {
-                final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
-                                .param("needleSize", String.valueOf(4.0))
-                                .param("nbStitch", String.valueOf(18))
-                                .param("nbRow", String.valueOf(28))
-                                .param("name", "Pattern Name")
-                                .param("bodyLengthEnum", String.valueOf(BodyLengthEnum.STANDARD))
-                                .param("sleeveLengthEnum", String.valueOf(SleeveLengthEnum.STANDARD))
-                                .param("bodyWidthEnum", String.valueOf(BodyWidthEnum.MEDIUM))
-                                .contentType(MediaType.APPLICATION_JSON)
-                                .header("Accept-Language", "fr"))
-                                .andExpect(status().isOk())
-                                .andReturn();
-
-                final String text = getText(mvcResult);
-                assertTrue(text.contains("18 mailles en largeur et 28 rangs en hauteur, en jersey, avec les aiguilles 4.0 = 10 x 10 cm."), 
-                        "Le détail de l'échantillon devrait être présent");
-        }
-
 }

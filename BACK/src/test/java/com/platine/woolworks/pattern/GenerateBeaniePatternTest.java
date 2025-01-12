@@ -66,35 +66,8 @@ class GenerateBeaniePatternTest {
         assertTrue(text.contains("Decrease"), "The title 'Decrease' should be present.");
         assertTrue(text.contains("You will now shape the top of the beanie using decreases."),
                 "The explanation of the beanie's Decrease step should be present.");
-    }
 
-    @Test 
-    public void testNeedleSizeElementContent() throws Exception {
-        final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateBeanie")
-                .param("needleSize", String.valueOf(4.0))
-                .param("nbStitch", String.valueOf(10)) 
-                .param("nbRow", String.valueOf(10))
-                .param("name", "Pattern Name")
-                .contentType(MediaType.APPLICATION_JSON)
-                .header("Accept-Language", "fr"))
-                .andExpect(status().isOk())
-                .andReturn();
-
-        final String text = generateSweaterPatternTest.getText(mvcResult);
-    }
-
-    @Test
-    public void testNeedleSizeElementContentEn() throws Exception {
-        final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateBeanie")
-                .param("needleSize", String.valueOf(4.0))
-                .param("nbStitch", String.valueOf(10))
-                .param("nbRow", String.valueOf(10)) 
-                .param("name", "Pattern Name")
-                .contentType(MediaType.APPLICATION_JSON)
-                .header("Accept-Language", "en"))
-                .andExpect(status().isOk())
-                .andReturn();
-
-        final String text = generateSweaterPatternTest.getText(mvcResult);
+        assertTrue(text.contains("NeedleSizeElement"), "The NeedleSizeElement should be present.");
+        assertTrue(text.contains("SampleSizeElement"), "The SampleSizeElement should be present.");
     }
 }
