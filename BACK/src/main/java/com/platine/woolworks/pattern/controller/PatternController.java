@@ -2,7 +2,11 @@ package com.platine.woolworks.pattern.controller;
 
 import com.platine.woolworks.pattern.BodyLengthEnum;
 import com.platine.woolworks.pattern.BodyWidthEnum;
-import com.platine.woolworks.pattern.GeneratedPattern;
+import com.platine.woolworks.pattern.GeneratedBeaniePattern;
+import com.platine.woolworks.pattern.GeneratedSweaterPattern;
+import com.platine.woolworks.pattern.PatternBeanieVariables;
+import com.platine.woolworks.pattern.PatternSweaterVariables;
+import com.platine.woolworks.pattern.PatternVariables;
 import com.platine.woolworks.pattern.SleeveLengthEnum;
 
 import java.io.IOException;
@@ -26,7 +30,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.platine.woolworks.authentication.domain.MyUserAuthentication;
 import com.platine.woolworks.pattern.PDF;
-import com.platine.woolworks.pattern.PatternVariables;
 import com.platine.woolworks.pattern.model.CreatePattern;
 import com.platine.woolworks.pattern.model.Difficulty;
 import com.platine.woolworks.pattern.model.Pattern;
@@ -50,9 +53,9 @@ public class PatternController {
     @Autowired
     private HttpServletRequest request;
 
-    @Operation(summary = "Generate a pattern")
-    @PostMapping(value = "/generate")
-    public ResponseEntity<byte[]> generatePattern(
+    @Operation(summary = "Generate a sweater pattern")
+    @PostMapping(value = "/generateSweater")
+    public ResponseEntity<byte[]> generateSweaterPattern(
             @RequestParam final double needleSize,
             @RequestParam final int nbStitch,
             @RequestParam final int nbRow,
@@ -60,7 +63,19 @@ public class PatternController {
             @RequestParam final BodyLengthEnum bodyLengthEnum,
             @RequestParam final SleeveLengthEnum sleeveLengthEnum,
             @RequestParam final BodyWidthEnum bodyWidthEnum){
-        final GeneratedPattern pattern = new GeneratedPattern(new PatternVariables(needleSize, nbStitch, nbRow, 150, 150, name, bodyLengthEnum, sleeveLengthEnum, bodyWidthEnum), request.getLocale().getLanguage());
+        final GeneratedSweaterPattern pattern = new GeneratedSweaterPattern(new PatternSweaterVariables(needleSize, nbStitch, nbRow, 150, 150, name, bodyLengthEnum, sleeveLengthEnum, bodyWidthEnum), request.getLocale().getLanguage());
+        final byte[] pdf = new PDF().generateWithElement(pattern);
+        return ResponseEntity.ok(pdf);
+    }
+
+    @Operation(summary = "Generate a beanie pattern")
+    @PostMapping(value = "/generateBeanie")
+    public ResponseEntity<byte[]> generateBeaniePattern(
+            @RequestParam final double needleSize,
+            @RequestParam final int nbStitch,
+            @RequestParam final int nbRow,
+            @RequestParam final String name){
+        final GeneratedBeaniePattern pattern = new GeneratedBeaniePattern(new PatternBeanieVariables(needleSize, nbStitch, nbRow, 150, 150, name), request.getLocale().getLanguage());
         final byte[] pdf = new PDF().generateWithElement(pattern);
         return ResponseEntity.ok(pdf);
     }

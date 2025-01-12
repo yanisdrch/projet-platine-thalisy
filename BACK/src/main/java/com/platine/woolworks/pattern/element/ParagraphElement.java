@@ -16,6 +16,8 @@ public class ParagraphElement extends Element{
 
     @Override
     public void add(final Document document, final PdfWriter writer) {
-        document.add(new Paragraph(content));
+        final Paragraph texte = new Paragraph(content);
+        texte.setSpacingAfter(space);
+        document.add(texte);
     }
 }

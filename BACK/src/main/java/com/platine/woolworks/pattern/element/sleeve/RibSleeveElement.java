@@ -2,6 +2,7 @@ package com.platine.woolworks.pattern.element.sleeve;
 
 import com.lowagie.text.Document;
 import com.lowagie.text.pdf.PdfWriter;
+import com.platine.woolworks.pattern.PatternSweaterVariables;
 import com.platine.woolworks.pattern.PatternVariables;
 import com.platine.woolworks.pattern.SleeveLengthEnum;
 import com.platine.woolworks.pattern.element.Element;
@@ -15,11 +16,11 @@ import org.json.JSONObject;
 
 public class RibSleeveElement extends Sleeve {
 
-    private final PatternVariables param;
+    private final PatternSweaterVariables param;
     private double needleSize;
     private final SleeveLength sleeveLength;
 
-    public RibSleeveElement(final JSONObject messages, final PatternVariables param) {
+    public RibSleeveElement(final JSONObject messages, final PatternSweaterVariables param) {
         super(messages);
         this.needleSize = param.getRibNeedleSize(); 
         this.param = param;

@@ -86,7 +86,7 @@ class PatternControllerTest {
     @Test
     @WithMockUser
     public void generatePatternTest() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+        mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                 .param("needleSize", String.valueOf(6.0))
                 .param("nbStitch", String.valueOf(10))
                 .param("nbRow", String.valueOf(10))

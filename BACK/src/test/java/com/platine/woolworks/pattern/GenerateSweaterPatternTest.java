@@ -26,7 +26,7 @@ import com.platine.woolworks.TestConfig;
 @AutoConfigureMockMvc
 @Import(TestConfig.class)
 @WithMockUser
-class GeneratePatternTest {
+class GenerateSweaterPatternTest {
 
         @Autowired
         private MockMvc mockMvc;
@@ -34,7 +34,7 @@ class GeneratePatternTest {
 
         @Test
         public void globalContentInPdfFr() throws Exception {
-                final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                 .param("needleSize", String.valueOf(6.0))
                                 .param("nbStitch", String.valueOf(10))
                                 .param("nbRow", String.valueOf(10))
@@ -64,7 +64,7 @@ class GeneratePatternTest {
         @Test
         public void goodSample() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(15))
                                                 .param("nbRow", String.valueOf(20))
@@ -101,7 +101,7 @@ class GeneratePatternTest {
         @Test
         public void OriginSample() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))
@@ -133,7 +133,7 @@ class GeneratePatternTest {
 
         @Test
         public void globalContentInPdfEn() throws Exception {
-                final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                 .param("needleSize", String.valueOf(6.0))
                                 .param("nbStitch", String.valueOf(10))
                                 .param("nbRow", String.valueOf(10))
@@ -159,28 +159,28 @@ class GeneratePatternTest {
 
         @Test
         public void callWithoutStitch() throws Exception {
-                mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate?nbRow=20")
+                mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater?nbRow=20")
                                 .contentType(MediaType.APPLICATION_JSON))
                                 .andExpect(status().isBadRequest());
         }
 
         @Test
         public void callWithoutParam() throws Exception {
-                mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                 .contentType(MediaType.APPLICATION_JSON))
                                 .andExpect(status().isBadRequest());
         }
 
         @Test
         public void callWithoutRow() throws Exception {
-                mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate?nbStitch=15")
+                mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater?nbStitch=15")
                                 .contentType(MediaType.APPLICATION_JSON))
                                 .andExpect(status().isBadRequest());
         }
 
         @Test
         public void callWithWrongTypeRow() throws Exception {
-                mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate?nbStitch=15&nbRow=a")
+                mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater?nbStitch=15&nbRow=a")
                                 .contentType(MediaType.APPLICATION_JSON))
                                 .andExpect(status().isBadRequest());
         }
@@ -191,7 +191,7 @@ class GeneratePatternTest {
         @Test
         public void littleBodyLength() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))
@@ -218,7 +218,7 @@ class GeneratePatternTest {
         @Test
         public void standardBodyLength() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))
@@ -245,7 +245,7 @@ class GeneratePatternTest {
         @Test
         public void bigBodyLength() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))
@@ -266,7 +266,7 @@ class GeneratePatternTest {
                 assertTrue(text.contains("Continuer à tricoter en jersey jusqu'à ce que la pièce mesure 59 cm."));
         }
 
-        private String getText(final MvcResult mvcResult) throws IOException {
+        public String getText(final MvcResult mvcResult) throws IOException {
                 this.bytes = mvcResult.getResponse().getContentAsByteArray();
                 try (final FileOutputStream fileOutputStream = new FileOutputStream("patron.pdf")) {
                         fileOutputStream.write(bytes);
@@ -284,7 +284,7 @@ class GeneratePatternTest {
         @Test
         public void littleSleeveLength() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))
@@ -309,7 +309,7 @@ class GeneratePatternTest {
         @Test
         public void standardSleeveLength() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))
@@ -334,7 +334,7 @@ class GeneratePatternTest {
         @Test
         public void bigSleeveLength() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))
@@ -360,7 +360,7 @@ class GeneratePatternTest {
         @Test
         public void littleBodyWidth() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))
@@ -388,7 +388,7 @@ class GeneratePatternTest {
         @Test
         public void standardBodyWidth() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))
@@ -416,7 +416,7 @@ class GeneratePatternTest {
         @Test
         public void bigBodyWidth() throws Exception {
                 final MvcResult mvcResult = mockMvc
-                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generate")
+                                .perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
                                                 .param("needleSize", String.valueOf(6.0))
                                                 .param("nbStitch", String.valueOf(18))
                                                 .param("nbRow", String.valueOf(28))

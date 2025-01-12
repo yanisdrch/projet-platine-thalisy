@@ -2,6 +2,7 @@ package com.platine.woolworks.pattern.element;
 
 import com.lowagie.text.Document;
 import com.lowagie.text.pdf.PdfWriter;
+import com.platine.woolworks.pattern.PatternSweaterVariables;
 import com.platine.woolworks.pattern.PatternVariables;
 import com.platine.woolworks.pattern.utils.BodyWidth;
 import java.text.MessageFormat;
@@ -14,12 +15,12 @@ import org.json.JSONObject;
 public class RibForBodyElement extends Element {
 
     private final double needleSize;
-    private final PatternVariables param;
+    private final PatternSweaterVariables param;
     private final BodyWidth bodyWidth;
 
 
 
-    public RibForBodyElement(final JSONObject messages, final PatternVariables param) {
+    public RibForBodyElement(final JSONObject messages, final PatternSweaterVariables param) {
         super(messages);
         this.needleSize = param.getRibNeedleSize();
         this.param = param;
