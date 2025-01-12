@@ -47,7 +47,7 @@
   "neckline_finishes": "Finitions de l'encolure",
   "email.object": "Nous avons bien réceptionné votre demande",
   "email.body": "Merci de nous avoir contactés. Nous avons bien reçu votre message et notre équipe vous répondra dans les plus brefs délais.",
-  "email.recab": "Voici un récapitulatif de votre demande :",
+  "email.recap": "Voici un récapitulatif de votre demande :",
   "email.footer": "Cordialement,<br>L'équipe Support",
   "contact.object.generator": "Générateur de patrons",
   "contact.object.sharing": "Partage de patrons"
