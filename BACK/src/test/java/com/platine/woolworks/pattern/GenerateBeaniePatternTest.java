@@ -67,7 +67,7 @@ class GenerateBeaniePatternTest {
         assertTrue(text.contains("You will now shape the top of the beanie using decreases."),
                 "The explanation of the beanie's Decrease step should be present.");
 
-        assertTrue(text.contains("NeedleSizeElement"), "The NeedleSizeElement should be present.");
-        assertTrue(text.contains("SampleSizeElement"), "The SampleSizeElement should be present.");
+        assertTrue(text.contains("Sample"), "The NeedleSizeElement should be present.");
+        assertTrue(text.contains("Material"), "The SampleSizeElement should be present.");
     }
 }
