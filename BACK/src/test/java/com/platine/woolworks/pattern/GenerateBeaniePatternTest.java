@@ -67,4 +67,47 @@ class GenerateBeaniePatternTest {
         assertTrue(text.contains("You will now shape the top of the beanie using decreases."),
                 "The explanation of the beanie's Decrease step should be present.");
     }
+
+    @Test 
+    public void testNeedleSizeElementContent() throws Exception {
+        final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateBeanie")
+                .param("needleSize", String.valueOf(6.0))
+                .param("nbStitch", String.valueOf(10)) 
+                .param("nbRow", String.valueOf(10))
+                .param("name", "Pattern Name")
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("Accept-Language", "fr"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        final String text = generateSweaterPatternTest.getText(mvcResult);
+
+        // Test NeedleSizeElement content
+        assertTrue(text.contains("Aiguilles 6.0 et 5.5"));
+
+        // Test SampleSizeElement content  
+        assertTrue(text.contains("10 mailles en largeur et 10 rangs en hauteur, en jersey, avec les aiguilles 6.0 = 10 x 10 cm."));
+    }
+
+    // Test avec la locale en anglais
+    @Test
+    public void testNeedleSizeElementContentEn() throws Exception {
+        final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateBeanie")
+                .param("needleSize", String.valueOf(6.0))
+                .param("nbStitch", String.valueOf(10))
+                .param("nbRow", String.valueOf(10)) 
+                .param("name", "Pattern Name")
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("Accept-Language", "en"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        final String text = generateSweaterPatternTest.getText(mvcResult);
+
+        // Test NeedleSizeElement content in English
+        assertTrue(text.contains("Needles 6.0 and 5.5"));
+
+        // Test SampleSizeElement content in English
+        assertTrue(text.contains("10 stitches in width and 10 rows in height, in stockinette stitch, with needles 6.0 = 10 x 10 cm."));
+    }
 }
