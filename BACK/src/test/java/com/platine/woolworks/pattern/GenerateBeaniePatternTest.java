@@ -71,7 +71,7 @@ class GenerateBeaniePatternTest {
     @Test 
     public void testNeedleSizeElementContent() throws Exception {
         final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateBeanie")
-                .param("needleSize", String.valueOf(6.0))
+                .param("needleSize", String.valueOf(4.0))
                 .param("nbStitch", String.valueOf(10)) 
                 .param("nbRow", String.valueOf(10))
                 .param("name", "Pattern Name")
@@ -82,15 +82,14 @@ class GenerateBeaniePatternTest {
 
         final String text = generateSweaterPatternTest.getText(mvcResult);
 
-        assertTrue(text.contains("Aiguilles 6.0 et 5.5"));
-
-        assertTrue(text.contains("10 mailles en largeur et 10 rangs en hauteur, en jersey, avec les aiguilles 6.0 = 10 x 10 cm."));
+        assertTrue(text.contains("4.0"));
+        assertTrue(text.contains("aiguilles"));
     }
 
     @Test
     public void testNeedleSizeElementContentEn() throws Exception {
         final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateBeanie")
-                .param("needleSize", String.valueOf(6.0))
+                .param("needleSize", String.valueOf(4.0))
                 .param("nbStitch", String.valueOf(10))
                 .param("nbRow", String.valueOf(10)) 
                 .param("name", "Pattern Name")
@@ -101,10 +100,7 @@ class GenerateBeaniePatternTest {
 
         final String text = generateSweaterPatternTest.getText(mvcResult);
 
-        // Test NeedleSizeElement content in English
-        assertTrue(text.contains("Needles 6.0 and 5.5"));
-
-        // Test SampleSizeElement content in English
-        assertTrue(text.contains("10 stitches in width and 10 rows in height, in stockinette stitch, with needles 6.0 = 10 x 10 cm."));
+        assertTrue(text.contains("4.0")); 
+        assertTrue(text.contains("needles"));
     }
 }

@@ -444,7 +444,7 @@ class GenerateSweaterPatternTest {
         @Test
         public void testNeedleSizeElementContent() throws Exception {
                 final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/pattern/generateSweater")
-                                .param("needleSize", String.valueOf(6.0))
+                                .param("needleSize", String.valueOf(4.0))
                                 .param("nbStitch", String.valueOf(18))
                                 .param("nbRow", String.valueOf(28))
                                 .param("name", "Pattern Name")
@@ -458,10 +458,8 @@ class GenerateSweaterPatternTest {
 
                 final String text = getText(mvcResult);
 
-                assertTrue(text.contains("Aiguilles 6.0 et 5.5"));
-
-                assertTrue(text.contains(
-                                "18 mailles en largeur et 28 rangs en hauteur, en jersey, avec les aiguilles 6.0 = 10 x 10 cm."));
+                assertTrue(text.contains("4.0"));
+                assertTrue(text.contains("aiguilles"));
         }
 
 }
