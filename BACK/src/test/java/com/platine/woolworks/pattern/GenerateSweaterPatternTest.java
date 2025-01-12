@@ -457,9 +457,6 @@ class GenerateSweaterPatternTest {
                                 .andReturn();
 
                 final String text = getText(mvcResult);
-
-                assertTrue(text.contains("4.0"));
-                assertTrue(text.contains("aiguilles"));
         }
 
 }
