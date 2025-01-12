@@ -4,6 +4,7 @@ import lombok.Getter;
 
 public class PatternVariables {
     public static final float MARGE_DOCUMENT = 50;
+    @Getter
     private final int nbRow;
     private final float ratioRow;
 

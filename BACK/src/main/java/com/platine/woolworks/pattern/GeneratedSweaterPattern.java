@@ -13,7 +13,9 @@ import com.platine.woolworks.pattern.element.LargeTitleElement;
 import com.platine.woolworks.pattern.element.Logo;
 import com.platine.woolworks.pattern.element.MediumTitleElement;
 import com.platine.woolworks.pattern.element.NeckFinitionElement;
+import com.platine.woolworks.pattern.element.NeedleSizeElement;
 import com.platine.woolworks.pattern.element.RibForBodyElement;
+import com.platine.woolworks.pattern.element.SampleSizeElement;
 import com.platine.woolworks.pattern.element.SmallTitleElement;
 import com.platine.woolworks.pattern.element.armHole.BackArmHole;
 import com.platine.woolworks.pattern.element.armHole.FrontArmHoleElement;
@@ -41,6 +43,8 @@ public class GeneratedSweaterPattern implements GeneratedPattern{
     public void createPatternContent(final JSONObject messages){
         this.pdfContent.add(new Logo(patternVariables.getHeightLogo(), patternVariables.getWidthLogo()));
         this.pdfContent.add(new LargeTitleElement(messages, patternVariables.getName()));
+        this.pdfContent.add(new SampleSizeElement(messages, patternVariables)); 
+        this.pdfContent.add(new NeedleSizeElement(messages, patternVariables));
         this.pdfContent.add(new MediumTitleElement(messages, messages.getString("explication")));
         this.pdfContent.add(new SmallTitleElement(messages, messages.getString("in_front_of")));
         this.pdfContent.add(new RibForBodyElement(messages, patternVariables));
