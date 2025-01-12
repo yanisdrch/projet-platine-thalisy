@@ -12,7 +12,7 @@ public abstract class Element {
 
 
     // properties common to all patterns
-    protected final float space = 30;
+    protected final float space = 10;
     protected final JSONObject messages;
     protected final float little_space = 10;
 
