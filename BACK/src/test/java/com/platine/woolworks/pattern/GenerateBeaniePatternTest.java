@@ -42,7 +42,10 @@ class GenerateBeaniePatternTest {
         assertTrue(text.contains("Tournez votre travail, coté envers face à vous, et tricotez en maille jersey"), "la description de la continuité de bonnet en mode normal doit être présente");
         assertTrue(text.contains("Diminution"), "Le titre 'Diminution' devrait être présent.");
         assertTrue(text.contains("Vous allez maintenant façonner le haut du bonnet à l’aide de diminutions."), "L'explication de l'étape de Diminution du bonnet devrait être présent.");
-    }
+        assertTrue(text.contains("10 mailles en largeur et 10 rangs en hauteur"), "La taille de l'échantillon doit être présente");
+        assertTrue(text.contains("Aiguilles 6 et 5,5"), "La taille des aiguilles doit être présente");
+}
+
 
     @Test
     void globalContentInPdfEn() throws Exception {
@@ -67,7 +70,7 @@ class GenerateBeaniePatternTest {
         assertTrue(text.contains("You will now shape the top of the beanie using decreases."),
                 "The explanation of the beanie's Decrease step should be present.");
 
-        assertTrue(text.contains("stitches"), "The NeedleSizeElement should be present.");
-        assertTrue(text.contains("Needles"), "The SampleSizeElement should be present.");
+        assertTrue(text.contains("Needles 6 and 5,5"), "The NeedleSizeElement should be present.");
+        assertTrue(text.contains("10 stitches in width and 10 rows in height"), "The SampleSizeElement should be present.");
     }
 }

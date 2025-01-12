@@ -56,6 +56,8 @@ class GenerateSweaterPatternTest {
                                 "Le titre 'Pour tricoter le dos' devrait être présent.");
                 assertTrue(text.contains("Manche"), "Le titre 'Manche' devrait être présent.");
                 assertTrue(text.contains("Finition"), "Le titre 'Finition' devrait être présent.");
+                assertTrue(text.contains("10 mailles en largeur et 10 rangs en hauteur"), "La taille de l'échantillon doit être présente");
+                assertTrue(text.contains("Aiguilles 6 et 5,5"), "La taille des aiguilles doit être présente");
         }
 
         /**
@@ -156,7 +158,9 @@ class GenerateSweaterPatternTest {
                 assertTrue(text.contains("Manche"), "Le titre 'Sleeve' devrait être présent.");
                 assertTrue(text.contains("Finition"), "Le titre 'Finishing stage' devrait être présent.");
                 assertTrue(text.contains("Aiguilles"), "The NeedleSizeElement should be present.");
-                assertTrue(text.contains("mailles en largeur"), "The SampleSizeElement should be present.");        
+                assertTrue(text.contains("mailles en largeur"), "The SampleSizeElement should be present.");  
+                assertTrue(text.contains("Needles 6 and 5,5"), "The NeedleSizeElement should be present.");
+                assertTrue(text.contains("10 stitches in width and 10 rows in height"), "The SampleSizeElement should be present.");      
         }
 
         @Test
