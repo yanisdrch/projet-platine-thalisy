@@ -148,21 +148,19 @@ class GenerateSweaterPatternTest {
                                 .param("sleeveLengthEnum", String.valueOf(SleeveLengthEnum.STANDARD))
                                 .param("bodyWidthEnum", String.valueOf(BodyWidthEnum.MEDIUM))
                                 .contentType(MediaType.APPLICATION_JSON)
-                                .header("Accept-Language", "fr"))
+                                .header("Accept-Language", "en"))
                                 .andExpect(status().isOk())
                                 .andReturn();
                 final String text = getText(mvcResult);
 
-                assertTrue(text.contains("Pattern Name"), "Le nom du patron devrait être présent.");
-                assertTrue(text.contains("Explication"), "Le titre 'Explanation' devrait être présent.");
-                assertTrue(text.contains("Pour tricoter le devant"),
-                                "Le titre 'Pour tricoter le devant' devrait être présent.");
-                assertTrue(text.contains("Pour tricoter le dos"),
-                                "Le titre 'Pour tricoter le dos' devrait être présent.");
-                assertTrue(text.contains("Manche"), "Le titre 'Sleeve' devrait être présent.");
-                assertTrue(text.contains("Finition"), "Le titre 'Finishing stage' devrait être présent.");
-                assertTrue(text.contains("Aiguilles"), "The NeedleSizeElement should be present.");
-                assertTrue(text.contains("mailles en largeur"), "The SampleSizeElement should be present.");  
+                assertTrue(text.contains("Pattern Name"), "The pattern name should be present.");
+                assertTrue(text.contains("Explanation"), "The title 'Explanation' should be present.");
+                assertTrue(text.contains("To knit the front"), "The title 'To knit the front' should be present.");
+                assertTrue(text.contains("To knit the back"), "The title 'To knit the back' should be present.");
+                assertTrue(text.contains("Sleeve"), "The title 'Sleeve' should be present.");
+                assertTrue(text.contains("Finishing stage"), "The title 'Finishing stage' should be present.");
+                assertTrue(text.contains("Needles"), "The NeedleSizeElement should be present.");
+                assertTrue(text.contains("stitches in width"), "The SampleSizeElement should be present.");
                 assertTrue(text.contains("Needles 6 and 5,5"), "The NeedleSizeElement should be present.");
                 assertTrue(text.contains("10 stitches in width and 10 rows in height"), "The SampleSizeElement should be present.");      
         }
