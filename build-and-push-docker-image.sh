@@ -1,4 +1,5 @@
 #!/bin/bash
+cd BACK
 
 # Build the Docker image with the tag 'thalisy'
 docker build -t thalisy .
